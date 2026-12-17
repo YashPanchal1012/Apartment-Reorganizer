@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apartment Reorganizer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+        "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage"></div>
+
+  <header class="panel" id="controls">
+    <h1>Apartment Reorganizer</h1>
+    <p class="sub">Rearrange real objects in a 3D Gaussian-splat scan of a room.</p>
+    <div class="fields">
+      <label>Scene <select id="scene"></select></label>
+      <label>View <select id="view"></select></label>
+    </div>
+    <div class="row">
+      <button id="rot-left" title="Turn left (Q)">&#10226; 15&deg;</button>
+      <button id="rot-right" title="Turn right (E)">&#10227; 15&deg;</button>
+      <button id="reset" title="Put everything back (R)">Reset</button>
+      <button id="home" title="Camera back to the start (H)">Camera home</button>
+    </div>
+    <p id="status" class="status"></p>
+  </header>
+
+  <footer class="panel" id="help">
+    <b>Drag an object</b> to slide it &middot; <b>drag elsewhere</b> to orbit &middot; <b>right-drag</b> to pan
+    &middot; <b>scroll</b> to zoom &middot; <b>Q/E</b> turn &middot; <b>R</b> reset &middot; <b>[ ]</b> views
+    <div class="note">The dark patch where an object stood was never photographed, so the scan has nothing there yet.</div>
+  </footer>
+
+  <div id="loading">
+    <div class="box">
+      <div id="loading-text">Loading&hellip;</div>
+      <div class="bar"><div id="loading-bar"></div></div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+:root {
+  --bg: #16181c;
+  --panel: rgba(22, 24, 28, 0.82);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #e8eaed;
+  --muted: #9aa0a6;
+  --accent: #34c759;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+.panel {
+  position: fixed;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+}
+
+#controls { top: 12px; left: 12px; padding: 12px 14px; max-width: min(360px, calc(100vw - 24px)); }
+#controls h1 { margin: 0; font-size: 17px; font-weight: 650; }
+#controls .sub { margin: 2px 0 10px; color: var(--muted); }
+
+.fields { display: grid; gap: 6px; margin-bottom: 10px; }
+.fields label { display: grid; grid-template-columns: 48px 1fr; align-items: center; color: var(--muted); }
+
+select, button {
+  font: inherit;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 9px;
+}
+select { width: 100%; }
+select option { background: var(--bg); }
+button { cursor: pointer; }
+button:hover { background: rgba(255, 255, 255, 0.14); }
+button:disabled { opacity: 0.45; cursor: default; }
+
+.row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.status { margin: 10px 0 0; min-height: 1.45em; color: var(--accent); }
+.status.error { color: #ff6b6b; }
+
+#help {
+  left: 12px;
+  bottom: 12px;
+  padding: 8px 12px;
+  max-width: min(760px, calc(100vw - 24px));
+  color: var(--muted);
+  font-size: 12.5px;
+}
+#help b { color: var(--text); font-weight: 600; }
+#help .note { margin-top: 3px; font-size: 12px; opacity: 0.85; }
+
+#loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(22, 24, 28, 0.6);
+  transition: opacity 0.3s;
+}
+#loading.hidden { opacity: 0; pointer-events: none; }
+#loading .box { width: min(320px, 80vw); text-align: center; }
+#loading .bar { height: 6px; margin-top: 10px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+#loading-bar { height: 100%; width: 0; background: var(--accent); transition: width 0.15s; }
+
+@media (max-width: 600px) {
+  #controls .sub, #help .note { display: none; }
+  #help { font-size: 11.5px; }
+}

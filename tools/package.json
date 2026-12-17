@@ -1,0 +1,10 @@
+{
+  "name": "apartment-reorganizer-tools",
+  "private": true,
+  "description": "Converts exported .ply splats to .spz with Spark's own encoder (used by export_scene.py).",
+  "type": "module",
+  "dependencies": {
+    "@sparkjsdev/spark": "2.4.0",
+    "three": "0.180.0"
+  }
+}

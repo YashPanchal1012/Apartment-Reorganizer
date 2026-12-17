@@ -3,3 +3,5 @@ outputs/
 __pycache__/
 .ipynb_checkpoints/
 checkpoints/
+report/
+node_modules/
