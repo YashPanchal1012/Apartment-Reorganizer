@@ -67,6 +67,11 @@ def parse_args():
                         "body (default 0.03), and background Gaussians closer than that above its surface: "
                         "wisps picked up from nearby things, and pieces of the object the segmentation "
                         "missed. 0 turns both off")
+    p.add_argument("--solid", type=float, default=SOLID,
+                   help=f"opacity from which a Gaussian counts as solid for an object's size, support plane "
+                        f"and body (default {SOLID}). Lower it for a splat made mostly of see-through "
+                        f"Gaussians: if few of an object's Gaussians are solid, its body falls apart into "
+                        f"pieces and --object-margin keeps only the largest one")
     p.add_argument("--views", type=int, default=8, help="photo cameras offered as preset views (default 8)")
     p.add_argument("--out", type=Path, default=REPO / "web" / "scenes", help="default: web/scenes")
     return p.parse_args()
@@ -104,7 +109,7 @@ def fit_plane(X, normal_hint, tol, rng, iters=600, max_tilt_deg=25):
         return None
     Xi = X[best]
     c = Xi.mean(axis=0)
-    n = np.linalg.svd(Xi - c)[2][-1]
+    n = np.linalg.svd(Xi - c, full_matrices=False)[2][-1]  # only Vt: the full U would be N x N
     n = n if n @ normal_hint > 0 else -n
     return n, float(n @ c)
 
@@ -113,16 +118,16 @@ def horizontal(v, up):
     return v - np.outer(v @ up, up)
 
 
-def object_geometry(xyz, opacity, obj, movable, up, rng):
+def object_geometry(xyz, opacity, obj, movable, up, rng, solid=SOLID):
     """Support plane under the object, its pivot (center of its base, on the plane) and its size."""
-    P = xyz[obj & (opacity >= SOLID)]
+    P = xyz[obj & (opacity >= solid)]
     h = P @ up
     base_h, top_h = np.percentile(h, [1, 99])
     height = top_h - base_h
     center = P.mean(axis=0)
     radius = np.percentile(np.linalg.norm(horizontal(P - center, up), axis=1), 95)
 
-    Q = xyz[~movable & (opacity >= SOLID)]
+    Q = xyz[~movable & (opacity >= solid)]
     Qr = np.linalg.norm(horizontal(Q - center, up), axis=1)
     near = Q[(np.abs(Q @ up - base_h) < 0.15 * height) & (Qr < 3 * radius)]
     plane = fit_plane(near, up, 0.02 * height, rng) if len(near) >= 30 else None
@@ -185,18 +190,18 @@ def cull_background(params, saved, candidates, fraction, min_views):
     return keep
 
 
-def drop_object_floaters(xyz, opacity, mask, height, margin):
+def drop_object_floaters(xyz, opacity, mask, height, margin, solid=SOLID):
     """Keep the Gaussians of an object that lie within `margin * height` of its solid body: the largest
     connected piece of its solid Gaussians, linked when closer than 4% of its height. Wisps of nearby
     things that the segmentation's masks pulled in float apart from the body and go. Some fill inside
     the object, which no photo sees, may go too; that changes nothing visible."""
     if margin <= 0:
         return mask
-    solid = np.where(mask & (opacity >= SOLID))[0]
-    pairs = cKDTree(xyz[solid]).query_pairs(0.04 * height, output_type="ndarray")
-    graph = coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(len(solid),) * 2)
+    solid_ids = np.where(mask & (opacity >= solid))[0]
+    pairs = cKDTree(xyz[solid_ids]).query_pairs(0.04 * height, output_type="ndarray")
+    graph = coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(len(solid_ids),) * 2)
     _, piece = connected_components(graph, directed=False)
-    body = solid[piece == np.bincount(piece).argmax()]
+    body = solid_ids[piece == np.bincount(piece).argmax()]
     members = np.where(mask)[0]
     dist, _ = cKDTree(xyz[body]).query(xyz[members], distance_upper_bound=margin * height)
     keep = np.zeros_like(mask)
@@ -204,13 +209,13 @@ def drop_object_floaters(xyz, opacity, mask, height, margin):
     return keep
 
 
-def object_leftovers(xyz, opacity, keep, g, margin):
+def object_leftovers(xyz, opacity, keep, g, margin, solid=SOLID):
     """Gaussians outside the object that sit within `margin * height` of its solid body and above the
     surface it stands on: pieces of the object the segmentation missed. Left in the background they
     would hang in mid-air once the object is moved away."""
     if margin <= 0:
         return np.zeros_like(keep)
-    dist, _ = cKDTree(xyz[keep & (opacity >= SOLID)]).query(xyz, distance_upper_bound=margin * g["height"])
+    dist, _ = cKDTree(xyz[keep & (opacity >= solid)]).query(xyz, distance_upper_bound=margin * g["height"])
     above_surface = (xyz - g["pivot"]) @ g["up"] > 0.04 * g["height"]
     return ~keep & np.isfinite(dist) & above_surface
 
@@ -294,7 +299,7 @@ def main():
     geometry = {}
     for name, mask in masks.items():
         print(f"Object {name!r}: {mask.sum():,} Gaussians")
-        geometry[name] = object_geometry(xyz, opacity, mask, movable, up0, rng)
+        geometry[name] = object_geometry(xyz, opacity, mask, movable, up0, rng, args.solid)
 
     # Viewer frame: origin at the first object's pivot, y along its support plane's normal.
     first = geometry[next(iter(masks))]
@@ -310,11 +315,13 @@ def main():
     out.mkdir(parents=True)
     scene = {"name": args.scene, "title": args.title or args.scene.replace("_", " ").title(),
              "units": "COLMAP units (arbitrary scale)", "objects": [], "cameras": []}
-    keep_obj = {name: drop_object_floaters(xyz, opacity, mask, geometry[name]["height"], args.object_margin)
+    keep_obj = {name: drop_object_floaters(xyz, opacity, mask, geometry[name]["height"], args.object_margin,
+                                           args.solid)
                 for name, mask in masks.items()}
     leftovers = np.zeros(n, dtype=bool)
     for name, keep in keep_obj.items():
-        leftovers |= ~movable & object_leftovers(xyz, opacity, keep, geometry[name], args.object_margin)
+        leftovers |= ~movable & object_leftovers(xyz, opacity, keep, geometry[name], args.object_margin,
+                                                 args.solid)
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)

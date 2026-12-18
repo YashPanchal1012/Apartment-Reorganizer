@@ -51,6 +51,9 @@ def parse_args():
     p.add_argument("--mask-choice", type=int, choices=[0, 1, 2],
                    help="which of Segment Anything's three first masks to use (default: the most confident)")
     p.add_argument("--sam", choices=SAM_URLS, default="vit_b", help="Segment Anything model (default vit_b)")
+    p.add_argument("--skip-view", action="append", default=[], metavar="NAME",
+                   help="a photo whose mask must not vote, e.g. one where Segment Anything also covers the "
+                        "floor or a rug next to the object (repeat for several; see masks_all_views.jpg)")
     # The notebook's settings.
     p.add_argument("--min-pixels", type=int, default=2000)
     p.add_argument("--min-iou", type=float, default=0.5)
@@ -263,6 +266,9 @@ def main():
     view_log = {start: ("used", 1.0)}
     started = time.perf_counter()
     for i in list(range(start + 1, len(view_names))) + list(range(start - 1, -1, -1)):
+        if view_names[i] in args.skip_view:
+            view_log[i] = ("skipped by --skip-view", 0.0)
+            continue
         rough = (object_map(object_core(votes, 0.5, args.min_weight), i) > 0.5).cpu().numpy()
         if rough.sum() < args.min_pixels:
             view_log[i] = ("object not in view", 0.0)
@@ -337,7 +343,8 @@ def main():
     np.savez_compressed(seg_dir / "sam_masks.npz", **sam_masks)
     (seg_dir / "settings.json").write_text(json.dumps(
         {"ply": str(ply.relative_to(REPO)), "start_view": args.start_view, "clicks": clicks,
-         "mask_choice": choice, "sam": args.sam, "views_used": len(used), "selected": int(selected.sum())},
+         "mask_choice": choice, "sam": args.sam, "skip_views": args.skip_view, "views_used": len(used),
+         "selected": int(selected.sum())},
         indent=2))
     print(f"Saved selection.pt, sam_masks.npz, start_mask.jpg, masks_all_views.jpg and check.jpg to {seg_dir}")
 

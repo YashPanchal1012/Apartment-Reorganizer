@@ -7,6 +7,10 @@
     {
       "name": "ethan_table_fullres",
       "title": "Ethan's table (Brush, 15k steps)"
+    },
+    {
+      "name": "yash_livingroom_fullres_merged",
+      "title": "Yash's living room (Brush, 15k steps)"
     }
   ]
 }
