@@ -3,6 +3,10 @@
     {
       "name": "ethan_table",
       "title": "Ethan's table"
+    },
+    {
+      "name": "ethan_table_fullres",
+      "title": "Ethan's table (Brush, 15k steps)"
     }
   ]
 }

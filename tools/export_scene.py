@@ -7,6 +7,13 @@ selections, and writes web/scenes/<scene>/:
   scene.json          where everything goes in the viewer, the support plane, and photo cameras
 It also adds the scene to web/scenes/index.json, the list the viewer's scene picker reads.
 
+The background is also culled: Gaussians the training photos barely see, mostly floaters that smear
+across views away from the photos, are dropped. On ethan_table that halves the background with no
+loss on the held-out photos. Movable objects lose the wisps that float apart from their solid body,
+which are mostly bits of nearby things that the segmentation's masks pulled in. The background loses
+the pieces of each object that the segmentation missed, which would otherwise hang in mid-air where
+the object stood once it is moved.
+
 The splat files stay in COLMAP coordinates; scene.json holds the transforms that place them in the
 viewer's frame (origin at the first object's pivot, y up along its support plane's normal). Keeping
 the files untransformed means view-dependent color (spherical harmonics) never has to be rotated.
@@ -29,6 +36,9 @@ from pathlib import Path
 import numpy as np
 import torch
 from gsplat import export_splats
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
+from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation
 
 REPO = Path(__file__).resolve().parent.parent
@@ -44,8 +54,19 @@ def parse_args():
     p.add_argument("--title", help="name shown in the viewer's scene picker")
     p.add_argument("--min-opacity", type=float, default=0.02,
                    help="drop background Gaussians below this opacity (default 0.02: no visible change)")
+    p.add_argument("--cull", type=float, default=0.5,
+                   help="drop this share of the background Gaussians that contribute least to the training "
+                        "photos (default 0.5; 0 turns culling off). Needs a CUDA GPU")
+    p.add_argument("--min-views", type=int, default=3,
+                   help="drop background Gaussians that visibly contribute to fewer photos than this "
+                        "(default 3): mostly floaters, seen once or twice and smeared everywhere else")
     p.add_argument("--max-sh", type=int, default=1, choices=[0, 1, 2, 3],
                    help="spherical-harmonic degree kept for view-dependent color (default 1)")
+    p.add_argument("--object-margin", type=float, default=0.03,
+                   help="drop an object's Gaussians farther than this share of its height from its solid "
+                        "body (default 0.03), and background Gaussians closer than that above its surface: "
+                        "wisps picked up from nearby things, and pieces of the object the segmentation "
+                        "missed. 0 turns both off")
     p.add_argument("--views", type=int, default=8, help="photo cameras offered as preset views (default 8)")
     p.add_argument("--out", type=Path, default=REPO / "web" / "scenes", help="default: web/scenes")
     return p.parse_args()
@@ -118,6 +139,80 @@ def object_geometry(xyz, opacity, obj, movable, up, rng):
     footprint = max(np.percentile(np.linalg.norm(horizontal(bottom - pivot, up), axis=1), 95), 0.1 * radius)
     return {"up": up, "pivot": pivot, "height": float(np.percentile(h, 99) - plane_d),
             "radius": float(radius), "footprint_radius": float(footprint), "plane_found": plane is not None}
+
+
+# --- Culling -----------------------------------------------------------------------------------
+
+def contributions(params, viewmats, Ks, min_weight=0.05):
+    """Each Gaussian's total blending weight over all training photos, and the number of photos it
+    visibly contributes to. A rendered pixel is a weighted sum of Gaussian values, so the gradient of a
+    render of a dummy per-Gaussian value gives every Gaussian's summed weight in that photo. Photos
+    are rendered at half resolution, which is plenty to rank Gaussians."""
+    from gsplat import rasterization
+    dev = "cuda"
+    p = {k: v.to(dev) for k, v in params.items()}
+    scales, opacities = torch.exp(p["scales"]), torch.sigmoid(p["opacities"])
+    Ks = Ks.to(dev).clone()
+    Ks[:, :2] *= 0.5
+    W, H = int(round(2 * Ks[0, 0, 2].item())), int(round(2 * Ks[0, 1, 2].item()))
+    viewmats = viewmats.to(dev)
+    total = torch.zeros(len(scales), device=dev)
+    views = torch.zeros(len(scales), device=dev)
+    for i in range(len(viewmats)):
+        probe = torch.zeros(len(scales), 1, device=dev, requires_grad=True)
+        image, _, _ = rasterization(p["means"], p["quats"], scales, opacities, probe, viewmats[i:i + 1],
+                                    Ks[i:i + 1], W, H, sh_degree=None, packed=False)
+        image.sum().backward()
+        total += probe.grad[:, 0]
+        views += probe.grad[:, 0] > min_weight
+    return total.cpu().numpy(), views.cpu().numpy()
+
+
+def cull_background(params, saved, candidates, fraction, min_views):
+    """Of the candidate background Gaussians, keep those above the `fraction` quantile of contribution
+    that also show up in at least `min_views` photos."""
+    if fraction <= 0 and min_views <= 0:
+        return candidates
+    if not torch.cuda.is_available():
+        print("No CUDA GPU, so the background is not culled (pass --cull 0 --min-views 0 to silence this).")
+        return candidates
+    total, views = contributions(params, saved["viewmats"].float(), saved["Ks"].float())
+    keep = candidates & (views >= min_views)
+    if fraction > 0:
+        keep &= total > np.quantile(total[candidates], fraction)
+    print(f"Culled {candidates.sum() - keep.sum():,} background Gaussians that the photos barely see "
+          f"(lowest {fraction:.0%} by contribution, or seen in fewer than {min_views} photos)")
+    return keep
+
+
+def drop_object_floaters(xyz, opacity, mask, height, margin):
+    """Keep the Gaussians of an object that lie within `margin * height` of its solid body: the largest
+    connected piece of its solid Gaussians, linked when closer than 4% of its height. Wisps of nearby
+    things that the segmentation's masks pulled in float apart from the body and go. Some fill inside
+    the object, which no photo sees, may go too; that changes nothing visible."""
+    if margin <= 0:
+        return mask
+    solid = np.where(mask & (opacity >= SOLID))[0]
+    pairs = cKDTree(xyz[solid]).query_pairs(0.04 * height, output_type="ndarray")
+    graph = coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(len(solid),) * 2)
+    _, piece = connected_components(graph, directed=False)
+    body = solid[piece == np.bincount(piece).argmax()]
+    members = np.where(mask)[0]
+    dist, _ = cKDTree(xyz[body]).query(xyz[members], distance_upper_bound=margin * height)
+    keep = np.zeros_like(mask)
+    keep[members[np.isfinite(dist)]] = True
+    return keep
+
+
+def object_leftovers(xyz, opacity, keep, g, margin):
+    """Gaussians outside the object that sit within `margin * height` of its solid body and above the
+    surface it stands on: pieces of the object the segmentation missed. Left in the background they
+    would hang in mid-air once the object is moved away."""
+    if margin <= 0:
+        return np.zeros_like(keep)
+    dist, _ = cKDTree(xyz[keep & (opacity >= SOLID)]).query(xyz, distance_upper_bound=margin * g["height"])
+    above_surface = (xyz - g["pivot"]) @ g["up"] > 0.04 * g["height"]
+    return ~keep & np.isfinite(dist) & above_surface
 
 
 # --- Inputs ------------------------------------------------------------------------------------
@@ -215,18 +310,29 @@ def main():
     out.mkdir(parents=True)
     scene = {"name": args.scene, "title": args.title or args.scene.replace("_", " ").title(),
              "units": "COLMAP units (arbitrary scale)", "objects": [], "cameras": []}
+    keep_obj = {name: drop_object_floaters(xyz, opacity, mask, geometry[name]["height"], args.object_margin)
+                for name, mask in masks.items()}
+    leftovers = np.zeros(n, dtype=bool)
+    for name, keep in keep_obj.items():
+        leftovers |= ~movable & object_leftovers(xyz, opacity, keep, geometry[name], args.object_margin)
+
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        keep_bg = ~movable & (opacity >= args.min_opacity)
+        faint = ~movable & (opacity < args.min_opacity)
+        culled = cull_background(params, saved, ~movable & ~faint, args.cull, args.min_views)
+        keep_bg = culled & ~leftovers
         size = write_spz(params, torch.from_numpy(keep_bg), out / "background.spz", args.max_sh, tmp)
-        print(f"background.spz: {keep_bg.sum():,} Gaussians ({(~movable).sum() - keep_bg.sum():,} faint ones "
-              f"dropped), {size / 1e6:.1f} MB")
+        print(f"background.spz: {keep_bg.sum():,} of {(~movable).sum():,} Gaussians ({faint.sum():,} faint "
+              f"ones and {(culled & leftovers).sum():,} missed pieces of the objects dropped), "
+              f"{size / 1e6:.1f} MB")
         scene["background"] = {"file": "background.spz", **pose(M, -M @ origin)}
 
         for name, mask in masks.items():
             g = geometry[name]
-            size = write_spz(params, torch.from_numpy(mask), out / f"{name}.spz", args.max_sh, tmp)
-            print(f"{name}.spz: {mask.sum():,} Gaussians, {size / 1e6:.1f} MB")
+            keep = keep_obj[name]
+            size = write_spz(params, torch.from_numpy(keep), out / f"{name}.spz", args.max_sh, tmp)
+            print(f"{name}.spz: {keep.sum():,} Gaussians ({mask.sum() - keep.sum():,} floating away from "
+                  f"its body dropped), {size / 1e6:.1f} MB")
             # The file's Gaussians go into the object's own frame (pivot at 0, y up); the viewer then
             # places that frame at `pivot` and turns it about y.
             scene["objects"].append({

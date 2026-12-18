@@ -5,3 +5,5 @@ __pycache__/
 checkpoints/
 report/
 node_modules/
+tools/bin/
+target/

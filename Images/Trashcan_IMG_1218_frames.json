@@ -1,0 +1,727 @@
+{
+  "video": "c:\\MyFiles\\UMN Notes\\CSCI 5561\\Apartment-Reorganizer\\Images\\Trashcan\\IMG_1218.MOV",
+  "fps": 29.993847415914683,
+  "video_frames": 975,
+  "frames": [
+    {
+      "name": "frame_0000.jpg",
+      "video_frame": 6,
+      "time_s": 0.2,
+      "sharpness": 2910.176400385181
+    },
+    {
+      "name": "frame_0001.jpg",
+      "video_frame": 16,
+      "time_s": 0.533,
+      "sharpness": 2154.6932601752387
+    },
+    {
+      "name": "frame_0002.jpg",
+      "video_frame": 17,
+      "time_s": 0.567,
+      "sharpness": 2400.443893200514
+    },
+    {
+      "name": "frame_0003.jpg",
+      "video_frame": 31,
+      "time_s": 1.034,
+      "sharpness": 2274.4683125213996
+    },
+    {
+      "name": "frame_0004.jpg",
+      "video_frame": 33,
+      "time_s": 1.1,
+      "sharpness": 1252.966981684913
+    },
+    {
+      "name": "frame_0005.jpg",
+      "video_frame": 43,
+      "time_s": 1.434,
+      "sharpness": 973.9148041494676
+    },
+    {
+      "name": "frame_0006.jpg",
+      "video_frame": 49,
+      "time_s": 1.634,
+      "sharpness": 719.7119876807697
+    },
+    {
+      "name": "frame_0007.jpg",
+      "video_frame": 60,
+      "time_s": 2.0,
+      "sharpness": 391.4011941358024
+    },
+    {
+      "name": "frame_0008.jpg",
+      "video_frame": 73,
+      "time_s": 2.434,
+      "sharpness": 906.8298025438099
+    },
+    {
+      "name": "frame_0009.jpg",
+      "video_frame": 76,
+      "time_s": 2.534,
+      "sharpness": 811.9260653210113
+    },
+    {
+      "name": "frame_0010.jpg",
+      "video_frame": 83,
+      "time_s": 2.767,
+      "sharpness": 513.4438712094154
+    },
+    {
+      "name": "frame_0011.jpg",
+      "video_frame": 96,
+      "time_s": 3.201,
+      "sharpness": 356.20794451648106
+    },
+    {
+      "name": "frame_0012.jpg",
+      "video_frame": 105,
+      "time_s": 3.501,
+      "sharpness": 442.610128087908
+    },
+    {
+      "name": "frame_0013.jpg",
+      "video_frame": 113,
+      "time_s": 3.767,
+      "sharpness": 2037.1855499456713
+    },
+    {
+      "name": "frame_0014.jpg",
+      "video_frame": 115,
+      "time_s": 3.834,
+      "sharpness": 2274.788973031201
+    },
+    {
+      "name": "frame_0015.jpg",
+      "video_frame": 129,
+      "time_s": 4.301,
+      "sharpness": 1524.6691433258995
+    },
+    {
+      "name": "frame_0016.jpg",
+      "video_frame": 131,
+      "time_s": 4.368,
+      "sharpness": 2333.7978797403784
+    },
+    {
+      "name": "frame_0017.jpg",
+      "video_frame": 140,
+      "time_s": 4.668,
+      "sharpness": 1345.1288489556018
+    },
+    {
+      "name": "frame_0018.jpg",
+      "video_frame": 148,
+      "time_s": 4.934,
+      "sharpness": 472.2346678312325
+    },
+    {
+      "name": "frame_0019.jpg",
+      "video_frame": 159,
+      "time_s": 5.301,
+      "sharpness": 380.4096426839193
+    },
+    {
+      "name": "frame_0020.jpg",
+      "video_frame": 167,
+      "time_s": 5.568,
+      "sharpness": 450.0669439000259
+    },
+    {
+      "name": "frame_0021.jpg",
+      "video_frame": 178,
+      "time_s": 5.935,
+      "sharpness": 213.3073521409023
+    },
+    {
+      "name": "frame_0022.jpg",
+      "video_frame": 181,
+      "time_s": 6.035,
+      "sharpness": 251.38874893293968
+    },
+    {
+      "name": "frame_0023.jpg",
+      "video_frame": 188,
+      "time_s": 6.268,
+      "sharpness": 642.1948991337341
+    },
+    {
+      "name": "frame_0024.jpg",
+      "video_frame": 203,
+      "time_s": 6.768,
+      "sharpness": 1541.085679456753
+    },
+    {
+      "name": "frame_0025.jpg",
+      "video_frame": 204,
+      "time_s": 6.801,
+      "sharpness": 1655.6642199584774
+    },
+    {
+      "name": "frame_0026.jpg",
+      "video_frame": 212,
+      "time_s": 7.068,
+      "sharpness": 457.87492189306573
+    },
+    {
+      "name": "frame_0027.jpg",
+      "video_frame": 222,
+      "time_s": 7.402,
+      "sharpness": 562.1523596978083
+    },
+    {
+      "name": "frame_0028.jpg",
+      "video_frame": 229,
+      "time_s": 7.635,
+      "sharpness": 209.42659716779923
+    },
+    {
+      "name": "frame_0029.jpg",
+      "video_frame": 236,
+      "time_s": 7.868,
+      "sharpness": 183.3216054007636
+    },
+    {
+      "name": "frame_0030.jpg",
+      "video_frame": 245,
+      "time_s": 8.168,
+      "sharpness": 93.90156984303792
+    },
+    {
+      "name": "frame_0031.jpg",
+      "video_frame": 259,
+      "time_s": 8.635,
+      "sharpness": 136.06901097802054
+    },
+    {
+      "name": "frame_0032.jpg",
+      "video_frame": 268,
+      "time_s": 8.935,
+      "sharpness": 840.9987672579542
+    },
+    {
+      "name": "frame_0033.jpg",
+      "video_frame": 269,
+      "time_s": 8.969,
+      "sharpness": 902.438882731101
+    },
+    {
+      "name": "frame_0034.jpg",
+      "video_frame": 279,
+      "time_s": 9.302,
+      "sharpness": 68.45268937428793
+    },
+    {
+      "name": "frame_0035.jpg",
+      "video_frame": 290,
+      "time_s": 9.669,
+      "sharpness": 544.8718683538743
+    },
+    {
+      "name": "frame_0036.jpg",
+      "video_frame": 300,
+      "time_s": 10.002,
+      "sharpness": 1028.3715007908952
+    },
+    {
+      "name": "frame_0037.jpg",
+      "video_frame": 303,
+      "time_s": 10.102,
+      "sharpness": 1021.0628186016319
+    },
+    {
+      "name": "frame_0038.jpg",
+      "video_frame": 313,
+      "time_s": 10.435,
+      "sharpness": 624.6544873887804
+    },
+    {
+      "name": "frame_0039.jpg",
+      "video_frame": 317,
+      "time_s": 10.569,
+      "sharpness": 467.98659139871484
+    },
+    {
+      "name": "frame_0040.jpg",
+      "video_frame": 333,
+      "time_s": 11.102,
+      "sharpness": 1075.95359658156
+    },
+    {
+      "name": "frame_0041.jpg",
+      "video_frame": 337,
+      "time_s": 11.236,
+      "sharpness": 1513.4793964936998
+    },
+    {
+      "name": "frame_0042.jpg",
+      "video_frame": 347,
+      "time_s": 11.569,
+      "sharpness": 571.0709349488812
+    },
+    {
+      "name": "frame_0043.jpg",
+      "video_frame": 350,
+      "time_s": 11.669,
+      "sharpness": 715.9649687793684
+    },
+    {
+      "name": "frame_0044.jpg",
+      "video_frame": 363,
+      "time_s": 12.102,
+      "sharpness": 518.99650137736
+    },
+    {
+      "name": "frame_0045.jpg",
+      "video_frame": 368,
+      "time_s": 12.269,
+      "sharpness": 950.9099691175486
+    },
+    {
+      "name": "frame_0046.jpg",
+      "video_frame": 381,
+      "time_s": 12.703,
+      "sharpness": 966.4703605972103
+    },
+    {
+      "name": "frame_0047.jpg",
+      "video_frame": 382,
+      "time_s": 12.736,
+      "sharpness": 587.4411673312527
+    },
+    {
+      "name": "frame_0048.jpg",
+      "video_frame": 392,
+      "time_s": 13.069,
+      "sharpness": 1452.5090886766222
+    },
+    {
+      "name": "frame_0049.jpg",
+      "video_frame": 400,
+      "time_s": 13.336,
+      "sharpness": 1134.1623916282183
+    },
+    {
+      "name": "frame_0050.jpg",
+      "video_frame": 413,
+      "time_s": 13.769,
+      "sharpness": 1277.5509360376996
+    },
+    {
+      "name": "frame_0051.jpg",
+      "video_frame": 415,
+      "time_s": 13.836,
+      "sharpness": 926.0575649105871
+    },
+    {
+      "name": "frame_0052.jpg",
+      "video_frame": 423,
+      "time_s": 14.103,
+      "sharpness": 280.36471557006837
+    },
+    {
+      "name": "frame_0053.jpg",
+      "video_frame": 438,
+      "time_s": 14.603,
+      "sharpness": 618.9153596394667
+    },
+    {
+      "name": "frame_0054.jpg",
+      "video_frame": 439,
+      "time_s": 14.636,
+      "sharpness": 781.284780808437
+    },
+    {
+      "name": "frame_0055.jpg",
+      "video_frame": 450,
+      "time_s": 15.003,
+      "sharpness": 1372.6058565972223
+    },
+    {
+      "name": "frame_0056.jpg",
+      "video_frame": 462,
+      "time_s": 15.403,
+      "sharpness": 979.5878119426961
+    },
+    {
+      "name": "frame_0057.jpg",
+      "video_frame": 471,
+      "time_s": 15.703,
+      "sharpness": 931.0280800778235
+    },
+    {
+      "name": "frame_0058.jpg",
+      "video_frame": 473,
+      "time_s": 15.77,
+      "sharpness": 861.2060329311795
+    },
+    {
+      "name": "frame_0059.jpg",
+      "video_frame": 480,
+      "time_s": 16.003,
+      "sharpness": 441.1925257387327
+    },
+    {
+      "name": "frame_0060.jpg",
+      "video_frame": 488,
+      "time_s": 16.27,
+      "sharpness": 519.9398289996677
+    },
+    {
+      "name": "frame_0061.jpg",
+      "video_frame": 503,
+      "time_s": 16.77,
+      "sharpness": 1928.5864746853108
+    },
+    {
+      "name": "frame_0062.jpg",
+      "video_frame": 504,
+      "time_s": 16.803,
+      "sharpness": 2318.828373987193
+    },
+    {
+      "name": "frame_0063.jpg",
+      "video_frame": 512,
+      "time_s": 17.07,
+      "sharpness": 680.264275172085
+    },
+    {
+      "name": "frame_0064.jpg",
+      "video_frame": 527,
+      "time_s": 17.57,
+      "sharpness": 960.9874175337992
+    },
+    {
+      "name": "frame_0065.jpg",
+      "video_frame": 530,
+      "time_s": 17.67,
+      "sharpness": 848.4901487075615
+    },
+    {
+      "name": "frame_0066.jpg",
+      "video_frame": 540,
+      "time_s": 18.004,
+      "sharpness": 578.8264970422626
+    },
+    {
+      "name": "frame_0067.jpg",
+      "video_frame": 545,
+      "time_s": 18.17,
+      "sharpness": 560.1145002911414
+    },
+    {
+      "name": "frame_0068.jpg",
+      "video_frame": 557,
+      "time_s": 18.57,
+      "sharpness": 719.9237180962459
+    },
+    {
+      "name": "frame_0069.jpg",
+      "video_frame": 563,
+      "time_s": 18.771,
+      "sharpness": 661.0444759072197
+    },
+    {
+      "name": "frame_0070.jpg",
+      "video_frame": 571,
+      "time_s": 19.037,
+      "sharpness": 480.12216189867183
+    },
+    {
+      "name": "frame_0071.jpg",
+      "video_frame": 580,
+      "time_s": 19.337,
+      "sharpness": 413.92513414123914
+    },
+    {
+      "name": "frame_0072.jpg",
+      "video_frame": 591,
+      "time_s": 19.704,
+      "sharpness": 328.0530098794818
+    },
+    {
+      "name": "frame_0073.jpg",
+      "video_frame": 601,
+      "time_s": 20.037,
+      "sharpness": 262.16962916242807
+    },
+    {
+      "name": "frame_0074.jpg",
+      "video_frame": 608,
+      "time_s": 20.271,
+      "sharpness": 491.33876650916227
+    },
+    {
+      "name": "frame_0075.jpg",
+      "video_frame": 615,
+      "time_s": 20.504,
+      "sharpness": 497.4070995835858
+    },
+    {
+      "name": "frame_0076.jpg",
+      "video_frame": 620,
+      "time_s": 20.671,
+      "sharpness": 322.6044806970478
+    },
+    {
+      "name": "frame_0077.jpg",
+      "video_frame": 628,
+      "time_s": 20.938,
+      "sharpness": 163.81640893825957
+    },
+    {
+      "name": "frame_0078.jpg",
+      "video_frame": 641,
+      "time_s": 21.371,
+      "sharpness": 69.89371434936524
+    },
+    {
+      "name": "frame_0079.jpg",
+      "video_frame": 646,
+      "time_s": 21.538,
+      "sharpness": 634.1334993597901
+    },
+    {
+      "name": "frame_0080.jpg",
+      "video_frame": 650,
+      "time_s": 21.671,
+      "sharpness": 91.48352753898715
+    },
+    {
+      "name": "frame_0081.jpg",
+      "video_frame": 660,
+      "time_s": 22.005,
+      "sharpness": 164.96538331281872
+    },
+    {
+      "name": "frame_0082.jpg",
+      "video_frame": 673,
+      "time_s": 22.438,
+      "sharpness": 687.7698751736111
+    },
+    {
+      "name": "frame_0083.jpg",
+      "video_frame": 675,
+      "time_s": 22.505,
+      "sharpness": 523.6178444362876
+    },
+    {
+      "name": "frame_0084.jpg",
+      "video_frame": 689,
+      "time_s": 22.971,
+      "sharpness": 874.9265060897828
+    },
+    {
+      "name": "frame_0085.jpg",
+      "video_frame": 693,
+      "time_s": 23.105,
+      "sharpness": 702.7349212375027
+    },
+    {
+      "name": "frame_0086.jpg",
+      "video_frame": 704,
+      "time_s": 23.471,
+      "sharpness": 139.70512983306128
+    },
+    {
+      "name": "frame_0087.jpg",
+      "video_frame": 708,
+      "time_s": 23.605,
+      "sharpness": 261.17242724833557
+    },
+    {
+      "name": "frame_0088.jpg",
+      "video_frame": 718,
+      "time_s": 23.938,
+      "sharpness": 401.0046876966501
+    },
+    {
+      "name": "frame_0089.jpg",
+      "video_frame": 729,
+      "time_s": 24.305,
+      "sharpness": 2136.9571440923996
+    },
+    {
+      "name": "frame_0090.jpg",
+      "video_frame": 739,
+      "time_s": 24.638,
+      "sharpness": 109.51504582608071
+    },
+    {
+      "name": "frame_0091.jpg",
+      "video_frame": 742,
+      "time_s": 24.738,
+      "sharpness": 867.6708593876401
+    },
+    {
+      "name": "frame_0092.jpg",
+      "video_frame": 755,
+      "time_s": 25.172,
+      "sharpness": 369.6428352859874
+    },
+    {
+      "name": "frame_0093.jpg",
+      "video_frame": 756,
+      "time_s": 25.205,
+      "sharpness": 342.1207332988973
+    },
+    {
+      "name": "frame_0094.jpg",
+      "video_frame": 771,
+      "time_s": 25.705,
+      "sharpness": 650.4699142071006
+    },
+    {
+      "name": "frame_0095.jpg",
+      "video_frame": 776,
+      "time_s": 25.872,
+      "sharpness": 811.4326053864467
+    },
+    {
+      "name": "frame_0096.jpg",
+      "video_frame": 783,
+      "time_s": 26.105,
+      "sharpness": 955.1750690779321
+    },
+    {
+      "name": "frame_0097.jpg",
+      "video_frame": 793,
+      "time_s": 26.439,
+      "sharpness": 1240.5817285603653
+    },
+    {
+      "name": "frame_0098.jpg",
+      "video_frame": 804,
+      "time_s": 26.805,
+      "sharpness": 196.93027663777673
+    },
+    {
+      "name": "frame_0099.jpg",
+      "video_frame": 806,
+      "time_s": 26.872,
+      "sharpness": 205.89197472042508
+    },
+    {
+      "name": "frame_0100.jpg",
+      "video_frame": 817,
+      "time_s": 27.239,
+      "sharpness": 307.85551836412213
+    },
+    {
+      "name": "frame_0101.jpg",
+      "video_frame": 828,
+      "time_s": 27.606,
+      "sharpness": 242.6234107176039
+    },
+    {
+      "name": "frame_0102.jpg",
+      "video_frame": 832,
+      "time_s": 27.739,
+      "sharpness": 203.97720436672634
+    },
+    {
+      "name": "frame_0103.jpg",
+      "video_frame": 844,
+      "time_s": 28.139,
+      "sharpness": 289.67148849960137
+    },
+    {
+      "name": "frame_0104.jpg",
+      "video_frame": 846,
+      "time_s": 28.206,
+      "sharpness": 312.61566690470374
+    },
+    {
+      "name": "frame_0105.jpg",
+      "video_frame": 861,
+      "time_s": 28.706,
+      "sharpness": 281.765772609965
+    },
+    {
+      "name": "frame_0106.jpg",
+      "video_frame": 864,
+      "time_s": 28.806,
+      "sharpness": 243.5928627962842
+    },
+    {
+      "name": "frame_0107.jpg",
+      "video_frame": 876,
+      "time_s": 29.206,
+      "sharpness": 408.3641085773044
+    },
+    {
+      "name": "frame_0108.jpg",
+      "video_frame": 882,
+      "time_s": 29.406,
+      "sharpness": 231.40549706803304
+    },
+    {
+      "name": "frame_0109.jpg",
+      "video_frame": 890,
+      "time_s": 29.673,
+      "sharpness": 218.79457028671078
+    },
+    {
+      "name": "frame_0110.jpg",
+      "video_frame": 901,
+      "time_s": 30.039,
+      "sharpness": 109.09279387267314
+    },
+    {
+      "name": "frame_0111.jpg",
+      "video_frame": 902,
+      "time_s": 30.073,
+      "sharpness": 104.29876079370943
+    },
+    {
+      "name": "frame_0112.jpg",
+      "video_frame": 910,
+      "time_s": 30.34,
+      "sharpness": 106.47498398013644
+    },
+    {
+      "name": "frame_0113.jpg",
+      "video_frame": 926,
+      "time_s": 30.873,
+      "sharpness": 114.15815043131508
+    },
+    {
+      "name": "frame_0114.jpg",
+      "video_frame": 931,
+      "time_s": 31.04,
+      "sharpness": 626.9769110236274
+    },
+    {
+      "name": "frame_0115.jpg",
+      "video_frame": 935,
+      "time_s": 31.173,
+      "sharpness": 38.647368272268054
+    },
+    {
+      "name": "frame_0116.jpg",
+      "video_frame": 946,
+      "time_s": 31.54,
+      "sharpness": 257.3358984058333
+    },
+    {
+      "name": "frame_0117.jpg",
+      "video_frame": 957,
+      "time_s": 31.907,
+      "sharpness": 632.717718367042
+    },
+    {
+      "name": "frame_0118.jpg",
+      "video_frame": 962,
+      "time_s": 32.073,
+      "sharpness": 1585.3033104826561
+    },
+    {
+      "name": "frame_0119.jpg",
+      "video_frame": 970,
+      "time_s": 32.34,
+      "sharpness": 1174.845735383945
+    }
+  ]
+}
