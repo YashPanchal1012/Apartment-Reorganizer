@@ -327,6 +327,11 @@ def main():
         tmp = Path(tmp)
         faint = ~movable & (opacity < args.min_opacity)
         culled = cull_background(params, saved, ~movable & ~faint, args.cull, args.min_views)
+        # Gaussians tools/inpaint_scene.py added fill the spot the object leaves: they sit right where
+        # object_leftovers looks and few photos see them, so exempt them from both cuts.
+        patch = saved["inpaint_patch"].numpy() if "inpaint_patch" in saved else np.zeros(n, dtype=bool)
+        culled |= patch & ~faint
+        leftovers &= ~patch
         keep_bg = culled & ~leftovers
         size = write_spz(params, torch.from_numpy(keep_bg), out / "background.spz", args.max_sh, tmp)
         print(f"background.spz: {keep_bg.sum():,} of {(~movable).sum():,} Gaussians ({faint.sum():,} faint "
