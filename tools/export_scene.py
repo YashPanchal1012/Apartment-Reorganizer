@@ -21,6 +21,9 @@ the files untransformed means view-dependent color (spherical harmonics) never h
 Usage (from the repo root, with the project's .venv):
   python tools/export_scene.py ethan_table --object globe
   python tools/export_scene.py ethan_table --object globe=17 --object lamp=93
+  # the same scene twice, unculled and culled, as two entries in the viewer:
+  python tools/export_scene.py ethan_table --object globe --cull 0 --min-views 0 --min-opacity 0
+  python tools/export_scene.py ethan_table --object globe --name ethan_table_culled
 
 --object NAME uses outputs/<scene>/segmentation/selection.pt (the click-based segmentation).
 --object NAME=ID uses Gaussian Grouping's outputs/<scene>/segmentation/gg_object_ids.pt.
@@ -52,6 +55,8 @@ def parse_args():
     p.add_argument("--object", action="append", dest="objects", metavar="NAME[=ID]",
                    help="a movable object (repeatable). Default: one object named 'object' from selection.pt")
     p.add_argument("--title", help="name shown in the viewer's scene picker")
+    p.add_argument("--name", help="folder under web/scenes and id in the viewer (default: the scene name). "
+                                  "Use it to export one scene several ways, e.g. with and without culling")
     p.add_argument("--min-opacity", type=float, default=0.02,
                    help="drop background Gaussians below this opacity (default 0.02: no visible change)")
     p.add_argument("--cull", type=float, default=0.5,
@@ -309,11 +314,14 @@ def main():
     origin = first["pivot"]
     to_view = lambda p: M @ (p - origin)
 
-    out = args.out / args.scene
+    web_name = args.name or args.scene
+    if not web_name.replace("_", "").replace("-", "").isalnum():
+        sys.exit(f"Scene name {web_name!r}: use letters, digits, - and _ only (it becomes a folder name).")
+    out = args.out / web_name
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    scene = {"name": args.scene, "title": args.title or args.scene.replace("_", " ").title(),
+    scene = {"name": web_name, "title": args.title or web_name.replace("_", " ").title(),
              "units": "COLMAP units (arbitrary scale)", "objects": [], "cameras": []}
     keep_obj = {name: drop_object_floaters(xyz, opacity, mask, geometry[name]["height"], args.object_margin,
                                            args.solid)
@@ -377,8 +385,8 @@ def main():
 
     index_path = args.out / "index.json"
     index = json.loads(index_path.read_text()) if index_path.exists() else {"scenes": []}
-    index["scenes"] = [s for s in index["scenes"] if s["name"] != args.scene]
-    index["scenes"].append({"name": args.scene, "title": scene["title"]})
+    index["scenes"] = [s for s in index["scenes"] if s["name"] != web_name]
+    index["scenes"].append({"name": web_name, "title": scene["title"]})
     index_path.write_text(json.dumps(index, indent=2))
     print(f"Wrote {out} ({len(scene['cameras'])} photo views) and updated {index_path}")
 

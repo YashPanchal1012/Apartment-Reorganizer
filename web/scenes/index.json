@@ -11,6 +11,14 @@
     {
       "name": "yash_livingroom_fullres_merged",
       "title": "Yash's living room (Brush, 15k steps)"
+    },
+    {
+      "name": "ethan_table_new_fullres",
+      "title": "Ethan's table, video (Brush, 15k steps)"
+    },
+    {
+      "name": "ethan_table_new_fullres_culled",
+      "title": "Ethan's table, video, culled (Brush, 15k steps)"
     }
   ]
 }
