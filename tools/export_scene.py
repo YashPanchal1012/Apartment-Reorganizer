@@ -46,6 +46,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from gsplat import export_splats
+from scipy.ndimage import label
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
@@ -74,8 +75,10 @@ def parse_args():
     p.add_argument("--min-views", type=int, default=3,
                    help="drop background Gaussians that visibly contribute to fewer photos than this "
                         "(default 3): mostly floaters, seen once or twice and smeared everywhere else")
-    p.add_argument("--max-sh", type=int, default=1, choices=[0, 1, 2, 3],
-                   help="spherical-harmonic degree kept for view-dependent color (default 1)")
+    p.add_argument("--max-sh", type=int, default=3, choices=[0, 1, 2, 3],
+                   help="spherical-harmonic degree kept for view-dependent color (default 3, all of it: "
+                        "degree 1 loses highlights and glass, 3 dB worse on the globe in the photos, and "
+                        "saves only a quarter of the file)")
     p.add_argument("--object-margin", type=float, default=0.03,
                    help="drop an object's Gaussians farther than this share of its height from its solid "
                         "body (default 0.03), and background Gaussians closer than that above its surface: "
@@ -207,21 +210,35 @@ def cull_background(params, saved, candidates, fraction, min_views):
 
 
 def drop_object_floaters(xyz, opacity, mask, height, margin, solid=SOLID):
-    """Keep the Gaussians of an object that lie within `margin * height` of its solid body: the largest
-    connected piece of its solid Gaussians, linked when closer than 4% of its height. Wisps of nearby
-    things that the segmentation's masks pulled in float apart from the body and go. Some fill inside
-    the object, which no photo sees, may go too; that changes nothing visible."""
+    """Keep the Gaussians of an object that hang together with its solid body: the largest connected
+    piece of its solid Gaussians (linked when closer than 8% of its height), plus every Gaussian of the
+    object joined to it through a chain of the object's Gaussians at most `margin * height` apart. Wisps
+    of nearby things that the segmentation's masks pulled in float apart from the body and go.
+
+    Only the solid Gaussians are too few to go by alone: on the globe 12% of the Gaussians are solid,
+    and most of what the photos show of it is see-through Gaussians farther than the margin from any
+    solid one. Keeping only those near a solid one left the globe hollow (8 dB worse on it in the
+    training photos); following the chains keeps all of it (0.01 dB)."""
     if margin <= 0:
         return mask
     solid_ids = np.where(mask & (opacity >= solid))[0]
-    pairs = cKDTree(xyz[solid_ids]).query_pairs(0.04 * height, output_type="ndarray")
+    pairs = cKDTree(xyz[solid_ids]).query_pairs(0.08 * height, output_type="ndarray")
     graph = coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(len(solid_ids),) * 2)
     _, piece = connected_components(graph, directed=False)
     body = solid_ids[piece == np.bincount(piece).argmax()]
+    # Chains through all of the object's Gaussians: grid cells `margin * height` wide, joined to their 26
+    # neighbours, so links up to about twice that.
     members = np.where(mask)[0]
-    dist, _ = cKDTree(xyz[body]).query(xyz[members], distance_upper_bound=margin * height)
+    lo = xyz[members].min(axis=0)
+    cell = max(margin * height, float(np.ptp(xyz[members], axis=0).max()) / 400)
+    ijk = np.floor((xyz[members] - lo) / cell).astype(np.int64)
+    filled = np.zeros(ijk.max(axis=0) + 1, dtype=bool)
+    filled[tuple(ijk.T)] = True
+    labels, _ = label(filled, structure=np.ones((3, 3, 3), dtype=bool))
+    cell_label = labels[tuple(ijk.T)]
+    body_labels = np.unique(labels[tuple(np.floor((xyz[body] - lo) / cell).astype(np.int64).T)])
     keep = np.zeros_like(mask)
-    keep[members[np.isfinite(dist)]] = True
+    keep[members[np.isin(cell_label, body_labels)]] = True
     return keep
 
 
@@ -407,20 +424,22 @@ def main():
                 scene["objects"][-1]["shadow"] = shadow_for_viewer(shadows[name], g, M)
 
         if not args.no_collision:
-            obstacles, blocks, per_object = collision_data(
+            obstacles, blocks, surfaces, per_object, voxel = collision_data(
                 xyz, params["quats"].numpy().astype(np.float64), params["scales"].numpy().astype(np.float64),
                 opacity, keep_bg, [(name, keep_obj[name], geometry[name]) for name in masks], M, origin, args.solid)
             # float32 (N, 9), then uint8 (N,). Not .bin: some web filters answer a .bin download with an
             # empty 204 instead of the file.
             (out / "collision.dat").write_bytes(obstacles.tobytes() + blocks.tobytes())
-            scene["collision"] = {"file": "collision.dat", "obstacles": len(obstacles),
+            scene["collision"] = {"file": "collision.dat", "obstacles": len(obstacles), "voxel": round(voxel, 6),
                                   "sigma_scale": SIGMA_SCALE, "contact_tol": CONTACT_TOL,
-                                  "body_margin": BODY_MARGIN, "bisection_steps": BISECTION_STEPS}
+                                  "body_margin": BODY_MARGIN, "bisection_steps": BISECTION_STEPS,
+                                  "surfaces": surfaces}
             for o, c in zip(scene["objects"], per_object):
-                o["body"], o["support"] = c["body"], c["support"]
-                print(f"{o['name']}: {len(c['body'])} body ellipsoids; {c['obstacles']:,} obstacles "
-                      f"({c['obstacles_ignored']:,} that touch it or lie inside its outline where it stands are ignored)")
-            print(f"collision.dat: {len(obstacles):,} obstacles, {(out / 'collision.dat').stat().st_size / 1e6:.1f} MB")
+                o["body"] = c["body"]
+                print(f"{o['name']}: {len(c['body'])} body ellipsoids; {c['obstacles_ignored']:,} obstacles that "
+                      f"touch it or lie inside its outline where it stands are ignored")
+            print(f"collision.dat: {len(obstacles):,} obstacles (Gaussians merged per {voxel:.3f} voxel), "
+                  f"{len(surfaces)} surfaces, {(out / 'collision.dat').stat().st_size / 1e6:.1f} MB")
 
     # Photo cameras for preset views: the start photo, then others spread over the walk that see the
     # first object. COLMAP cameras look down +z with y down; three.js cameras look down -z with y up.

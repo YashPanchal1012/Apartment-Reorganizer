@@ -8,15 +8,15 @@
       "file": "globe.spz",
       "local": {
         "position": [
-          0.740843,
-          1.348797,
-          -0.039099
+          0.862713,
+          1.53161,
+          0.002779
         ],
         "quaternion": [
-          0.65040734,
-          -0.24190438,
-          0.66444132,
-          0.27743521
+          0.64826501,
+          -0.2794312,
+          0.64955231,
+          0.28240481
         ]
       },
       "pivot": [
@@ -24,381 +24,1170 @@
         0.0,
         0.0
       ],
-      "height": 0.981901,
-      "radius": 0.519554,
-      "footprint_radius": 0.290762,
+      "height": 1.218017,
+      "radius": 0.515311,
+      "footprint_radius": 0.24372,
       "plane_found": true,
+      "shadow": {
+        "origin": [
+          0.036968,
+          -0.002204,
+          -0.025881
+        ],
+        "u": [
+          0.999994,
+          0.003554,
+          -1.6e-05
+        ],
+        "v": [
+          -2.8e-05,
+          0.003428,
+          -0.999994
+        ],
+        "n": [
+          -0.003554,
+          0.999988,
+          0.003428
+        ],
+        "cell": 0.025977703219534798,
+        "reach": 4.156432515125568,
+        "start": [
+          134,
+          143
+        ],
+        "rows": 52,
+        "cols": 54,
+        "band": [
+          -0.490951,
+          0.049095
+        ],
+        "ratio": "//////////////////////////////////////////////////////////////////////////////////////////////7+/v7+/v7+/v////////////////////////////////////////////////////////7+/Pv6+fj4+Pn7/P7//////////////////////////////////////////////////////vz69vHt6ujo6Ovw9vv+//////////////////////////////////////////////////79+vbv5dvSzMnIyc7a6fb8/v///////////////////////////////////////////////vz48ujayrqtpaGfoaq+2O34/P3+/v7+/v7+/v/////////////////////////////////+/Pfu4dC9qpmMhIB+gIukxODw9vf39/f4+Pn6/P7///////////////////////////////789uzdybSfjYB3cm5sbXeOrsrc4+Xl5eXl5unv9vv+/////////////////////////////vz37NvFrpiHe3Nva2hmZmx7kqq5wMHBwcHCxMvY6PX7/v///////////////////////////fnu3casloV5cm5saWdkYmRreIaQlJWVlZWVmaS51Or2+/7////////////////////////++vLiyq+XhXlzb21raWZjYWBhZmxwcnJycXFydYKbu9fp9Pr9//////////////////////789unSt5yIe3RwbmxraGZjYV5dXl9gYWBgYF9fYm2Dn7rR5PL6/f////////////////////35793Cpo5/dnFubGtpZ2VjYF5dXFxcW1taWllZW2Fvgpixy+Ly+v3//////////////////vz15tC0moZ5cm1raGdlZGNiYF5dXVxbWlpZWVhYWVxibHuRrcrj8/r9/v///////////////fnv3MOokYB1bmlmY2FgX19fX15eXl1cW1pZWVhYWVpdYWp5kK7N5fL5/P3+///////////+/Pbo0rmgi3xya2ZjYF1cW1tbXF1eX15dXFtaWVlZWltcXmJqepOyzuDr8/n8/v/////////++vHgybCaiHtybGdjX1xaWFhYWVtdX19fXlxbWlpaW1xdX2BjbH2VrcHR4O32+/3+///////9+O3ZwamWh311b2plYV1bWFdXV1lcXmBgX11cW1pbW11eX19gZGx7i5uswdbn8vn9/v/////99ujSuqSUiYF7dW9pZGBcWlhXV1hbXmBhYF5dXFtbXF1eX19fYGNpcXuJnrbM3+74/P7///789OTMtKCTi4aBe3RtZ2JfXFpYWFlbXmFiYV9eXFxcXV5eX15eXl9hZGlxgJOrxd3v+f3///778d/Gr52TjoqGgXpya2ZiX11bWltdYGNkY2FfXV1eXl9fX19eXl9fYGJlbXqOqsnk9fz+//7679vCq5yUkI6Lhn93cGpnY2FfXl9hY2VmZGJgX19fYGFhYGBfX2BgYWFhZW18l7ra8Pv+//757di/qp2WkpGPi4V9dnBsaWZkY2NlZ2lpZ2RhYGBhYmNjYmFgYGFhYWFhY2h1jrHV7vr+//3469a+qp6YlZSSkIqDfHZyb2xpaGhqbG1saWZjYmJjZGRkY2JiYmJiYmJiZGh0i67T7fr+//3469a+q6CbmZiXlZGJgnx3dHFvbm5ub3Bva2hlZGRlZmZmZWRkZGRkY2NkZmp1jK/T7fr+//3469a/raKenZ2enZmSioN9eXZ0c3JxcnJwbWlnZmZnaGhoZ2ZmZmVlZWVmaG15kLLV7vr+//357dnBr6WioqSmpqOck4qDfnp3dXRzcnJxbmpoaGhpaWlpaWhoZ2dmZmdoa3F+lrjZ8Pv+//7679zFs6ilp6qur62mnZKIgXx5dnRzcnJwbmtpaWpra2tqamlpaWhoaGlrb3aFn8Df8/z+//778uHLuKypq6+ztbSuo5eMg315dnRycXFwbmtqamtsbGtrampqampqamxvdH6Pqsrl9v3///789ebSvrGtrbG1uLexppmOhX56dnRycXBvbWxra2xsbGxsa2tra2xtbnF1fIeatdTr+P3////9+Ozaxrewr7G1t7awppqQh4B7d3RycXBvbWxrbGxtbW1sbGxtbW9ydXl9hJCmwt3x+/7////++vHiz760sLCytLOtpZuSioN+eXZ0cnFvbm1sbW1ubm5ubm5vcnV6foKFjZuyzub2/P7////+/Pbq2Ma5srCwsK+qo5yUjYeCfXp3dXNxb25ubm9wcXFxcXJ0eH6EiIuOl6jA2u75/f///////fnw4c/AtbCvrqyoo56Yko2IhYJ+e3d0cnBxcXN0dXV1dnd6gIeNkZOXorbP5fT8/v///////vz26tnIu7OvrauopaGdmZWSj4yJhH96d3V1dnd4eXp6e32CiZCVmJuiscbd7/n9//////////358eLSw7iyr6yqqKakoZ6cm5iUj4qEf3x7e3x9fn5/gYWLkpicnqSvwdbp9vz+//////////789uvczcC3srCurKuqqKalo6GdmZSPioaDgoKCgoOFiY6UmZ6hprC/0uXz+/7////////////++vPn2Mq/uLSxsK+urKuqqKajoJ2ZlZGOjIqJiouNkZWbn6Spsr/Q4vD5/f/////////////+/fnx5dfKwLm1s7Gwr66tq6mnpaOhnpyZlpSTkpOVmJygpqy1wdHh7/j8/v///////////////vz48OXYzMK7t7SysbCvrqyqqKempKOhn5ybmpqbnaGnrrjF1OPv9/z+//////////////////78+PDm28/Gv7q2tbSysK+tq6qpqKimpKKgn5+fo6ixvMnX5fD4/P7////////////////////+/Pjy6t/VzMS+u7m2tLKwr62sq6uqqKako6SmrLbBztzo8vn8/v///////////////////////v369e7l3NPMxsK+u7i2s7Gwr66trKuqqauxvMjV4uz0+v3+//////////////////////////79+/jy7OTd19HMx8PAvLq3tbSzs7KysrbAztzo8ff7/f7//////////////////////////////v369/Lt6OPd2NTQzMjEv728vLy8vcPQ3+z1+vz+//////////////////////////////////7+/Pr49fLu6ubj39rVzsnGxcXGydHe7Pb7/f7//////////////////////////////////////v79/Pr49vTy7+zm39fSz87Q1d/r9fv+/////////////////////////////////////////////v79/fz7+ffz7ebg3Nrc4uv0+v3///////////////////////////////////////////////////7+/v379/Lu6unr7/X6/f7///////////////////////////////////////////////////////7+/Pr49vX2+fv9/v///////////////////////////////////////////////////////////v79/Pz8/f7//////////////////////////////////////////////////////////////////v7+////////////////////////////"
+      },
       "body": [
         [
-          -0.395785,
-          0.827543,
-          -0.077993,
-          0.012442,
-          0.006319,
-          -0.000992,
-          0.013426,
-          0.002199,
-          0.021186
+          0.293941,
+          0.396454,
+          -0.147805,
+          0.024023,
+          0.005146,
+          0.01113,
+          0.017494,
+          -0.00222,
+          0.029505
         ],
         [
-          -0.030686,
-          0.362807,
-          0.419814,
-          0.076903,
-          -0.015492,
-          -0.006045,
-          0.08755,
-          0.027457,
-          0.02528
+          0.275945,
+          0.465874,
+          -0.062129,
+          0.044729,
+          0.004655,
+          0.009703,
+          0.031668,
+          0.004069,
+          0.047961
         ],
         [
-          0.12852,
-          0.807087,
-          -0.307734,
-          0.032819,
-          -0.008334,
-          0.008763,
-          0.033926,
-          0.017579,
-          0.034934
+          0.329199,
+          0.357226,
+          -0.038904,
+          0.040354,
+          0.007724,
+          -0.0088,
+          0.037638,
+          0.009383,
+          0.047349
         ],
         [
-          -0.055353,
-          0.855781,
-          -0.313018,
-          0.031646,
-          0.003733,
-          0.004896,
-          0.019228,
-          0.01334,
-          0.021611
+          0.216486,
+          0.347027,
+          0.053318,
+          0.044465,
+          -0.001865,
+          -0.002132,
+          0.028471,
+          0.004544,
+          0.040385
         ],
         [
-          -0.034473,
-          0.767028,
-          0.376247,
-          0.035075,
-          0.0009,
-          -0.003827,
-          0.020606,
-          -0.007703,
-          0.013448
+          0.225785,
+          0.281023,
+          -0.038698,
+          0.026575,
+          0.002525,
+          -0.002202,
+          0.022477,
+          -0.001078,
+          0.014884
         ],
         [
-          -0.173452,
-          0.963763,
-          -0.002489,
-          0.033197,
-          0.005692,
-          -0.001196,
-          0.009444,
-          -0.000859,
-          0.031798
+          0.126409,
+          0.347475,
+          -0.144088,
+          0.01751,
+          -0.002838,
+          7.8e-05,
+          0.026326,
+          0.000115,
+          0.026485
         ],
         [
-          -0.508847,
-          0.638341,
-          -0.040051,
-          0.004796,
-          0.003165,
-          -0.001279,
-          0.01511,
-          -0.001761,
-          0.015052
+          -0.032046,
+          1.125118,
+          0.252208,
+          0.038192,
+          -0.004189,
+          0.002766,
+          0.021089,
+          -0.005939,
+          0.027748
         ],
         [
-          0.107642,
-          0.929108,
-          0.102825,
-          0.044024,
-          -0.010504,
-          -0.00323,
-          0.016412,
-          -0.003098,
-          0.034295
+          0.036411,
+          1.164016,
+          0.147357,
+          0.029235,
+          0.002714,
+          0.002503,
+          0.043199,
+          0.002496,
+          0.030411
         ],
         [
-          -0.420479,
-          0.656799,
-          0.236645,
-          0.030056,
-          0.005435,
-          0.023266,
-          0.02709,
-          -0.002485,
-          0.046715
+          -0.059806,
+          1.182418,
+          0.147095,
+          0.011737,
+          0.000947,
+          -0.00045,
+          0.007166,
+          -0.001984,
+          0.011364
         ],
         [
-          -0.242078,
-          0.847097,
-          -0.273464,
-          0.038658,
-          0.007093,
-          -0.009055,
-          0.025207,
-          0.011839,
-          0.031054
+          -0.024833,
+          1.169706,
+          -0.19821,
+          0.030613,
+          -0.000634,
+          -0.005228,
+          0.013542,
+          0.006872,
+          0.025174
         ],
         [
-          0.10204,
-          0.847945,
-          0.242465,
-          0.044399,
-          -0.02013,
-          -0.001357,
-          0.036569,
-          -0.00829,
-          0.036787
+          -0.146045,
+          1.118296,
+          -0.241912,
+          0.017991,
+          0.001014,
+          -0.003727,
+          0.014855,
+          0.00989,
+          0.027545
         ],
         [
-          -0.295844,
-          0.80403,
-          0.267592,
-          0.025671,
-          0.004575,
-          0.012279,
-          0.016912,
-          -0.006602,
-          0.022355
+          0.430909,
+          1.019753,
+          -0.103384,
+          0.039206,
+          -0.000881,
+          0.01229,
+          0.038629,
+          0.003879,
+          0.035589
         ],
         [
-          -0.35449,
-          0.682158,
-          -0.322767,
-          0.0327,
-          0.009747,
-          -0.017024,
-          0.024054,
-          0.000446,
-          0.024072
+          0.368173,
+          1.098541,
+          -0.068712,
+          0.017203,
+          0.000413,
+          -0.005034,
+          0.013402,
+          -0.000861,
+          0.014916
         ],
         [
-          -0.462245,
-          0.745129,
-          0.020631,
-          0.009332,
-          0.005265,
-          0.000833,
-          0.015114,
-          -0.001612,
-          0.025556
+          0.308955,
+          1.105874,
+          -0.122519,
+          0.01669,
+          0.003547,
+          0.003642,
+          0.018356,
+          0.004562,
+          0.013399
         ],
         [
-          -0.198375,
-          0.660911,
-          0.406589,
-          0.042675,
+          -0.289703,
+          1.097538,
+          0.047557,
+          0.018548,
+          0.009754,
+          0.003134,
+          0.015377,
+          0.000835,
+          0.019609
+        ],
+        [
+          0.167175,
+          1.082216,
+          -0.290621,
+          0.029005,
+          -0.009759,
+          -0.006539,
+          0.036199,
+          0.01697,
+          0.033497
+        ],
+        [
+          0.173826,
+          1.136185,
+          -0.202146,
+          0.005763,
+          -0.000666,
+          0.000161,
+          0.003926,
+          -2.3e-05,
+          0.0048
+        ],
+        [
+          0.223949,
+          1.081296,
+          -0.22485,
+          0.028035,
+          0.004546,
+          -0.000459,
+          0.033056,
+          -0.009192,
+          0.023362
+        ],
+        [
+          0.220565,
+          0.977466,
+          -0.328281,
+          0.034713,
+          0.007222,
+          -0.009277,
+          0.036342,
+          -0.013406,
+          0.040806
+        ],
+        [
+          0.256142,
+          0.840514,
+          -0.382658,
+          0.013148,
+          0.003616,
+          0.003789,
+          0.021124,
+          0.005231,
+          0.013261
+        ],
+        [
+          -0.117545,
+          0.898276,
+          0.41554,
+          0.021508,
+          -1.1e-05,
+          0.001244,
+          0.036344,
+          -0.005866,
+          0.01321
+        ],
+        [
+          -0.133497,
+          1.030274,
+          0.339097,
+          0.009933,
+          0.000436,
+          0.001674,
+          0.009063,
+          -0.002809,
+          0.008102
+        ],
+        [
+          -0.244274,
+          0.934342,
+          0.332661,
+          0.019139,
+          0.004616,
+          0.003527,
+          0.04689,
+          -0.015592,
+          0.021428
+        ],
+        [
+          -0.209237,
+          1.09743,
+          0.207342,
+          0.018931,
+          0.006891,
+          0.002264,
+          0.016151,
+          -0.009865,
+          0.023821
+        ],
+        [
+          -0.044249,
+          0.398874,
+          -0.244566,
+          0.044657,
+          0.009581,
+          0.000869,
+          0.047277,
+          0.001873,
+          0.028205
+        ],
+        [
+          0.01786,
+          0.581866,
+          -0.353128,
+          0.029282,
+          0.001873,
+          0.0013,
+          0.031906,
+          0.000461,
+          0.049304
+        ],
+        [
+          0.121387,
+          0.582543,
+          -0.422631,
+          0.045328,
+          0.000492,
+          0.007277,
+          0.043728,
+          -0.009206,
+          0.026102
+        ],
+        [
+          -0.056264,
+          0.634379,
+          -0.443495,
+          0.025763,
+          0.007687,
+          -0.0014,
+          0.036173,
+          -0.010156,
+          0.024376
+        ],
+        [
+          -0.171888,
+          0.681613,
+          -0.405495,
+          0.032946,
+          0.003463,
+          -0.007134,
+          0.029495,
+          -0.003132,
+          0.02416
+        ],
+        [
+          -0.168359,
+          0.330025,
+          -0.047284,
+          0.053823,
+          -0.011131,
+          -0.000104,
+          0.02781,
+          0.004075,
+          0.030338
+        ],
+        [
+          -0.119979,
+          0.364467,
+          -0.133737,
+          0.031682,
+          -0.004605,
+          -0.009271,
+          0.020852,
+          0.002942,
+          0.030055
+        ],
+        [
+          -0.187881,
+          0.349501,
+          0.13949,
+          0.03003,
+          -0.007656,
+          0.003422,
+          0.015139,
+          -0.004092,
+          0.019264
+        ],
+        [
+          -0.097839,
+          0.381856,
+          0.214962,
+          0.047154,
+          -0.000391,
+          -0.014967,
+          0.04046,
+          -0.003909,
+          0.038296
+        ],
+        [
+          -0.171387,
+          0.272037,
+          0.03948,
+          0.030201,
+          0.007834,
+          0.002448,
+          0.03625,
+          0.00081,
+          0.021457
+        ],
+        [
+          -0.100398,
+          0.242284,
+          0.020172,
+          0.027337,
+          0.002438,
+          -0.001174,
+          0.024633,
+          -0.000887,
+          0.022299
+        ],
+        [
+          -0.140413,
+          0.029962,
+          0.088069,
+          0.012072,
+          0.001622,
+          -0.000627,
+          0.013073,
+          -0.004755,
+          0.019479
+        ],
+        [
+          0.205003,
+          1.179118,
+          -0.026539,
+          0.023109,
+          -0.001996,
+          -0.008992,
+          0.016509,
+          0.000401,
+          0.042894
+        ],
+        [
+          0.077836,
+          1.202582,
+          -0.061624,
+          0.021667,
+          -0.002493,
+          -0.002972,
+          0.012504,
+          0.00312,
+          0.048512
+        ],
+        [
+          0.018413,
+          0.29814,
+          0.038476,
+          0.026749,
+          6e-06,
+          8.7e-05,
+          0.024734,
+          0.001894,
+          0.026444
+        ],
+        [
+          0.091253,
+          0.330673,
+          0.112699,
+          0.033826,
+          -0.001955,
+          -0.005122,
+          0.030216,
+          -0.000117,
+          0.046532
+        ],
+        [
+          0.04514,
+          0.312232,
+          -0.14901,
+          0.032256,
+          -0.002423,
+          0.003864,
+          0.015829,
+          -0.00214,
+          0.027014
+        ],
+        [
+          0.079933,
+          0.254571,
+          -0.020153,
+          0.040578,
+          -0.004383,
+          -0.003874,
+          0.024612,
+          -0.002936,
+          0.019907
+        ],
+        [
+          -0.007217,
+          0.206393,
+          0.004603,
+          0.015955,
+          -0.002445,
+          -0.001249,
+          0.011877,
+          0.000236,
+          0.009346
+        ],
+        [
+          -0.074602,
+          0.054715,
+          0.093386,
+          0.008638,
+          0.00101,
+          -0.001119,
+          0.007191,
+          -0.000385,
+          0.011457
+        ],
+        [
+          0.023274,
+          0.12807,
+          0.004679,
+          0.027548,
+          0.000475,
+          0.00222,
+          0.028881,
+          -0.005478,
+          0.032515
+        ],
+        [
+          0.065271,
+          0.049267,
+          -0.06418,
+          0.049429,
+          -0.009884,
+          0.004325,
+          0.036851,
+          -0.0025,
+          0.053198
+        ],
+        [
+          -0.382147,
+          0.984657,
+          0.088918,
+          0.012847,
+          0.004898,
+          0.003476,
+          0.016427,
+          0.002141,
+          0.015953
+        ],
+        [
+          -0.411512,
+          0.862876,
+          0.149596,
+          0.019864,
+          0.007181,
+          0.006087,
+          0.033755,
+          0.007848,
+          0.02508
+        ],
+        [
+          -0.341445,
+          0.911741,
+          0.246856,
+          0.016,
+          0.004603,
+          0.001855,
+          0.023484,
+          -0.003128,
+          0.01821
+        ],
+        [
+          0.151421,
+          1.113598,
+          0.220909,
+          0.039887,
+          -0.002116,
+          0.000127,
+          0.042137,
+          -0.001745,
+          0.044613
+        ],
+        [
+          0.216218,
+          1.143024,
+          0.132026,
+          0.027881,
+          -0.007378,
+          -0.003243,
+          0.014092,
+          -0.000366,
+          0.018286
+        ],
+        [
+          0.232377,
+          1.026743,
+          0.254207,
+          0.0246,
+          -0.004709,
+          -0.005024,
+          0.022128,
+          -0.000193,
+          0.034984
+        ],
+        [
+          0.35468,
+          0.93561,
+          0.232829,
+          0.023937,
+          0.000131,
+          -0.009626,
+          0.026619,
+          -0.009837,
+          0.042124
+        ],
+        [
+          0.303365,
+          0.536973,
+          0.214197,
+          0.027431,
+          -0.002834,
+          0.000269,
+          0.02058,
+          0.001923,
+          0.031658
+        ],
+        [
+          0.388535,
+          0.603966,
+          0.228858,
+          0.030145,
+          0.00039,
+          -0.00049,
+          0.047091,
+          0.004118,
+          0.045408
+        ],
+        [
+          0.270513,
+          0.641102,
+          0.347802,
+          0.030856,
+          0.008071,
+          -0.002495,
+          0.050881,
+          0.004549,
+          0.027812
+        ],
+        [
+          0.19885,
+          0.4721,
+          0.28306,
+          0.017535,
+          -0.000229,
+          -0.001516,
+          0.017271,
+          -0.001624,
+          0.023776
+        ],
+        [
+          0.252569,
+          0.408795,
+          0.175492,
+          0.028315,
+          0.005104,
+          -0.008365,
+          0.018951,
+          -0.001267,
+          0.019299
+        ],
+        [
+          0.104577,
+          0.395784,
+          0.231278,
+          0.030785,
+          -0.004512,
+          -0.003233,
+          0.041279,
+          0.000141,
+          0.032211
+        ],
+        [
+          -0.102812,
+          1.197271,
+          -0.000157,
+          0.034989,
+          0.00665,
+          0.000667,
+          0.009905,
+          -0.000287,
+          0.036005
+        ],
+        [
+          0.069934,
+          0.506272,
+          0.381293,
+          0.041394,
+          0.007866,
+          0.000404,
+          0.046768,
+          0.0023,
+          0.03232
+        ],
+        [
+          -0.028875,
+          0.43757,
+          0.278269,
+          0.054432,
+          0.002686,
+          -0.000394,
+          0.030043,
+          -0.002597,
+          0.02999
+        ],
+        [
+          -0.050309,
+          0.512612,
+          0.352692,
+          0.023083,
+          -0.003082,
+          -0.001136,
+          0.017484,
+          0.003817,
+          0.018079
+        ],
+        [
+          -0.022759,
+          0.668983,
+          0.452679,
+          0.008966,
+          -0.000906,
+          0.000144,
+          0.025425,
+          0.002971,
+          0.00794
+        ],
+        [
+          -0.129661,
+          0.616098,
+          0.408525,
+          0.022964,
+          0.002722,
+          0.000697,
+          0.025999,
+          -0.001467,
+          0.025519
+        ],
+        [
+          -0.121507,
+          0.74256,
+          0.447991,
+          0.003137,
+          0.000231,
+          0.000294,
+          0.002631,
+          7.2e-05,
+          0.002335
+        ],
+        [
+          0.094866,
+          0.672763,
+          0.444196,
+          0.041953,
+          1.9e-05,
+          -0.003715,
+          0.036719,
+          0.004555,
+          0.016828
+        ],
+        [
+          -0.403515,
+          0.950175,
+          -0.055236,
+          0.016534,
+          0.01374,
+          -0.005947,
+          0.039801,
+          -0.001456,
+          0.047866
+        ],
+        [
+          0.090398,
+          1.030662,
+          0.345027,
+          0.025906,
+          -0.004165,
+          0.001057,
+          0.023957,
+          -0.006389,
+          0.023571
+        ],
+        [
+          -0.018403,
+          1.040383,
+          0.356717,
+          0.009355,
+          0.001426,
+          -0.000918,
+          0.014312,
+          -0.007006,
+          0.011352
+        ],
+        [
+          0.027932,
+          0.897922,
+          0.423252,
+          0.031988,
+          -0.002765,
+          -0.001411,
+          0.038718,
+          -0.00519,
+          0.014763
+        ],
+        [
+          0.248229,
+          0.861396,
+          0.378445,
+          0.017403,
+          -0.00333,
+          -0.003307,
+          0.017431,
+          -0.002404,
+          0.009298
+        ],
+        [
+          0.112352,
+          0.944676,
+          0.393373,
+          0.015697,
+          1e-06,
+          -0.001204,
+          0.013736,
+          0.000559,
+          0.01212
+        ],
+        [
+          -0.022044,
+          1.045094,
+          -0.353183,
+          0.037693,
+          0.00577,
+          0.002692,
+          0.030023,
+          0.002242,
+          0.019855
+        ],
+        [
+          0.074479,
+          1.087515,
+          -0.314604,
+          0.014214,
+          -0.003574,
+          -0.00272,
+          0.012937,
+          0.006038,
+          0.013411
+        ],
+        [
+          -0.244886,
+          0.813541,
+          -0.375416,
+          0.035124,
+          -0.000946,
+          -0.011296,
+          0.027073,
           -0.001737,
-          0.00951,
-          0.051723,
-          -0.011846,
-          0.016685
+          0.02276
         ],
         [
-          -0.253588,
-          0.896644,
-          0.174438,
-          0.016466,
-          0.004961,
-          0.001909,
-          0.008315,
-          -0.003879,
-          0.014378
+          -0.227702,
+          0.966292,
+          -0.34456,
+          0.018084,
+          0.003824,
+          -0.003845,
+          0.019926,
+          0.004715,
+          0.015072
         ],
         [
-          -0.281377,
-          0.900706,
-          -0.132446,
-          0.024039,
-          0.009379,
-          0.00022,
-          0.017407,
-          0.00804,
-          0.029955
+          -0.362207,
+          0.931615,
+          -0.227346,
+          0.009595,
+          0.001678,
+          -0.000798,
+          0.016008,
+          0.004145,
+          0.013169
         ],
         [
-          -0.088423,
-          0.945591,
-          -0.172289,
-          0.031377,
-          0.003049,
-          0.004566,
-          0.011717,
-          0.01123,
-          0.035503
+          -0.355178,
+          0.733599,
+          -0.284462,
+          0.012947,
+          0.000123,
+          -0.006355,
+          0.030192,
+          0.000291,
+          0.01974
         ],
         [
-          -0.109506,
-          0.870795,
-          0.277525,
-          0.034201,
-          0.002054,
-          -0.003116,
-          0.017889,
-          -0.00831,
-          0.023703
+          -0.313655,
+          0.952906,
+          -0.273812,
+          0.010014,
+          0.003241,
+          0.000129,
+          0.021106,
+          0.007458,
+          0.013912
         ],
         [
-          -0.448651,
-          0.699112,
-          -0.181226,
-          0.013758,
-          0.006017,
-          -0.006434,
-          0.0261,
-          0.007996,
-          0.030657
+          0.511692,
+          0.770602,
+          -0.094008,
+          0.029835,
+          -0.000536,
+          -0.000241,
+          0.036936,
+          -0.002014,
+          0.022343
         ],
         [
-          0.314468,
-          0.702343,
-          -0.221794,
-          0.022106,
-          -0.017354,
-          0.002854,
-          0.037511,
-          0.002956,
-          0.018708
+          0.437555,
+          0.765059,
+          0.09979,
+          0.018119,
+          -0.00105,
+          0.000248,
+          0.014242,
+          0.005491,
+          0.025563
         ],
         [
-          0.099289,
-          0.951718,
-          -0.075536,
-          0.039607,
-          -0.008147,
-          -0.006113,
-          0.01828,
-          0.00568,
-          0.034703
+          0.507846,
+          0.895556,
+          -0.096822,
+          0.012681,
+          -0.002326,
+          -0.000375,
+          0.018862,
+          0.000234,
+          0.010571
         ],
         [
-          -0.09232,
-          0.940305,
-          0.131666,
-          0.065256,
-          -0.001852,
-          -0.001834,
-          0.046566,
-          -0.004511,
-          0.050882
+          0.411357,
+          0.892215,
+          -0.215663,
+          0.010793,
+          -0.001168,
+          0.002689,
+          0.013953,
+          1.1e-05,
+          0.013055
         ],
         [
-          -0.344309,
-          0.87257,
-          0.069585,
-          0.015048,
-          0.008583,
-          -0.002436,
-          0.013201,
-          -0.004731,
-          0.019061
+          -0.276848,
+          1.0981,
+          -0.108491,
+          0.021774,
+          0.009848,
+          -0.004333,
+          0.015895,
+          0.00191,
+          0.022851
+        ],
+        [
+          0.432323,
+          0.637356,
+          -0.191757,
+          0.039447,
+          -0.01391,
+          -0.004982,
+          0.044665,
+          0.005244,
+          0.038794
+        ],
+        [
+          0.463293,
+          0.621803,
+          -0.122702,
+          0.003219,
+          8.2e-05,
+          -0.000196,
+          0.003311,
+          -0.000193,
+          0.003656
+        ],
+        [
+          0.387964,
+          0.508514,
+          -0.065606,
+          0.028292,
+          -0.003787,
+          0.000762,
+          0.024193,
+          0.000721,
+          0.026153
+        ],
+        [
+          0.416129,
+          0.655706,
+          0.011562,
+          0.014794,
+          -0.000515,
+          -0.000725,
+          0.014185,
+          -0.00166,
+          0.026645
+        ],
+        [
+          0.510557,
+          0.656473,
+          -0.092147,
+          0.01422,
+          0.001874,
+          -0.000334,
+          0.020629,
+          -0.000232,
+          0.011113
+        ],
+        [
+          0.292611,
+          0.554689,
+          -0.250993,
+          0.032211,
+          -0.000103,
+          -0.000219,
+          0.039002,
+          -0.001708,
+          0.024744
+        ],
+        [
+          0.401217,
+          0.640968,
+          -0.248192,
+          0.012627,
+          0.000913,
+          -0.000938,
+          0.015299,
+          -0.000142,
+          0.015078
         ]
-      ],
-      "support": {
-        "origin": [
-          -4.240646,
-          -11.030039
-        ],
-        "cell": 0.050883,
-        "cols": 283,
-        "rows": 411,
-        "bits": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIDrgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOL/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPv/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADv/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAjrwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADxAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxwAAAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8AAAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHh//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4f/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+D//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeD//jAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACE///+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQf////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcf/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAff/3///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAff//////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD7////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB7////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////////uAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//7////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////9wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///8QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP3gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB34AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwfAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwHAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQHAQ+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0cOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB3fiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAX34AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABx+MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQePAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACP0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA3wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJ3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
-      }
+      ]
     }
   ],
   "cameras": [
     {
       "name": "frame_0044",
       "position": [
-        2.057169,
-        2.080965,
-        -2.113792
+        2.230841,
+        2.278486,
+        -2.032789
       ],
       "quaternion": [
-        -0.05409654,
-        0.93106666,
-        0.29237095,
-        0.21144187
+        -0.01897629,
+        0.92461982,
+        0.30824125,
+        0.22294712
       ],
       "fov": 33.747,
       "aspect": 1.77778
     },
     {
-      "name": "frame_0006",
+      "name": "frame_0003",
       "position": [
-        -3.405512,
-        0.929501,
-        1.422138
+        -2.741656,
+        1.229964,
+        -1.553279
       ],
       "quaternion": [
-        -0.16190856,
-        -0.56409315,
-        -0.11374199,
-        0.80165285
+        0.11418776,
+        0.78954736,
+        0.20955031,
+        -0.56538906
       ],
       "fov": 33.747,
       "aspect": 1.77778
     },
     {
-      "name": "frame_0032",
+      "name": "frame_0011",
       "position": [
-        -1.723854,
-        2.070247,
-        2.493713
+        0.614832,
+        1.3304,
+        4.36052
       ],
       "quaternion": [
-        -0.30125564,
-        -0.39712433,
-        -0.04897912,
-        0.86552779
+        -0.23247176,
+        -0.12382454,
+        -0.06865487,
+        0.96224263
       ],
       "fov": 33.747,
       "aspect": 1.77778
     },
     {
-      "name": "frame_0052",
+      "name": "frame_0033",
       "position": [
-        -2.338735,
-        2.614503,
-        0.656877
+        -1.232646,
+        2.292111,
+        2.858071
       ],
       "quaternion": [
-        -0.3386841,
-        -0.58343602,
-        -0.18264241,
-        0.71521831
+        -0.29730818,
+        -0.35225275,
+        -0.07661057,
+        0.88411349
       ],
       "fov": 33.747,
       "aspect": 1.77778
     },
     {
-      "name": "frame_0068",
+      "name": "frame_0047",
       "position": [
-        -1.282978,
-        2.060772,
-        -2.051467
+        -1.18038,
+        2.29579,
+        -1.803482
       ],
       "quaternion": [
-        0.12842828,
-        0.92094237,
-        0.18555888,
-        -0.31770935
+        0.17541831,
+        0.88870994,
+        0.25743556,
+        -0.33637774
       ],
       "fov": 33.747,
       "aspect": 1.77778
     },
     {
-      "name": "frame_0076",
+      "name": "frame_0055",
       "position": [
-        -0.878051,
-        -0.296793,
-        3.152174
+        0.056855,
+        2.771281,
+        2.670817
       ],
       "quaternion": [
-        0.03425577,
-        -0.3234599,
-        0.09149492,
-        0.94118485
+        -0.40969288,
+        -0.18218379,
+        -0.0209839,
+        0.89359974
+      ],
+      "fov": 33.747,
+      "aspect": 1.77778
+    },
+    {
+      "name": "frame_0072",
+      "position": [
+        -2.873816,
+        -0.230659,
+        -0.724398
+      ],
+      "quaternion": [
+        -0.01452478,
+        0.75757836,
+        -0.11380438,
+        -0.64258278
       ],
       "fov": 33.747,
       "aspect": 1.77778
@@ -406,31 +1195,15 @@
     {
       "name": "frame_0083",
       "position": [
-        4.213099,
-        0.146317,
-        -0.869288
+        4.252893,
+        0.149366,
+        -0.884816
       ],
       "quaternion": [
-        -0.00987614,
-        0.87056418,
-        -0.01059025,
-        0.49184176
-      ],
-      "fov": 33.747,
-      "aspect": 1.77778
-    },
-    {
-      "name": "frame_0179",
-      "position": [
-        -1.775748,
-        1.146654,
-        -0.858385
-      ],
-      "quaternion": [
-        0.09666959,
-        0.84379736,
-        0.12920147,
-        -0.51182808
+        0.03046558,
+        0.86995663,
+        -0.00499502,
+        0.49216091
       ],
       "fov": 33.747,
       "aspect": 1.77778
@@ -439,24 +1212,390 @@
   "background": {
     "file": "background.spz",
     "position": [
-      0.740843,
-      1.348797,
-      -0.039099
+      0.862713,
+      1.53161,
+      0.002779
     ],
     "quaternion": [
-      0.65040734,
-      -0.24190438,
-      0.66444132,
-      0.27743521
+      0.64826501,
+      -0.2794312,
+      0.64955231,
+      0.28240481
     ]
   },
-  "inpainted": false,
+  "inpainted": true,
   "collision": {
     "file": "collision.dat",
-    "obstacles": 19995,
+    "obstacles": 11703,
+    "voxel": 0.077297,
     "sigma_scale": 1.0,
     "contact_tol": 0.04,
     "body_margin": 0.03,
-    "bisection_steps": 10
+    "bisection_steps": 10,
+    "surfaces": [
+      {
+        "y": 0.0,
+        "origin": [
+          -4.776427,
+          -9.974338
+        ],
+        "cell": 0.042651,
+        "cols": 350,
+        "rows": 475,
+        "bits": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8AAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////////n//3/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////+X////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////D/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//////////5/////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////////f/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH////////////////8wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////f/////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///z/////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADuAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+B+AAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAPAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgHgCAAAAAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4BwAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcA+AAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+AAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwwAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4eAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEPwAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4gAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAH8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+      },
+      {
+        "y": 0.001714,
+        "origin": [
+          -1.041518,
+          -1.123571
+        ],
+        "cell": 0.042651,
+        "cols": 112,
+        "rows": 88,
+        "bits": "AAAGAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAA//gAAAAAAAAAAAAAAAD//gAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAB///AAAAAAAAAAAAAAAP//+AAAAAAAAAAAAAAA///+AAAAAAAAAAAAAAH///8AAAAAAAAAAAAAA////4AAAAAAAAAAAAAH////wAAAAAAAAAAAAA/////gAAAAAAAAAAAAH/////AAAAAAAAAAAAA/////8EAAAAAAAAAAAB/////58AAAAAAAAAAAH//////6AAAAAAAAAAAf//////+AAAAAAAAAAB///////+AAAAAAAAAAP///////+AAAAAAAAAB////////8AAAAAAAAAH////////8gAAAAAAAAf/////////AAAAAAAAD/////////+AAAAAAAAP/////////+AAAAAAAB//////////8AAAAAAAD//////////8AAAAAAAP//////////4AAAAAAA///////////4AAAAAAH///////////yAAAAAA////////////+AAAAAH////////////+AAAAA/////////////8AAAAD/////////////8AAAAH/////////////8AAAA//////////////4AAAD//////////3///3AAA//////////mf////AAH/////////8D////+AA//////////wf////8AD//////////k/////4AP////////////////xA//////3/////////+vB//////f//////////+D/////9+//////////8H//////9//////////4A/////////////////AA////////////////4AA////////////////AAB///////////////4AAB///////////////gAAD//////////////8AAAB//////////////4AAAD//////////////AAAAA/////////////8AAAAB/////////////gAAAAB////////////+AAAAAB////////////wAAAAAB////////////AAAAAAA///////////8AAAAAAB///////////gAAAAAAB//////////8AAAAAAAD//////////gAAAAAAAD///7/////+AAAAAAAAB/////////wAAAAAAAAD////////+AAAAAAAAAB////////wAAAAAAAAAB////////gAAAAAAAAAA///////8AAAAAAAAAABf//////gAAAAAAAAAAAf/////4AAAAAAAAAAAA//////gAAAAAAAAAAAB/////+AAAAAAAAAAAAB/////4AAAAAAAAAAAAB/////AAAAAAAAAAAAAB////oAAAAAAAAAAAAAA////AAAAAAAAAAAAAAB///+AAAAAAAAAAAAAAA//vwAAAAAAAAAAAAAAB///AAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAB//AAAAAAAAAAAAAAAAB/+AAAAAAAAAAAAAAAAD/4AAAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAA+AAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAA="
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          1.411046,
+          -2.726191
+        ],
+        "cell": 0.042651,
+        "cols": 30,
+        "rows": 97,
+        "bits": "AADgAAAHwAAAPgAAAHgAAADwAAAD4AAAH8AAAP+AAAv+AAB/8AAD/4AAB/AAAAvgAAAfgAAAPAAAAvgAAB/wAAD/gAAH/AAAX+AAA//AAB//ggD//FwH/+f4D/+/8BP9/+Af4/+Afw/+Afx/+Afh98Afn84Afv+QA//8AA//oAB+/wAA8f4AAYP8AAA/4AAB/wAAD/AAAB+AAADsAAAHwAAAPgAAAPgAAAfAAAAfgAAA/AAAA+AAAA+AAAB8AAAA4AAAAYAAAAcMAAA+eAAA8/AAB//gAA//gAA//wAJf/gAf//AA//8AAf/4AA/P4AAf/wAAP/gAAP/4AAf/+AAP9/gAH+/wgD+/5wB///4A///wA///gB9/+AA4//AAQP/gAAH/AAAP+AAAH+AAAD8AAAD8AAAB8AAAA8AAAAeAAAAfAAAAPgAAAHAAAACAAAABgAAADwAAAH4AAAP4AAAH4AAADwAAAAgAAAAAA=="
+      },
+      {
+        "y": -0.83018,
+        "origin": [
+          1.924883,
+          -1.462604
+        ],
+        "cell": 0.042651,
+        "cols": 33,
+        "rows": 33,
+        "bits": "AD74AAB//4AAf//gAH//+AB///wAf///AH///8B////gf///+D////4f//f/H//3/8/////n////8/////3////8/////n////8/////n////8/////j////8f////B////4P///+A////wD///8AP///AA///gAD//4AAH/8AAAH+AAAAAAAAA="
+      },
+      {
+        "y": -0.83018,
+        "origin": [
+          0.41733,
+          -2.186729
+        ],
+        "cell": 0.042651,
+        "cols": 33,
+        "rows": 33,
+        "bits": "AB/4AAB//wAAf//AAH//8AB///4Af///gH///+A////wP////D////wf////D////8f////n////8/////3////+/////3////+/////3////8/////j////8f////h////4H///+A////wD///8AP///AA///wAD//4AAD/+AAAH/AAAAAAAAA="
+      },
+      {
+        "y": -0.83018,
+        "origin": [
+          0.201452,
+          1.56103
+        ],
+        "cell": 0.042651,
+        "cols": 32,
+        "rows": 32,
+        "bits": "AD/gAAD//AAB//4AB///gA///8Af///gH///8D////gf///4P////H////x////8/////Pv///53///+/////v////7/f//+fz///v+///x/3/94f8/0/H/d4fg///PwH//hwB//xIAP/94AB///AAF//gAAP/wAABPQAAAAAAA="
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          -0.167656,
+          0.739362
+        ],
+        "cell": 0.042651,
+        "cols": 47,
+        "rows": 55,
+        "bits": "IAAAAAAA4AAgAAAD4gLgAAAD7i/gAAAH/v+AAAAf+/oAAAAf96AAAAAf/wAAAAAf/AAAAAA/0AAAAAB/wAAAAAB/wAAAAAD/wAAAAAH/AAAAAAP/QHAAAA////QAAA////wAAA////wAAA////4AAA////4AAB////4gAD//f/jwAP/+f/vwAf/4Lf/4B/9gA//4H/wAA//4H/AAA//gf8AAA/+A/4AAAf4D/gAAAP4P+AAAAfwPoAAAB/AOAAAAB8AAAAAAD4AAAAAAHwAAAAAAPgAAAAAAfAAAAAAB+AAAAAAD4AAAAAAHwAAAAAAPgAAAAAA+AAAAAAD8AAAAAAHwAAAAAAfgAAAAAD+AAAAAAf4AAAAAD/AAAAAAP8AAAAAA/4AAAAAB/gAAAAAB+AAAAAAB4AAAAAABgAAAAAAAAAAA"
+      },
+      {
+        "y": -0.83018,
+        "origin": [
+          -1.087133,
+          0.902402
+        ],
+        "cell": 0.042651,
+        "cols": 33,
+        "rows": 33,
+        "bits": "AD/AAAA//gAAf//AAH//8AB///wAP///AD///8A////wP////B////4Px///j+f//8/n///j9///8fn///34///+eP///hD///8A////gT///8Hf///B/D//4P8f//B/n//wP+//8A/7//AD/u/wAD/78AALuPAAAL4AAAAOAAAAAgAAAAAAAAA="
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          -0.058537,
+          -3.648346
+        ],
+        "cell": 0.042651,
+        "cols": 35,
+        "rows": 66,
+        "bits": "AAAAcAAAAB+AAAAJ+AAAA5+AAAD44AAAD4gAAAP4AAAA/4AAAA/4AAABn4AAAH/4AAAf/4AAA//wAAA//wAAE5/wAAc//AAB//8AAH//4AAPv7gAAfPiAAAceABAHx+AHAfx+AfB/x4AfZ/AgAf78AAAf74AAA/j4AAA+P4AAAlf4AAAf/gAAB/6AAAB/4AAABTsAAAAP8AAAA/8AAAA/wAAAA/9AAAA//AAAA//AAAD/8AAAf/wAAB//gAAP/+AAA/+YAAD/AAAAD+AAAAP8AAAA/wAAAB/gAAAD/AAAAP8AAAA/wAAAD/AAAAP8AAAAfwAAAB/gAAAB/AAAAB8AAAAB8AAAAD4AAAAH4AAAAPgAAAAOAAAAAIAAAAAAAAAAA=="
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          2.404273,
+          -1.459343
+        ],
+        "cell": 0.042651,
+        "cols": 27,
+        "rows": 32,
+        "bits": "AAPAAAD8AAA/wAAH/gAg/+AOv/4D//+Af/7wP///D/+5w//6EH//gA//+AD//4gD//fAGX/8AAf/wAB/8AAP3AAA8AAADgAAA+AAAHwAAAcAAAHwAAA+AAAPwAAD+AAA/gAAD4AAAOAAAAAA"
+      },
+      {
+        "y": 0.539999,
+        "origin": [
+          1.703701,
+          1.230035
+        ],
+        "cell": 0.042651,
+        "cols": 23,
+        "rows": 22,
+        "bits": "ABGAAv+Af/+B//8H//4f//4///5///7///z///j///B//+B//8B//wD//AP/4Af+AAf4AAfgAAeAAAIAAAAAAA=="
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          2.394243,
+          -2.91531
+        ],
+        "cell": 0.042651,
+        "cols": 23,
+        "rows": 29,
+        "bits": "AAcAAB8AADwAAPAAA+AAB8AABwAATsAN/+A//+D//+D+/4T//5z//70v/3fM/F/A0D/AAP8AA/+AA/+AA/+AAf8AAf+AAP+AAL+AAA4AAAgAAAAA"
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          -1.228551,
+          0.148943
+        ],
+        "cell": 0.042651,
+        "cols": 25,
+        "rows": 20,
+        "bits": "EAAAHAAAH4AAD+AAD/gAB/4AAf+AAH/gAA/gAAPwAAH/gAH/4AH/+EB//nAf//wDz/wAh+QAAeAAAEAAAAAA"
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          0.761169,
+          -1.446098
+        ],
+        "cell": 0.042651,
+        "cols": 22,
+        "rows": 27,
+        "bits": "AAUAAD4AAfwAB+AAP8AA/4AB/gAD/AAP+AAfwAAvgAA+AADwAAfAAD4AAfgAB+AAPwAB+ACPwCd+Af7gD/EAH8AALgAAEAAAAAAA"
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          3.013241,
+          -3.261912
+        ],
+        "cell": 0.042651,
+        "cols": 23,
+        "rows": 15,
+        "bits": "AcAAB8ABFwIHfI4P/74d/7gR/+AD/+AP//AP7/APv/AO/8AA/wAAiAAAAAA="
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          4.911726,
+          -4.991843
+        ],
+        "cell": 0.042651,
+        "cols": 23,
+        "rows": 17,
+        "bits": "MAAA8gAD/gAD/gCH+QOH/4+H/54P//wP/nAP+EAf4AB/gAB/gABfgAAeAAAYAAAAAA=="
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          2.478383,
+          0.277794
+        ],
+        "cell": 0.042651,
+        "cols": 15,
+        "rows": 18,
+        "bits": "DAC/w//H/8//z/8f/B/QH/A/8D/wL+AbgHIB8AHAAQAAAA=="
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          1.032695,
+          -2.424218
+        ],
+        "cell": 0.042651,
+        "cols": 18,
+        "rows": 13,
+        "bits": "AAcAc+D+cH/IP/Qf+4//8//+ff8IH4ADgABAAAAA"
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          -0.073274,
+          -5.594084
+        ],
+        "cell": 0.042651,
+        "cols": 14,
+        "rows": 18,
+        "bits": "AcCPh38++HHA2APwH+B/A/wP+B/4I/AH4B+APABgAAA="
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          -4.23825,
+          -2.713995
+        ],
+        "cell": 0.042651,
+        "cols": 9,
+        "rows": 21,
+        "bits": "cHwdD8/z8fz8fD8fn8/D4Pg+Hw+DgIAA"
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          0.213459,
+          -4.284394
+        ],
+        "cell": 0.042651,
+        "cols": 14,
+        "rows": 17,
+        "bits": "AgAcAPoB/A/4f8D+B+A/AfwP8B+A/AP4B8AKAAAA"
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          5.560871,
+          6.943158
+        ],
+        "cell": 0.042651,
+        "cols": 13,
+        "rows": 21,
+        "bits": "AgA4A/APwD8B8B8A8A+A/A/A/AfAfAPgDgA4A+AOACAAAAA="
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          2.045533,
+          7.396661
+        ],
+        "cell": 0.042651,
+        "cols": 19,
+        "rows": 10,
+        "bits": "YAAewAP/AH/4B/+Qf/8F//ADnAAhAAAA"
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          3.553175,
+          8.195243
+        ],
+        "cell": 0.042651,
+        "cols": 18,
+        "rows": 9,
+        "bits": "fAA/mg//w//4XP8AH+AD8AAYAAAA"
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          1.921744,
+          -4.102455
+        ],
+        "cell": 0.042651,
+        "cols": 19,
+        "rows": 13,
+        "bits": "KAAPgAP4AD9AA/wAH/ABfwAH+AA/gAP4AB4AAIAAAA=="
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          2.882711,
+          7.780722
+        ],
+        "cell": 0.042651,
+        "cols": 16,
+        "rows": 9,
+        "bits": "EAA+AH+o//z//v/+SbwACAAA"
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          -4.067078,
+          -3.154827
+        ],
+        "cell": 0.042651,
+        "cols": 9,
+        "rows": 15,
+        "bits": "4Hg+H4fB8Ph8fh8Ph+HgYAA="
+      },
+      {
+        "y": 0.539999,
+        "origin": [
+          3.062414,
+          9.675905
+        ],
+        "cell": 0.042651,
+        "cols": 16,
+        "rows": 13,
+        "bits": "AHwA/gH8APgB8AHgP8B/wP+A/wD8AFAAAAA="
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          0.402992,
+          -0.248809
+        ],
+        "cell": 0.042651,
+        "cols": 12,
+        "rows": 15,
+        "bits": "AIAcA+BcDoHwPwfgfA+AcA+AcAIAAAA="
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          1.865423,
+          1.856176
+        ],
+        "cell": 0.042651,
+        "cols": 10,
+        "rows": 14,
+        "bits": "HA+H8/z/P+fwyCAcD4HAIAAA"
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          -0.626415,
+          1.992173
+        ],
+        "cell": 0.042651,
+        "cols": 13,
+        "rows": 9,
+        "bits": "BUB/D/z/7/4/4K4AIAAA"
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          -5.749432,
+          3.094191
+        ],
+        "cell": 0.042651,
+        "cols": 14,
+        "rows": 10,
+        "bits": "OIH3B/4O/Df5z8+SHAAgAAAA"
+      },
+      {
+        "y": -2.860981,
+        "origin": [
+          -5.514631,
+          3.432592
+        ],
+        "cell": 0.042651,
+        "cols": 11,
+        "rows": 10,
+        "bits": "cR9z/z/D8H4PgOAIAAA="
+      }
+    ]
   }
 }

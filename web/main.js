@@ -4,6 +4,7 @@
 // inpainted scene each one casts its shadow again wherever it goes.
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { TransformControls } from "three/addons/controls/TransformControls.js";
 import { SparkRenderer, SplatMesh, dyno } from "@sparkjsdev/spark";
 import { Collider } from "./collision.js";
 
@@ -11,7 +12,7 @@ const SCENES = "scenes/";
 const TURN_STEP = THREE.MathUtils.degToRad(15);
 const ORBIT_FOV = { wide: 50, tall: 70 }; // vertical field of view, landscape vs portrait windows
 const MAX_FOV = { wide: 60, tall: 80 };
-const RING = { ok: 0x34c759, obstacle: 0xff453a, object: 0xff453a, edge: 0xff9f0a };
+const RING = { ok: 0x34c759, obstacle: 0xff453a, object: 0xff453a, edge: 0xff9f0a, nothing: 0xff9f0a };
 
 const $ = (id) => document.getElementById(id);
 const ui = {
@@ -27,9 +28,27 @@ ui.stage.appendChild(renderer.domElement);
 const canvas = renderer.domElement;
 
 const world = new THREE.Scene();
-world.add(new SparkRenderer({ renderer }));
+// Brush trains like gsplat's "classic" mode: every splat blurred by 0.3 px² on screen, its opacity left
+// as is. Spark's default (blurAmount 0.3) also lowers the opacity of small splats to make up for the
+// blur, as for splats trained with anti-aliasing; on these scenes that thins out whatever is far away
+// or finely detailed, so blur them the way they were trained.
+const spark = new SparkRenderer({ renderer, preBlurAmount: 0.3, blurAmount: 0 });
+world.add(spark);
 const camera = new THREE.PerspectiveCamera(ORBIT_FOV.wide, 1, 0.01, 500);
 const shape = () => (camera.aspect < 1 ? "tall" : "wide");
+
+// Move gizmo on the selected object, as in Blender: drag an arrow to move it along x, y (up) or z, or a
+// square to move it in that plane. It lifts objects off their surface and puts them down on another.
+// Created before the other pointer handlers, so a press on a handle starts the gizmo and nothing else.
+const gizmo = new TransformControls(camera, canvas);
+gizmo.setMode("translate");
+gizmo.setSpace("world");
+gizmo.size = 0.8;
+const handle = new THREE.Object3D(); // what the gizmo moves: the selected object's center
+world.add(handle);
+world.add(gizmo.getHelper());
+gizmo.attach(handle);
+let lifting = null; // { obj, from } while the gizmo is dragged
 
 // Object dragging. Registered before OrbitControls so a press on an object never reaches it.
 const raycaster = new THREE.Raycaster();
@@ -45,6 +64,11 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.12;
 controls.maxPolarAngle = THREE.MathUtils.degToRad(88); // stay above the floor
 controls.addEventListener("start", () => { ui.view.value = "-1"; }); // orbiting leaves the photo view
+gizmo.addEventListener("dragging-changed", (e) => {
+  controls.enabled = !e.value;
+  if (e.value) startLift(); else endLift();
+});
+gizmo.addEventListener("objectChange", onLift);
 
 function resize() {
   const { clientWidth: w, clientHeight: h } = ui.stage;
@@ -152,6 +176,8 @@ async function loadScene(name) {
     current.root.traverse((o) => o.dispose?.());
     for (const o of current.objects) o.caster?.map.dispose();
     current = null;
+    selected = null;
+    syncHandle();
   }
   const base = `${SCENES}${name}/`;
   const info = await fetchJson(`${base}scene.json`);
@@ -226,6 +252,7 @@ async function loadScene(name) {
   if (collider) collider.enabled = ui.collide.checked;
   current = { info, root, background, objects, collider };
   selected = objects[0] ?? null;
+  syncHandle();
 
   ui.collide.disabled = !collider;
   ui.collide.parentElement.title = collider
@@ -306,7 +333,7 @@ function objectUnderPointer(e) {
 
 function dragPlanePoint(obj) {
   // The cursor holds the object at mid-height, so it stays under the cursor while dragging.
-  const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -(obj.home.y + obj.info.height / 2));
+  const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -(obj.holder.position.y + obj.info.height / 2));
   return raycaster.ray.intersectPlane(plane, new THREE.Vector3());
 }
 
@@ -321,6 +348,7 @@ const BLOCKED = {
   obstacle: (name) => `The ${name} would hit something there.`,
   object: (name, b) => `The ${name} would hit the ${b.name}.`,
   edge: (name) => `That's the edge of the surface the ${name} stands on.`,
+  nothing: (name) => `There's nothing for the ${name} to stand on there.`,
 };
 
 function showBlocked(obj, blocked) {
@@ -346,17 +374,85 @@ function moveObject(obj, xw, zw) {
   if (current.collider?.enabled) ({ blocked } = current.collider.move(k, xw, zw));
   else obj.holder.position.set(xw, obj.holder.position.y, zw);
   objectsMoved();
+  if (obj === selected) handle.position.copy(objectCenter(obj));
   return blocked;
 }
 
+// --- The move gizmo ------------------------------------------------------------------------------
+let gizmoShown = true;
+
+function syncHandle() {
+  // The gizmo sits at the selected object's center.
+  const on = Boolean(selected) && gizmoShown;
+  gizmo.enabled = on;
+  gizmo.getHelper().visible = on;
+  if (selected) handle.position.copy(objectCenter(selected));
+}
+
+function startLift() {
+  if (!selected) return;
+  lifting = { obj: selected, from: selected.holder.position.clone(), blocked: null };
+  showRing(selected);
+}
+
+/** Move the selected object in 3D to where the gizmo puts it, as far as collisions allow. */
+function lift(obj, xw, yw, zw) {
+  const k = current.objects.indexOf(obj);
+  let blocked = null;
+  if (current.collider?.enabled) ({ blocked } = current.collider.lift(k, xw, yw, zw));
+  else obj.holder.position.set(xw, yw, zw);
+  objectsMoved();
+  return blocked;
+}
+
+function onLift() {
+  if (!lifting) return;
+  const { obj } = lifting;
+  const blocked = lift(obj, handle.position.x, handle.position.y - obj.info.height / 2, handle.position.z);
+  if (blocked || lifting.blocked) showBlocked(obj, blocked);
+  lifting.blocked = blocked;
+  handle.position.copy(objectCenter(obj));
+}
+
+/** Put the object down on the highest surface under it; if it can't land there, back where it was. */
+function settle(obj, from) {
+  const collider = current.collider;
+  if (!collider?.enabled) return { placed: true };
+  const k = current.objects.indexOf(obj);
+  const { y, blocked } = collider.drop(k);
+  if (y !== null) obj.holder.position.y = y;
+  else obj.holder.position.copy(from);
+  objectsMoved();
+  return { placed: y !== null, blocked };
+}
+
+function endLift() {
+  if (!lifting) return;
+  const { obj, from } = lifting;
+  lifting = null;
+  const { placed, blocked } = settle(obj, from);
+  syncHandle();
+  if (!placed) {
+    showBlocked(obj, blocked);
+    say(blocked.kind === "nothing"
+      ? `There's nothing for the ${obj.info.name} to stand on there, so it went back.`
+      : `The ${obj.info.name} can't come down there: something is in the way, so it went back.`);
+  } else if (obj.holder.position.distanceTo(from) > 1e-6) {
+    say(current.collider?.enabled ? `Put down. Drag the ${obj.info.name} to slide it on its new surface.`
+                                  : "Placed (collisions are off, so it stays where you left it).");
+  }
+  setTimeout(() => { if (!drag && !lifting) showRing(null); }, 900);
+}
+
 function onPointerDown(e) {
-  if (e.button !== 0) return;
+  if (e.button !== 0 || gizmo.dragging || gizmo.axis) return;
   const obj = objectUnderPointer(e);
   const anchor = obj && dragPlanePoint(obj);
   if (!anchor) return;
   e.stopImmediatePropagation(); // don't let OrbitControls start an orbit
   canvas.setPointerCapture(e.pointerId);
   selected = obj;
+  syncHandle();
   drag = { obj, anchor, from: obj.holder.position.clone(), pointerId: e.pointerId };
   controls.enabled = false;
   canvas.style.cursor = "grabbing";
@@ -375,6 +471,7 @@ function onPointerMove(e) {
     return;
   }
   if (e.buttons) return; // orbiting or panning
+  if (gizmo.axis) { canvas.style.cursor = ""; showRing(null); return; } // over a gizmo handle
   const obj = objectUnderPointer(e);
   canvas.style.cursor = obj ? "grab" : "";
   showRing(obj);
@@ -412,6 +509,7 @@ function resetObjects() {
     o.holder.rotation.set(0, 0, 0);
   }
   objectsMoved();
+  syncHandle();
   say("Everything is back where it was.");
 }
 
@@ -436,6 +534,7 @@ window.addEventListener("keydown", (e) => {
   if (e.target.tagName === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
   const actions = { q: () => turn(1), e: () => turn(-1), r: resetObjects, h: () => $("home").onclick(),
                     c: () => { if (!ui.collide.disabled) setCollisions(!ui.collide.checked); },
+                    g: () => { gizmoShown = !gizmoShown; syncHandle(); },
                     "[": () => stepView(-1), "]": () => stepView(1) };
   const act = actions[e.key.toLowerCase()];
   if (act) { e.preventDefault(); act(); }
@@ -462,12 +561,32 @@ const ready = (async () => {
 window.viewer = {
   ready,
   camera,
+  controls,
   get objects() { return current?.objects ?? []; },
   get collider() { return current?.collider ?? null; },
+  spark,
+  get gizmoAxis() { return gizmo.axis; },
   /** Move an object toward (x, z) as a drag would; returns what stopped it, if anything. */
   move(name, xw, zw) {
     const obj = current?.objects.find((o) => o.info.name === name);
     return obj ? moveObject(obj, xw, zw) : undefined;
+  },
+  /** Drag an object with the gizmo so its base passes through each [x, y, z], then let go; returns where
+   *  it ended up, and what stopped it on the way. */
+  place(name, ...path) {
+    const obj = current?.objects.find((o) => o.info.name === name);
+    if (!obj) return undefined;
+    selected = obj;
+    syncHandle();
+    startLift();
+    let blocked = null;
+    for (const [xw, yw, zw] of path) {
+      handle.position.set(xw, yw + obj.info.height / 2, zw);
+      onLift();
+      blocked ??= lifting.blocked;
+    }
+    endLift();
+    return { blocked: blocked?.kind ?? null, at: obj.holder.position.toArray(), status: ui.status.textContent };
   },
   screenPosition(name) {
     const obj = current?.objects.find((o) => o.info.name === name);

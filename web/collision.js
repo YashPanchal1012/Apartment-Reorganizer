@@ -1,8 +1,11 @@
 // Collision checks for the viewer: the notebook's "Implementing Collision Check" (Splat-Nav, Chen et al.
 // 2024, arXiv:2403.02751), run in the browser on the data tools/collision.py exports.
 //
-// Every obstacle is a solid scene Gaussian's 1-sigma ellipsoid; each object is a union of bounding
-// ellipsoids in its own frame. Two ellipsoids a (fixed) and b are disjoint iff, for some s in (0, 1),
+// Every obstacle is a bounding ellipsoid of the solid scene Gaussians in one voxel (each Gaussian its
+// 1-sigma ellipsoid), or one Gaussian larger than a voxel as it is; each object is a union of bounding
+// ellipsoids in its own frame. What lies under an
+// object's base (up to a small contact tolerance) is what it stands on, not an obstacle, so it can rest
+// on any surface. Two ellipsoids a (fixed) and b are disjoint iff, for some s in (0, 1),
 //   K(s) = d^T M(s)^-1 d > 1,   M(s) = S_a / (1 - s) + S_b / s,   d = mu_b - mu_a    (Theorem 1).
 // K is concave in s, so bisection on the sign of dK/ds = -x^T (S_a / (1-s)^2 - S_b / s^2) x, x = M^-1 d,
 // finds its maximum (Algorithm 1). When b slides by w, the worst point of the slide for a given s is
@@ -14,7 +17,11 @@
 
 const SUPPORT_MIN = 0.5; // share of the footprint that must have surface under it (as in the notebook)
 const ROTATE_STEP = (5 * Math.PI) / 180; // turns are checked every 5 degrees
+const SWEEP_PIECE = 0.1; // a move is checked in pieces at most this many object radii long
 const SEARCH_STEPS = 10; // binary-search steps for how far a slide gets before it touches something
+const ON_SURFACE = 0.3; // an object stands on a surface within this share of its height of its base
+const SETTLE = 0.05; // on landing, it may stop this share of its height above the surface (on its grain);
+                    // higher up, it is resting on something else there, and it is refused
 
 // Points spread evenly over a unit disk (the footprint), for the support check: as in the notebook.
 const FOOTPRINT = [[0, 0]];
@@ -143,8 +150,9 @@ export class Collider {
     this.seen = new Uint32Array(n);
     this.stamp = 0;
 
+    this.contactTol = info.contact_tol ?? 0.04;
     this.bodies = objects.map((o) => (o.info.body ?? []).map((b) => ({ mu: b.slice(0, 3), S: Float64Array.from(b.slice(3)) })));
-    this.support = objects.map((o) => o.info.support && { ...o.info.support, bits: decodeBits(o.info.support.bits) });
+    this.surfaces = (info.surfaces ?? []).map((s) => ({ ...s, bits: decodeBits(s.bits) }));
   }
 
   cellOf(grid, xw, zw) {
@@ -171,17 +179,20 @@ export class Collider {
   }
 
   /**
-   * What object k hits at `pose`, or anywhere on the straight slide from there by (dx, dz) at the same
-   * yaw: {kind: "obstacle", at: [x, y, z]}, {kind: "object", name, at}, or null if nothing.
+   * What object k hits at `pose`, or anywhere on the straight move from there by (dx, dy, dz) at the
+   * same yaw: {kind: "obstacle", at: [x, y, z]}, {kind: "object", name, at}, or null if nothing.
+   * Obstacles centered below the lowest base along the move (plus the contact tolerance) are what it
+   * stands on, and do not count.
    */
-  hit(k, pose, dx = 0, dz = 0) {
-    const w = dx || dz ? [dx, 0, dz] : null;
+  hit(k, pose, dx = 0, dz = 0, dy = 0) {
+    const w = dx || dy || dz ? [dx, dy, dz] : null;
     const bit = 1 << k;
+    const floor = pose.y + Math.min(0, dy) + this.contactTol * this.objects[k].info.height;
     const d = [0, 0, 0];
     const others = this.objects.map((_, m) => (m === k ? null : this.bodyAt(m, this.poseOf(m))));
     for (const b of this.bodyAt(k, pose)) {
-      const lo = [Math.min(b.mu[0], b.mu[0] + dx) - b.half[0], b.mu[1] - b.half[1], Math.min(b.mu[2], b.mu[2] + dz) - b.half[2]];
-      const hi = [Math.max(b.mu[0], b.mu[0] + dx) + b.half[0], b.mu[1] + b.half[1], Math.max(b.mu[2], b.mu[2] + dz) + b.half[2]];
+      const lo = [0, 1, 2].map((i) => Math.min(b.mu[i], b.mu[i] + [dx, dy, dz][i]) - b.half[i]);
+      const hi = [0, 1, 2].map((i) => Math.max(b.mu[i], b.mu[i] + [dx, dy, dz][i]) + b.half[i]);
       // The other movable objects, where they stand now.
       for (let m = 0; m < others.length; m++) {
         for (const a of others[m] ?? []) {
@@ -190,11 +201,12 @@ export class Collider {
           if (maxK(a.S, b.S, d, w, this.steps, 1) <= 1) return { kind: "object", name: this.objects[m].info.name, at: a.mu };
         }
       }
-      // The scene's Gaussians in the grid cells the slide passes over.
+      // The scene in the grid cells the move passes over.
       const g = this.grid;
       const [ax, az] = this.cellOf(g, lo[0], lo[2]);
       const [bx, bz] = this.cellOf(g, hi[0], hi[2]);
       const stamp = ++this.stamp;
+      const o = this.obs;
       for (let cz = az; cz <= bz; cz++) {
         for (let cx = ax; cx <= bx; cx++) {
           const c = cz * g.nx + cx;
@@ -202,10 +214,10 @@ export class Collider {
             const i = g.items[j];
             if (this.seen[i] === stamp || !(this.blocks[i] & bit)) continue;
             this.seen[i] = stamp;
-            const i3 = 3 * i;
+            const i3 = 3 * i, i9 = 9 * i;
+            if (o[i9 + 1] < floor) continue; // what it stands on
             if (this.hi[i3] < lo[0] || this.lo[i3] > hi[0] || this.hi[i3 + 1] < lo[1] || this.lo[i3 + 1] > hi[1]
                 || this.hi[i3 + 2] < lo[2] || this.lo[i3 + 2] > hi[2]) continue;
-            const o = this.obs, i9 = 9 * i;
             for (let q = 0; q < 6; q++) this.Sa[q] = o[i9 + 3 + q];
             d[0] = b.mu[0] - o[i9]; d[1] = b.mu[1] - o[i9 + 1]; d[2] = b.mu[2] - o[i9 + 2];
             if (maxK(this.Sa, b.S, d, w, this.steps, 1) <= 1) return { kind: "obstacle", at: [o[i9], o[i9 + 1], o[i9 + 2]] };
@@ -216,59 +228,90 @@ export class Collider {
     return null;
   }
 
-  /** Whether at least half of object k's footprint, centered at (x, z), has surface under it. */
-  supported(k, xw, zw) {
-    const sp = this.support[k];
-    if (!sp) return true;
+  /** Share of object k's footprint, centered at (x, z), over surface s. */
+  coverage(k, s, xw, zw) {
     const r = this.objects[k].info.footprint_radius;
     let on = 0;
     for (const [u, v] of FOOTPRINT) {
-      const cx = Math.floor((xw + u * r - sp.origin[0]) / sp.cell);
-      const cz = Math.floor((zw + v * r - sp.origin[1]) / sp.cell);
-      if (cx < 0 || cz < 0 || cx >= sp.cols || cz >= sp.rows) continue;
-      const bit = cz * sp.cols + cx;
-      on += (sp.bits[bit >> 3] >> (7 - (bit & 7))) & 1;
+      const cx = Math.floor((xw + u * r - s.origin[0]) / s.cell);
+      const cz = Math.floor((zw + v * r - s.origin[1]) / s.cell);
+      if (cx < 0 || cz < 0 || cx >= s.cols || cz >= s.rows) continue;
+      const bit = cz * s.cols + cx;
+      on += (s.bits[bit >> 3] >> (7 - (bit & 7))) & 1;
     }
-    return on / FOOTPRINT.length >= SUPPORT_MIN;
+    return on / FOOTPRINT.length;
+  }
+
+  /** Whether object k, with its base at height y, stands on a surface at (x, z). */
+  supported(k, xw, zw, y) {
+    if (!this.surfaces.length) return true;
+    const tol = ON_SURFACE * this.objects[k].info.height;
+    return this.surfaces.some((s) => Math.abs(s.y - y) <= tol && this.coverage(k, s, xw, zw) >= SUPPORT_MIN);
+  }
+
+  /** The highest surface object k could come down on from height y at (x, z), or null. */
+  surfaceBelow(k, xw, zw, y) {
+    const tol = ON_SURFACE * this.objects[k].info.height;
+    let best = null;
+    for (const s of this.surfaces) {
+      if (s.y <= y + tol && (!best || s.y > best.y) && this.coverage(k, s, xw, zw) >= SUPPORT_MIN) best = s;
+    }
+    return best;
   }
 
   /**
-   * Slide object k in a straight line toward (tx, tz). Returns {x, z, blocked}: where it got to, and
-   * what stopped it (a hit() result, {kind: "edge"} past the surface's edge, or null).
-   * It stops just short of contact, as in the notebook; one that already overlaps something (with
-   * checks just turned on) may move anywhere it no longer does, and one off its surface anywhere.
+   * Move object k in a straight line by (dx, dy, dz), as far as it goes before touching something.
+   * Returns {t, blocked}: the share of the move made, and what stopped it (or null). It stops just short
+   * of contact, as in the notebook; one that already overlaps something (with checks just turned on)
+   * may move anywhere it no longer does.
+   */
+  sweep(k, pose, dx, dy, dz) {
+    const length = Math.hypot(dx, dy, dz);
+    if (length < 1e-9) return { t: 1, blocked: null };
+    if (this.hit(k, pose)) {
+      const blocked = this.hit(k, { ...pose, x: pose.x + dx, y: pose.y + dy, z: pose.z + dz });
+      return { t: blocked ? 0 : 1, blocked };
+    }
+    // In short pieces: the swept test is safe but loose over a long move (it takes the worst point of
+    // the move for each s on its own), and would stop things that the path never comes near.
+    const pieces = Math.max(1, Math.ceil(length / (SWEEP_PIECE * this.objects[k].info.radius)));
+    for (let j = 0; j < pieces; j++) {
+      const t0 = j / pieces, u = 1 / pieces;
+      const from = { ...pose, x: pose.x + t0 * dx, y: pose.y + t0 * dy, z: pose.z + t0 * dz };
+      const blocked = this.hit(k, from, u * dx, u * dz, u * dy);
+      if (!blocked) continue;
+      let lo = 0, hi = u;
+      for (let i = 0; i < SEARCH_STEPS; i++) {
+        const mid = 0.5 * (lo + hi);
+        if (this.hit(k, from, mid * dx, mid * dz, mid * dy)) hi = mid; else lo = mid;
+      }
+      // Back off a hair (1% of the object's width) so it isn't left touching.
+      return { t: Math.max(0, t0 + lo - (0.02 * this.objects[k].info.radius) / length), blocked };
+    }
+    return { t: 1, blocked: null };
+  }
+
+  /**
+   * Slide object k along its surface toward (tx, tz). Returns {x, z, blocked}: where it got to, and
+   * what stopped it (a hit() result, {kind: "edge"} past the surface's edge, or null). One off any
+   * surface (lifted with checks off) may slide anywhere.
    */
   slide(k, tx, tz) {
     const pose = this.poseOf(k);
-    const dx = tx - pose.x, dz = tz - pose.z, length = Math.hypot(dx, dz);
-    if (length < 1e-9) return { x: pose.x, z: pose.z, blocked: null };
-    const at = (t) => ({ ...pose, x: pose.x + t * dx, z: pose.z + t * dz });
-    let t = 1, blocked = null;
-    if (this.hit(k, pose)) {
-      blocked = this.hit(k, at(1));
-      if (blocked) t = 0;
-    } else {
-      blocked = this.hit(k, pose, dx, dz);
-      if (blocked) {
-        let lo = 0, hi = 1;
-        for (let i = 0; i < SEARCH_STEPS; i++) {
-          const mid = 0.5 * (lo + hi);
-          if (this.hit(k, pose, mid * dx, mid * dz)) hi = mid; else lo = mid;
-        }
-        // Back off a hair (1% of the object's width) so it isn't left touching.
-        t = Math.max(0, lo - (0.02 * this.objects[k].info.radius) / length);
-      }
-    }
-    if (this.supported(k, pose.x, pose.z) && !this.supported(k, at(t).x, at(t).z)) {
+    const dx = tx - pose.x, dz = tz - pose.z;
+    let { t, blocked } = this.sweep(k, pose, dx, 0, dz);
+    const at = (u) => [pose.x + u * dx, pose.z + u * dz];
+    if (this.supported(k, pose.x, pose.z, pose.y) && !this.supported(k, ...at(t), pose.y)) {
       let lo = 0, hi = t;
       for (let i = 0; i < SEARCH_STEPS; i++) {
         const mid = 0.5 * (lo + hi);
-        if (this.supported(k, at(mid).x, at(mid).z)) lo = mid; else hi = mid;
+        if (this.supported(k, ...at(mid), pose.y)) lo = mid; else hi = mid;
       }
       t = lo;
       blocked = { kind: "edge" };
     }
-    return { x: at(t).x, z: at(t).z, blocked };
+    const [x, z] = at(t);
+    return { x, z, blocked };
   }
 
   /**
@@ -286,6 +329,43 @@ export class Collider {
       h.position.x = r.x; h.position.z = r.z;
     }
     return { x: h.position.x, z: h.position.z, blocked: first.blocked };
+  }
+
+  /**
+   * Move object k freely in 3D toward (tx, ty, tz), as the move gizmo does: up off its surface, over
+   * things, down onto another. Stops before contact and carries on along the free axes, like move();
+   * no surface needed under it until drop().
+   */
+  lift(k, tx, ty, tz) {
+    const h = this.objects[k].holder;
+    const pose = this.poseOf(k);
+    const first = this.sweep(k, pose, tx - pose.x, ty - pose.y, tz - pose.z);
+    h.position.set(pose.x + first.t * (tx - pose.x), pose.y + first.t * (ty - pose.y), pose.z + first.t * (tz - pose.z));
+    if (!first.blocked) return { blocked: null };
+    for (const axis of ["x", "y", "z"]) {
+      const p = this.poseOf(k);
+      const delta = { x: 0, y: 0, z: 0 };
+      delta[axis] = { x: tx, y: ty, z: tz }[axis] - p[axis];
+      const r = this.sweep(k, p, delta.x, delta.y, delta.z);
+      h.position[axis] = p[axis] + r.t * delta[axis];
+    }
+    return { blocked: first.blocked };
+  }
+
+  /**
+   * Let object k come down onto the highest surface under it. Returns {y, blocked}: the height its base
+   * lands at, or null with why it can't land there ({kind: "nothing"}: no surface under it; or what is
+   * in the way). It may settle a little above the surface, on the splat's uneven grain.
+   */
+  drop(k) {
+    const pose = this.poseOf(k);
+    const s = this.surfaceBelow(k, pose.x, pose.z, pose.y);
+    if (!s) return { y: null, blocked: { kind: "nothing" } };
+    const dy = s.y - pose.y;
+    const { t, blocked } = this.sweep(k, pose, 0, dy, 0);
+    const y = pose.y + t * dy;
+    if (blocked && y - s.y > SETTLE * this.objects[k].info.height) return { y: null, blocked };
+    return { y, blocked: null };
   }
 
   /** Turn object k by `angle` (radians) about y, checked every 5 degrees; stops before contact. */

@@ -763,10 +763,14 @@ def main():
         loss = loss + args.lambda_depth * ((depth - t["depth"]).abs() * ok).sum() / ok.sum().clamp(min=1) / extent
         # Eq. 10: LPIPS on the mask's bounding box.
         ys, xs = torch.nonzero(t["hole"], as_tuple=True)
-        y0, x0 = int(ys.min()), int(xs.min())
-        y1, x1 = max(int(ys.max()) + 1, y0 + 32), max(int(xs.max()) + 1, x0 + 32)
+        ch, cw = t["hole"].shape
+        # At least 32 px a side (LPIPS's VGG pools it down five times), inside the crop: a box padded past
+        # the crop's edge would be cut to a sliver.
+        y1, x1 = min(max(int(ys.max()) + 1, int(ys.min()) + 32), ch), min(max(int(xs.max()) + 1, int(xs.min()) + 32), cw)
+        y0, x0 = max(0, min(int(ys.min()), y1 - 32)), max(0, min(int(xs.min()), x1 - 32))
         a, b = a[..., y0:y1, x0:x1] * 2 - 1, b[..., y0:y1, x0:x1] * 2 - 1
         s = min(1.0, 384 / max(a.shape[-2:]))  # LPIPS on at most 384 px, for speed
+        s = min(1.0, max(s, 32 / min(a.shape[-2:])))  # but never under 32 px on the short side
         if s < 1:
             a = F.interpolate(a, scale_factor=s, mode="bilinear", align_corners=False)
             b = F.interpolate(b, scale_factor=s, mode="bilinear", align_corners=False)

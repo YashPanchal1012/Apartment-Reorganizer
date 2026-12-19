@@ -19,10 +19,6 @@
     {
       "name": "ethan_table_new_fullres_culled",
       "title": "Ethan's table, video, culled (Brush, 15k steps)"
-    },
-    {
-      "name": "ethan_table_new_fullres_inpainted",
-      "title": "Ethan's table, video, inpainted (Brush, 15k steps)"
     }
   ]
 }
