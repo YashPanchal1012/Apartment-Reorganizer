@@ -36,6 +36,9 @@ from gsplat import rasterization
 from scipy.spatial import Delaunay
 from segment_anything import SamPredictor, sam_model_registry
 
+from export_scene import camera_up
+from inpaint_scene import horizontal, support_plane
+
 REPO = Path(__file__).resolve().parent.parent
 SAM_URLS = {"vit_b": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth",
             "vit_h": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth"}
@@ -59,6 +62,12 @@ def parse_args():
     p.add_argument("--min-iou", type=float, default=0.5)
     p.add_argument("--min-weight", type=float, default=1.0)
     p.add_argument("--select-fraction", type=float, default=0.6)
+    p.add_argument("--base-votes", type=float, default=0.0,
+                   help="also take the object's base: Gaussians right under it (within 0.6 object radii of "
+                        "its axis, up to 0.15 of its height above the surface it stands on) that this share "
+                        "of the votes calls object. A base in deep shadow, like the globe's pedestal in "
+                        "the kitchen video, gets too few votes to pass --select-fraction (default 0: off, "
+                        "as in the notebook; 0.3 brings the pedestal back)")
     return p.parse_args()
 
 
@@ -320,6 +329,22 @@ def main():
         added = candidates[torch.from_numpy(in_hull).to(device) & ~clearly_outside[candidates]]
         selected[added] = True
         print(f"Added {len(added):,} Gaussians from inside the object's convex hull.")
+    if args.base_votes > 0 and selected.sum() >= 10:
+        # The base: dark in most photos, so Segment Anything leaves it out of many masks. Under the
+        # object, near its axis and above its surface, only the base is there to get any object votes:
+        # the surface around it, shadow included, gets under a tenth.
+        sel_np = selected.cpu().numpy()
+        xyz_np = params_cpu["means"].numpy().astype(np.float64)
+        opacity_np = torch.sigmoid(params_cpu["opacities"]).numpy()
+        pl = support_plane(xyz_np, opacity_np, sel_np, sel_np, camera_up(viewmats_np), np.random.default_rng(5561))
+        rel = xyz_np - pl["pivot"]
+        h = rel @ pl["n"]
+        rad = np.linalg.norm(horizontal(rel, pl["n"]), axis=1)
+        frac, weight = object_fraction(votes).cpu().numpy(), votes.sum(dim=1).cpu().numpy()
+        base = (~sel_np & (frac >= args.base_votes) & (weight >= args.min_weight) & (rad < 0.6 * pl["radius"])
+                & (h > 0) & (h < 0.15 * pl["height"]))
+        selected |= torch.from_numpy(base).to(device)
+        print(f"Added {base.sum():,} Gaussians of the object's base (at least {args.base_votes:.0%} object votes).")
     print(f"Selected {int(selected.sum()):,} of {n_gaussians:,} Gaussians as the object.")
 
     subset = lambda keep: {k: v[keep] for k, v in params.items()}
@@ -338,12 +363,13 @@ def main():
 
     torch.save({"selected": selected.cpu(), "votes": votes.cpu(), "view_names": view_names,
                 "start_view": args.start_view, "clicks": clicks, "view_log": view_log,
-                "select_fraction": args.select_fraction, "min_weight": args.min_weight,
+                "select_fraction": args.select_fraction, "min_weight": args.min_weight, "base_votes": args.base_votes,
                 "source": str(ply.relative_to(REPO))}, seg_dir / "selection.pt")
     np.savez_compressed(seg_dir / "sam_masks.npz", **sam_masks)
     (seg_dir / "settings.json").write_text(json.dumps(
         {"ply": str(ply.relative_to(REPO)), "start_view": args.start_view, "clicks": clicks,
-         "mask_choice": choice, "sam": args.sam, "skip_views": args.skip_view, "views_used": len(used),
+         "mask_choice": choice, "sam": args.sam, "skip_views": args.skip_view, "base_votes": args.base_votes,
+         "views_used": len(used),
          "selected": int(selected.sum())},
         indent=2))
     print(f"Saved selection.pt, sam_masks.npz, start_mask.jpg, masks_all_views.jpg and check.jpg to {seg_dir}")
