@@ -1,6 +1,6 @@
 # Apartment Reorganizer
 
-Apartment Reorganizer turns a phone capture of a room into a 3D Gaussian splat, separates one real object from the rest of the scene, fills in the spot the object leaves behind, and lets anyone drag that object around in a browser. Collision checks stop the object when it would run into something or slide off its surface, and the object's shadow moves with it.
+Apartment Reorganizer turns a phone capture of a room into a 3D Gaussian splat, separates one or more real objects from the rest of the scene, fills in the spots they leave behind, and lets anyone drag those objects around in a browser. Collision checks stop an object when it would run into something, including another movable object, or slide off its surface, and each object's shadow moves with it.
 
 This README describes the whole pipeline for the people writing the report. It covers what each stage does, which outside methods it builds on, what we changed or added, the settings behind every scene in the viewer, and where the evidence for the report lives.
 
@@ -99,6 +99,8 @@ This is the notebook's "Segment One Object" section, which `segment_brush.py` ru
 
 Outputs go to `outputs/<scene>/segmentation/`: `selection.pt`, the masks, `masks_all_views.jpg` showing which views voted, and `check.jpg`, which shows the photo, the render, the object alone and the scene without it in four views.
 
+**Several objects in one scene.** Each object is segmented on its own with `--name`, so its files go to `outputs/<scene>/segmentation/<name>/` instead of overwriting the scene's one `selection.pt`. `inpaint_scene.py` and `export_scene.py` look for an object's own folder first and fall back to `selection.pt`, so the globe's older selection still works next to the new ones. The objects are inpainted together in one run, because every hole has to be filled in the same background.
+
 **Gaussian Grouping, the alternative.** `CSCI_5561_Final_Project_Gaussian_Grouping.ipynb` segments every object at once. Segment Anything's automatic masks are linked across frames by DEVA, Gaussian Grouping trains its own splat with an identity feature per Gaussian for 15,000 iterations, and each Gaussian of our existing splat then takes the object ID its 8 nearest Gaussian Grouping Gaussians agree on. `export_scene.py` accepts these IDs with `--object NAME=ID`, but every scene in the viewer uses the click-based selection.
 
 ### 4. Inpainting the hole
@@ -118,6 +120,7 @@ The paper's approach left visible problems on our scenes, so we added the follow
 | One fill for all views | LaMa fills every view on its own, the fills disagree, and the fine-tune averages them into grain. On a plane one view's pixels map exactly onto another's, so the hole is filled once as a texture on the plane and copied into every view. LaMa fills about a dozen candidate views, and the one that best matches the lit surface around it in color and grain wins. | `--fill views` |
 | Shadow removal | An object's shadow is baked into the table's color, so it stays behind when the object moves. Pixels on the plane near the object that are much darker than the lit surface around them join the hole. How dark each cell was is saved so the viewer can draw the shadow again under the object's new position. | `--shadow-ratio 0` |
 | Grown selection | Thin parts the segmentation misses, like the globe stand's wire arc, would float where the object stood. Background Gaussians inside the object's outline and right next to it join the object. | `--grow 0` |
+| Leftovers | Bits of an object just past its outline, like the corners of the book, stay in the background. They leave small islands inside each view's hole, LaMa smears them into a grey smudge, and they float where the object stood. Small gaps inside the hole are closed, and background Gaussians near an object that the views see inside the hole at least 80% of the time are hidden. Something real next to the object shows up outside the hole in other views, so it stays. | `--leftovers 0` |
 
 Output goes to `outputs/<scene>_inpainted/`, including `segmentation/inpaint/before_after.jpg`, which shows the background before, LaMa's target, and the background after in the seed views. That image is a good report figure.
 
@@ -143,6 +146,7 @@ The notebook ran this on the GPU in Python. For the viewer, `tools/collision.py`
 - `collision.py` finds level surfaces an object can stand on, like the floor or another table. An object must have surface under at least half its footprint, which stops it at a table's edge.
 - Long moves are checked in short pieces, because the swept test is safe but loose over a long move.
 - Turns are checked every 5 degrees.
+- The Gaussians inpainting added count toward surfaces but never as obstacles. The fine-tune lifts some of them a little off the table, and with several objects one object's filled spot stopped another object that slid over it.
 
 ### 7. The web viewer
 
@@ -160,7 +164,7 @@ Spark's renderer is set to blur splats the way Brush trained them. Spark's defau
 
 ## Scenes in the viewer
 
-All five scenes are inpainted and exported from `outputs/<scene>_inpainted`.
+All six scenes are inpainted and exported from an `outputs/<scene>_inpainted` folder.
 
 | Viewer scene | Trained with | Object | Export flags |
 | --- | --- | --- | --- |
@@ -169,8 +173,11 @@ All five scenes are inpainted and exported from `outputs/<scene>_inpainted`.
 | `ethan_table_new_fullres` | Brush, 15k steps on 1280 x 720 video frames | globe | `--object globe --cull 0 --min-views 0 --min-opacity 0`, so no culling |
 | `ethan_table_new_fullres_culled` | Same splat as above | globe | `--object globe --cull 0.3` |
 | `yash_livingroom_fullres_merged` | Brush, 15k steps on 1600 px photos | table | `--object table --solid 0.05 --object-margin 0.08` |
+| `ethan_table_new_fullres_multi` | Same splat as the video scenes | globe, tin, book | `--object globe --object tin --object book --cull 0 --min-views 0 --min-opacity 0 --object-margin 0.08`, from `outputs/ethan_table_new_fullres_multi_inpainted` |
 
 The two video scenes are the same splat with and without culling, side by side in the viewer for a direct comparison. The living room table needs a lower `--solid` threshold because Brush made it partly see-through, so the default would have treated too little of it as solid.
+
+The three-object scene uses `--object-margin 0.08` because the default 0.03 is a share of each object's height, which for the book is under a centimetre. At that margin the export split the book's cover from its page block and dropped the pages as floaters, about a fifth of the book. At 0.08 it drops 40 of the book's 4,639 Gaussians.
 
 The exact segmentation clicks for each scene are in `outputs/<scene>/segmentation/settings.json`.
 
@@ -249,6 +256,22 @@ python tools/render_video.py ethan_table_new_fullres \
     --ply original=export_15000.ply --ply culled=export_15000_culled.ply --end frame_0091.jpg
 ```
 
+The three-object scene reuses steps 1 to 3, then segments the tin and the book under their own names, and inpaints all three holes in one run:
+
+```sh
+python tools/segment_brush.py ethan_table_new_fullres --name tin \
+    --ply outputs/ethan_table_new_fullres/brush/splats/export_15000.ply \
+    --start-view frame_0044.jpg --click 610,410 --click 610,320 --click 530,380 --click 690,385
+python tools/segment_brush.py ethan_table_new_fullres --name book \
+    --ply outputs/ethan_table_new_fullres/brush/splats/export_15000.ply \
+    --start-view frame_0044.jpg --click 330,410 --click 250,470 --click 390,440 --click 300,525
+python tools/inpaint_scene.py ethan_table_new_fullres --object globe --object tin --object book \
+    --out-scene ethan_table_new_fullres_multi_inpainted
+python tools/export_scene.py ethan_table_new_fullres_multi_inpainted --object globe --object tin --object book \
+    --name ethan_table_new_fullres_multi --title "Ethan's table, video, three objects (Brush, 15k steps)" \
+    --cull 0 --min-views 0 --min-opacity 0 --object-margin 0.08
+```
+
 To open the viewer, serve the `web/` folder and visit it in a browser. Opening `index.html` directly from disk does not work because the page fetches its scene files.
 
 ```sh
@@ -261,7 +284,8 @@ python -m http.server 8000 --directory web
 **What we built versus what we used.** We used COLMAP, gsplat, Brush, Segment Anything, LaMa, Gaussian Grouping with DEVA, three.js and Spark as they are. Our own work is the glue between them and these pieces:
 
 - the vote-summing segmentation walk, the IoU gate, and the base-votes fix,
-- the plane depth, single-texture fill, shadow removal and grown selection added to Point'n Move's inpainting,
+- the plane depth, single-texture fill, shadow removal, grown selection and leftover hiding added to Point'n Move's inpainting,
+- one selection per object, so several objects are segmented, inpainted and moved in the same scene,
 - shadow re-casting in the viewer,
 - contribution-based culling and seam cleanup at export,
 - the voxel-merged obstacles, surface finding and in-browser Splat-Nav check,
@@ -287,6 +311,9 @@ python -m http.server 8000 --directory web
 | Grainy fill | Inpainting: per-view LaMa fills that disagree | One fill for all views |
 | Shadow left where the object stood | Inpainting: shadow baked into the surface color | Shadow removal and re-casting |
 | Wire arc left floating | Segmentation misses thin parts | Grown selection |
+| Grey smudge where the book stood | Inpainting: bits of the book just past its outline stayed in the hole and LaMa smeared them | Leftover hiding |
+| Book exported as a bare cover with no pages | Export: the floater cleanup's margin scales with height, and the book is flat | `--object-margin 0.08` |
+| Tin stopped by the globe's filled spot | Collision: inpainted Gaussians lifted slightly off the table counted as obstacles | Inpainted Gaussians are surface only |
 | Living room: only 41 of 60 photos registered | COLMAP | Several configurations tried; still a limitation |
 | Living room table partly see-through | Brush training | Lower `--solid` so collisions still treat it as solid |
 

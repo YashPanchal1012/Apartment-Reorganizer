@@ -31,7 +31,10 @@ Usage (from the repo root, with the project's .venv):
   # an inpainted scene (tools/inpaint_scene.py writes outputs/<scene>_inpainted):
   python tools/export_scene.py ethan_table_new_fullres_inpainted --object globe
 
---object NAME uses outputs/<scene>/segmentation/selection.pt (the click-based segmentation).
+--object NAME uses outputs/<scene>/segmentation/NAME/selection.pt (the click-based segmentation,
+saved by tools/segment_brush.py --name NAME), or segmentation/selection.pt if there is none, so a
+scene with several objects gives each its own selection:
+  python tools/export_scene.py ethan_table_new_fullres_multi_inpainted --object globe --object tin --object book
 --object NAME=ID uses Gaussian Grouping's outputs/<scene>/segmentation/gg_object_ids.pt.
 """
 import argparse
@@ -255,6 +258,12 @@ def object_leftovers(xyz, opacity, keep, g, margin, solid=SOLID):
 
 # --- Inputs ------------------------------------------------------------------------------------
 
+def selection_path(scene_dir, name):
+    """The click-based selection of object NAME: its own (segment_brush.py --name), else the scene's one."""
+    own = scene_dir / "segmentation" / name / "selection.pt"
+    return own if own.exists() else scene_dir / "segmentation" / "selection.pt"
+
+
 def load_objects(scene_dir, specs, n):
     masks = {}
     for spec in specs:
@@ -265,7 +274,7 @@ def load_objects(scene_dir, specs, n):
             path = scene_dir / "segmentation" / "gg_object_ids.pt"
             mask = torch.load(path, map_location="cpu", weights_only=False)["object_id"].numpy() == int(gg_id)
         else:
-            path = scene_dir / "segmentation" / "selection.pt"
+            path = selection_path(scene_dir, name)
             mask = torch.load(path, map_location="cpu", weights_only=False)["selected"].numpy().astype(bool)
         if len(mask) != n:
             sys.exit(f"{path} has {len(mask)} Gaussians but params.pt has {n}: they come from different runs.")
@@ -278,8 +287,8 @@ def load_objects(scene_dir, specs, n):
     return masks
 
 
-def start_view_name(scene_dir):
-    path = scene_dir / "segmentation" / "selection.pt"
+def start_view_name(scene_dir, name):
+    path = selection_path(scene_dir, name)
     if path.exists():
         return torch.load(path, map_location="cpu", weights_only=False).get("start_view")
     return None
@@ -426,7 +435,8 @@ def main():
         if not args.no_collision:
             obstacles, blocks, surfaces, per_object, voxel = collision_data(
                 xyz, params["quats"].numpy().astype(np.float64), params["scales"].numpy().astype(np.float64),
-                opacity, keep_bg, [(name, keep_obj[name], geometry[name]) for name in masks], M, origin, args.solid)
+                opacity, keep_bg, [(name, keep_obj[name], geometry[name]) for name in masks], M, origin, args.solid,
+                surface_only=patch)
             # float32 (N, 9), then uint8 (N,). Not .bin: some web filters answer a .bin download with an
             # empty 204 instead of the file.
             (out / "collision.dat").write_bytes(obstacles.tobytes() + blocks.tobytes())
@@ -450,7 +460,7 @@ def main():
         u, v = (Ks[i] @ p)[:2] / p[2]
         if p[2] > 0 and 0 <= u < 2 * Ks[i][0, 2] and 0 <= v < 2 * Ks[i][1, 2]:
             sees.append(i)
-    start = start_view_name(scene_dir)
+    start = start_view_name(scene_dir, next(iter(masks)))
     start = view_names.index(start) if start in view_names else (sees[0] if sees else 0)
     spread = ([sees[k] for k in np.linspace(0, len(sees) - 1, min(args.views, len(sees))).round().astype(int)]
               if sees else [])

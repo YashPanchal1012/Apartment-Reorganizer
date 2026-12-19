@@ -11,6 +11,8 @@ CSCI_5561_Final_Project.ipynb. This script makes the same two files from a Brush
      again, and finally the vote threshold and convex-hull fill. It saves
      outputs/<scene>/segmentation/selection.pt, sam_masks.npz, start_mask.jpg, masks_all_views.jpg
      and check.jpg (photo, render, object alone and scene without it in four views).
+     With --name NAME they go to outputs/<scene>/segmentation/NAME/ instead, so a scene can hold one
+     selection per object; export_scene.py and inpaint_scene.py then find them by the same name.
 
 Clicks are [x, y] pixels in the photos Brush trained on (data/images), not the originals.
 
@@ -20,6 +22,11 @@ Usage (from the repo root, with the project's .venv):
       --start-view IMG_1137.JPG --click 465,476 --click 364,644 --click 443,919 --click 177,560
 then
   .venv/Scripts/python tools/export_scene.py ethan_table_fullres --object globe
+
+Several objects: segment each one under its own --name, then inpaint and export them together:
+  .venv/Scripts/python tools/segment_brush.py ethan_table_new_fullres --name tin --ply ... --start-view ... --click ...
+  .venv/Scripts/python tools/segment_brush.py ethan_table_new_fullres --name book --ply ... --start-view ... --click ...
+  .venv/Scripts/python tools/inpaint_scene.py ethan_table_new_fullres --object globe --object tin --object book
 """
 import argparse
 import json
@@ -48,6 +55,8 @@ def parse_args():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("scene", help="folder under outputs/ with brush/data, e.g. ethan_table_fullres")
     p.add_argument("--ply", type=Path, required=True, help="the Brush export to segment")
+    p.add_argument("--name", help="save the selection as this object's, in segmentation/NAME/ (default: "
+                                  "segmentation/selection.pt, the scene's one unnamed selection)")
     p.add_argument("--start-view", required=True, help="a photo where the whole object is clearly visible")
     p.add_argument("--click", action="append", required=True, metavar="X,Y",
                    help="a pixel on the object in the start view (repeat for 2 to 4 clicks)")
@@ -131,6 +140,10 @@ def main():
     data = scene_out / "brush" / "data"
     ply = (REPO / args.ply).resolve()
     seg_dir = scene_out / "segmentation"
+    if args.name:
+        if not args.name.replace("_", "").replace("-", "").isalnum() or args.name == "inpaint":
+            sys.exit(f"Object name {args.name!r}: use letters, digits, - and _ only, and not 'inpaint'.")
+        seg_dir = seg_dir / args.name
     seg_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda")
 
@@ -361,13 +374,13 @@ def main():
             rows.append(cv2.resize(row, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA))
     cv2.imwrite(str(seg_dir / "check.jpg"), cv2.cvtColor(np.vstack(rows), cv2.COLOR_RGB2BGR))
 
-    torch.save({"selected": selected.cpu(), "votes": votes.cpu(), "view_names": view_names,
+    torch.save({"selected": selected.cpu(), "votes": votes.cpu(), "view_names": view_names, "name": args.name,
                 "start_view": args.start_view, "clicks": clicks, "view_log": view_log,
                 "select_fraction": args.select_fraction, "min_weight": args.min_weight, "base_votes": args.base_votes,
                 "source": str(ply.relative_to(REPO))}, seg_dir / "selection.pt")
     np.savez_compressed(seg_dir / "sam_masks.npz", **sam_masks)
     (seg_dir / "settings.json").write_text(json.dumps(
-        {"ply": str(ply.relative_to(REPO)), "start_view": args.start_view, "clicks": clicks,
+        {"ply": str(ply.relative_to(REPO)), "name": args.name, "start_view": args.start_view, "clicks": clicks,
          "mask_choice": choice, "sam": args.sam, "skip_views": args.skip_view, "base_votes": args.base_votes,
          "views_used": len(used),
          "selected": int(selected.sum())},

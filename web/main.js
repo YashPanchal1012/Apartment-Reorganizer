@@ -266,8 +266,9 @@ async function loadScene(name) {
   goToView(info.cameras.length ? 0 : -1);
   ui.loading.classList.add("hidden");
   const names = objects.map((o) => o.info.name);
+  const list = names.length > 2 ? `${names.slice(0, -1).join(", ")} or ${names.at(-1)}` : names.join(" or ");
   if (info.collision && !collider) say(collisionProblem, true);
-  else say(names.length ? `Drag the ${names.join(" or ")} to move it.` : "This scene has no movable objects.");
+  else say(names.length ? `Drag the ${list} to move it.` : "This scene has no movable objects.");
 }
 
 function objectsMoved() {

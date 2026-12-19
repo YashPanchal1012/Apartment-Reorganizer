@@ -245,19 +245,23 @@ def find_surfaces(P, height, reach, min_area, max_surfaces=40):
     return [s for _, s in surfaces[:max_surfaces]]
 
 
-def collision_data(xyz, quats, log_scales, opacity, keep_bg, objects, M, origin, solid):
+def collision_data(xyz, quats, log_scales, opacity, keep_bg, objects, M, origin, solid, surface_only=None):
     """Everything the viewer needs to keep objects out of the scene and on a surface.
 
     objects: list of (name, mask of its Gaussians, geometry from export_scene.object_geometry).
     M, origin: the viewer frame (p_viewer = M (p - origin)).
+    surface_only: Gaussians that make up surfaces but never block, such as the ones tools/inpaint_scene.py
+    added to fill the spot an object left. The fine-tune lifts some of them a little off the surface,
+    enough to stop another object that slides over the spot.
     Returns (obstacles as float32 (N, 9): center xyz and covariance xx xy xz yy yz zz in the viewer
     frame, blocks as uint8 (N,): bit k set if the obstacle blocks object k, surfaces, per-object dicts)."""
     if len(objects) > 8:
         raise ValueError("Collision data holds at most 8 movable objects (one bit each).")
     view = lambda p: (p - origin) @ M.T
     solid_bg = keep_bg & (opacity >= max(solid, OBSTACLE_SOLID))
-    P = view(xyz[solid_bg])
-    S = M @ covariances(quats[solid_bg], log_scales[solid_bg]) @ M.T
+    blocking = solid_bg & ~surface_only if surface_only is not None else solid_bg
+    P = view(xyz[blocking])
+    S = M @ covariances(quats[blocking], log_scales[blocking]) @ M.T
     R_min = min(g["radius"] for _, _, g in objects)
     H_min = min(g["height"] for _, _, g in objects)
     voxel = VOXEL * R_min
@@ -296,7 +300,7 @@ def collision_data(xyz, quats, log_scales, opacity, keep_bg, objects, M, origin,
     # Every other level surface in the room, with the finest support distance any object needs.
     fp_min = min(g["footprint_radius"] for _, _, g in objects)
     # Half a footprint: the viewer needs half of it over a surface (SUPPORT_MIN in collision.js).
-    surfaces += find_surfaces(P, H_min, max(0.35 * fp_min, 0.1 * R_min), 0.5 * np.pi * fp_min ** 2)
+    surfaces += find_surfaces(view(xyz[solid_bg]), H_min, max(0.35 * fp_min, 0.1 * R_min), 0.5 * np.pi * fp_min ** 2)
     obstacles = np.concatenate([mu_o, sym6(S_o)], axis=1).astype(np.float32)
     return obstacles, blocks, surfaces, per_object, voxel
 

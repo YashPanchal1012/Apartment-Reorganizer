@@ -7,6 +7,10 @@ selection, and writes outputs/<scene>_inpainted/, which export_scene.py reads as
   python tools/inpaint_scene.py ethan_table_fullres --object globe
   python tools/export_scene.py ethan_table_fullres_inpainted --object globe
 
+Several objects are inpainted together, each with its own selection (segment_brush.py --name):
+  python tools/inpaint_scene.py ethan_table_new_fullres --object globe --object tin --object book \
+      --out-scene ethan_table_new_fullres_multi_inpainted
+
 --object takes NAME or NAME=ID, as in export_scene.py. Needs a CUDA GPU and `pip install lpips`.
 
 Additions to the paper, all on by default, for objects that stand on a flat surface:
@@ -31,6 +35,13 @@ Additions to the paper, all on by default, for objects that stand on a flat surf
     The hole stays on the surface: shadow pixels past its edge, or behind something in front of it, are
     left as they are. How much darker each cell was is saved (params.pt's "inpaint_shadow"), so
     whatever moves the object can cast the shadow again at its new spot with cast_shadow().
+  - Leftovers (--leftovers): bits of an object its selection missed, just past its outline, stay in
+    the background. They draw small islands inside each view's hole, which LaMa copies into the fill as
+    a smudge, and they float where the object stood once it moves. Small gaps the hole surrounds are
+    closed, and background Gaussians near an object that the views see inside the hole nearly every
+    time are hidden. Something real next to the object shows up outside the hole in other views and
+    stays. A thin, square object like a book, whose corners reach past the grown selection's round
+    outline, needs this.
 """
 import argparse
 import json
@@ -47,7 +58,7 @@ from gsplat import export_splats, rasterization
 from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation
 
-from export_scene import SOLID, camera_up, fit_plane, horizontal, load_objects, object_geometry
+from export_scene import SOLID, camera_up, fit_plane, horizontal, load_objects, object_geometry, selection_path
 
 REPO = Path(__file__).resolve().parent.parent
 LAMA_URL = "https://github.com/enesmsahin/simple-lama-inpainting/releases/download/v0.1.0/big-lama.pt"
@@ -86,6 +97,10 @@ def parse_args():
     p.add_argument("--grow", type=float, default=0.15,
                    help="add background Gaussians inside the object's outline, above its base and within "
                         "this many object radii of its own Gaussians, to the object (default 0.15; 0: off)")
+    p.add_argument("--leftovers", type=float, default=0.8,
+                   help="hide background Gaussians near an object that at least this share of the views "
+                        "that see them see inside the hole, and close small gaps the hole surrounds "
+                        "(default 0.8; 0: off)")
     p.add_argument("--tune", choices=["new", "all"], default="new",
                    help="which Gaussians the fine-tune changes: only the new ones (default), or the whole "
                         "background as well. The losses only see crops around the hole, so with 'all' "
@@ -104,6 +119,16 @@ def refine_mask(mask):
     if contours:
         cv2.drawContours(out, [max(contours, key=cv2.contourArea)], -1, 1, cv2.FILLED)
     return out.astype(bool)
+
+
+def close_gaps(mask, max_area):
+    """The mask with every gap it surrounds that is smaller than max_area pixels filled in."""
+    count, labels, stats, _ = cv2.connectedComponentsWithStats((~mask).astype(np.uint8), connectivity=4)
+    h, w = mask.shape
+    x, y, bw, bh, area = stats.T
+    small = (area < max_area) & (x > 0) & (y > 0) & (x + bw < w) & (y + bh < h)  # not touching the border
+    small[0] = False
+    return mask | small[labels]
 
 
 def box_around(mask, context, min_side=64):
@@ -331,25 +356,30 @@ def ssim_map(a, b):
 
 def write_selections(src, dst, n_old, n_new, grown):
     """Copy the selection files, with each object's grown Gaussians added to it (grown: object spec,
-    NAME or NAME=ID, to mask), padded so the new Gaussians count as background."""
-    (dst / "segmentation").mkdir(parents=True, exist_ok=True)
+    NAME or NAME=ID, to mask), padded so the new Gaussians count as background. An object with its own
+    selection (segmentation/NAME/selection.pt) gets its grown Gaussians there, and only there."""
+    seg = src / "segmentation"
+    files = {name: [] for name in ["selection.pt", "gg_object_ids.pt"] if (seg / name).exists()}
+    for spec in grown:
+        name, _, gg_id = spec.partition("=")
+        path = seg / "gg_object_ids.pt" if gg_id else selection_path(src, name)
+        files.setdefault(path.relative_to(seg).as_posix(), []).append(spec)
     written = []
-    for name in ["selection.pt", "gg_object_ids.pt"]:
-        if not (src / "segmentation" / name).exists():
-            continue
-        saved = torch.load(src / "segmentation" / name, map_location="cpu", weights_only=False)
-        for spec, m in grown.items():
-            gg_id = spec.partition("=")[2]
-            if gg_id and name == "gg_object_ids.pt":
-                saved["object_id"][torch.from_numpy(m)] = int(gg_id)
-            elif not gg_id and name == "selection.pt":
-                saved["selected"] = saved["selected"] | torch.from_numpy(m).to(saved["selected"].dtype)
+    for rel, specs in files.items():
+        saved = torch.load(seg / rel, map_location="cpu", weights_only=False)
+        for spec in specs:
+            m = torch.from_numpy(grown[spec])
+            if spec.partition("=")[2]:
+                saved["object_id"][m] = int(spec.partition("=")[2])
+            else:
+                saved["selected"] = saved["selected"] | m.to(saved["selected"].dtype)
         for key, v in saved.items():
             if torch.is_tensor(v) and v.ndim and len(v) == n_old:
                 fill = -1 if key == "object_id" else 0  # -1: no Gaussian Grouping object
                 saved[key] = torch.cat([v, torch.full((n_new,) + tuple(v.shape[1:]), fill, dtype=v.dtype)])
-        torch.save(saved, dst / "segmentation" / name)
-        written.append(name)
+        (dst / "segmentation" / rel).parent.mkdir(parents=True, exist_ok=True)
+        torch.save(saved, dst / "segmentation" / rel)
+        written.append(rel)
     return written
 
 
@@ -540,6 +570,19 @@ def main():
                  "use the PyTorch version gsplat was installed with.")
     lama = torch.jit.load(str(lama_path), map_location=device).eval()
 
+    # Leftovers: background Gaussians just past an object, above its surface, which the views may
+    # only ever see inside the hole.
+    loose = np.zeros(n, dtype=bool)
+    if args.leftovers > 0:
+        for pl in planes:
+            rel = xyz.astype(np.float64) - pl["pivot"]
+            h = rel @ pl["n"]
+            rad = np.linalg.norm(horizontal(rel, pl["n"]), axis=1)
+            loose |= (h > 0.04 * pl["height"]) & (h < 1.1 * pl["height"]) & (rad < 1.5 * pl["radius"])
+        loose &= ~sel_np & ~shadow
+    loose_ids = np.nonzero(loose)[0]
+    loose_seen, loose_in = np.zeros(len(loose_ids)), np.zeros(len(loose_ids))
+
     # 2a. Each view's hole, and the part of it that looks onto the support plane.
     holes, planar, rings, flat_px, texel_px = {}, {}, {}, {}, []
     started = time.perf_counter()
@@ -567,11 +610,25 @@ def main():
             if i in shadow_px:  # grown by 1.5% of the image, past the rest of the soft edge
                 grow = max(3, round(0.015 * max(H, W)))
                 hole |= surface & (cv2.dilate(shadow_px[i].astype(np.uint8), np.ones((3, 3), np.uint8), iterations=grow) > 0)
+            gaps = np.zeros_like(hole)
+            if args.leftovers > 0:
+                gaps = close_gaps(hole, 0.0025 * H * W) & ~hole
+                hole |= gaps
+                if len(loose_ids):  # which leftovers this view sees, and whether inside the hole
+                    cam = xyz[loose_ids] @ Vs[i][:3, :3].T + Vs[i][:3, 3]
+                    uv = cam @ Kn[i].T
+                    with np.errstate(divide="ignore", invalid="ignore"):
+                        px = np.floor(uv[:, :2] / uv[:, 2:]).astype(np.int64)
+                    ok = (cam[:, 2] > 0) & (px[:, 0] >= 0) & (px[:, 0] < W) & (px[:, 1] >= 0) & (px[:, 1] < H)
+                    depth = rgbd[..., 3].cpu().numpy()
+                    ok[ok] &= cam[ok, 2] <= 1.05 * depth[px[ok, 1], px[ok, 0]]  # not behind what the view shows
+                    loose_seen += ok
+                    loose_in[ok] += hole[px[ok, 1], px[ok, 0]]
             if hole.sum() < 50:
                 continue
             holes[i] = hole
             # Where the object stood the surface under it may be missing, but the plane is still there.
-            planar[i] = hole & np.isfinite(zp) & (surface | core)
+            planar[i] = hole & np.isfinite(zp) & (surface | core | gaps)
             flat_px[i] = int(planar[i].sum())
             if flat_px[i] >= 50:  # how big a pixel is on the surface here
                 texel_px.append(float(np.median(zp[planar[i]])) / float(Kn[i][0, 0]))
@@ -579,6 +636,16 @@ def main():
             rings[i] = surface & ~hole & (cv2.dilate(hole.astype(np.uint8), np.ones((3, 3), np.uint8), iterations=20) > 0)
     if not holes:
         sys.exit("No view shows a region to inpaint: check the selection or raise --contact.")
+    leftover = np.zeros(n, dtype=bool)
+    leftover[loose_ids[(loose_seen >= 3) & (loose_in >= args.leftovers * loose_seen)]] = True
+    if leftover.any():
+        P = dict(P)
+        P["opacities"] = P["opacities"].clone()
+        P["opacities"][torch.from_numpy(leftover).to(device)] = -9.0  # hidden, like the shadow's
+        clean_p = {k: v[~sel] for k, v in P.items()}
+        pruned_p = {k: v[torch.from_numpy(keep_pruned).to(device)] for k, v in P.items()}
+    print(f"Hid {leftover.sum():,} leftover Gaussians the views see only inside the hole "
+          f"(of {len(loose_ids):,} near the objects).")
 
     def fill_score(rgb_f, i):
         """How unlike the lit surface just around the hole LaMa's fill of view i is (lower is better), in
@@ -800,7 +867,7 @@ def main():
     report = out_dir / "segmentation" / "inpaint"
     report.mkdir(parents=True)
     patch_mask = torch.cat([torch.zeros(n, dtype=torch.bool), torch.ones(n_patch, dtype=torch.bool)])
-    hidden = torch.cat([torch.from_numpy(shadow), torch.zeros(n_patch, dtype=torch.bool)])  # the shadow's
+    hidden = torch.cat([torch.from_numpy(shadow | leftover), torch.zeros(n_patch, dtype=torch.bool)])
     torch.save({**saved, "params": result, "inpaint_patch": patch_mask, "inpaint_hidden": hidden,
                 "inpaint_shadow": shadow_info,
                 "inpainted_from": args.scene},
@@ -827,6 +894,7 @@ def main():
         {**{k: v for k, v in vars(args).items() if k != "out_scene"}, "objects": list(masks),
          "inpainted_views": len(targets), "init_views": [view_names[i] for i in init_ids],
          "new_gaussians_kept": n_patch, "shadow_gaussians_hidden": int(shadow.sum()),
+         "leftover_gaussians_hidden": int(leftover.sum()),
          "grown_gaussians": {s: int(g.sum()) for s, g in grown.items()}, "textured": textured}, indent=2))
     print(f"Wrote {out_dir} (params.pt, {', '.join(written)}, inpaint/before_after.jpg)")
     print(f"Next: python tools/export_scene.py {out_name} {' '.join('--object ' + o for o in args.objects or [])}".rstrip())
