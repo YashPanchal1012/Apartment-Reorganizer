@@ -4,7 +4,10 @@ Reads outputs/<scene>/params.pt (trained by CSCI_5561_Final_Project.ipynb) and o
 selections, and writes web/scenes/<scene>/:
   background.spz      every Gaussian that is not a movable object
   <object>.spz        one file per movable object
-  scene.json          where everything goes in the viewer, the support plane, and photo cameras
+  collision.dat       obstacles for the viewer's collision check (see tools/collision.py)
+  scene.json          where everything goes in the viewer, the support plane, photo cameras, each
+                      object's collision body and the surface it can stand on, and, for a scene that
+                      tools/inpaint_scene.py inpainted, the shadow each object casts
 It also adds the scene to web/scenes/index.json, the list the viewer's scene picker reads.
 
 The background is also culled: Gaussians the training photos barely see, mostly floaters that smear
@@ -25,10 +28,14 @@ Usage (from the repo root, with the project's .venv):
   python tools/export_scene.py ethan_table --object globe --cull 0 --min-views 0 --min-opacity 0
   python tools/export_scene.py ethan_table --object globe --name ethan_table_culled
 
+  # an inpainted scene (tools/inpaint_scene.py writes outputs/<scene>_inpainted):
+  python tools/export_scene.py ethan_table_new_fullres_inpainted --object globe
+
 --object NAME uses outputs/<scene>/segmentation/selection.pt (the click-based segmentation).
 --object NAME=ID uses Gaussian Grouping's outputs/<scene>/segmentation/gg_object_ids.pt.
 """
 import argparse
+import base64
 import json
 import shutil
 import subprocess
@@ -43,6 +50,8 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation
+
+from collision import BISECTION_STEPS, BODY_MARGIN, CONTACT_TOL, SIGMA_SCALE, collision_data
 
 REPO = Path(__file__).resolve().parent.parent
 TOOLS = REPO / "tools"
@@ -77,6 +86,8 @@ def parse_args():
                         f"and body (default {SOLID}). Lower it for a splat made mostly of see-through "
                         f"Gaussians: if few of an object's Gaussians are solid, its body falls apart into "
                         f"pieces and --object-margin keeps only the largest one")
+    p.add_argument("--no-collision", action="store_true",
+                   help="leave out the collision data: the viewer then lets objects move anywhere")
     p.add_argument("--views", type=int, default=8, help="photo cameras offered as preset views (default 8)")
     p.add_argument("--out", type=Path, default=REPO / "web" / "scenes", help="default: web/scenes")
     return p.parse_args()
@@ -281,6 +292,36 @@ def pose(R, t):
             "quaternion": np.round(Rotation.from_matrix(R).as_quat(), 8).tolist()}
 
 
+def inpaint_shadows(saved, scene_dir):
+    """The shadows tools/inpaint_scene.py took away, by object name: each one's entry of params.pt's
+    "inpaint_shadow" (in the order of the objects the inpainting ran with)."""
+    settings = scene_dir / "segmentation" / "inpaint" / "settings.json"
+    if "inpaint_shadow" not in saved or not settings.exists():
+        return {}
+    return dict(zip(json.loads(settings.read_text())["objects"], saved["inpaint_shadow"]))
+
+
+def shadow_for_viewer(shadow, g, M):
+    """One inpainting shadow for the viewer, which casts it again wherever the object goes (as
+    inpaint_scene.cast_shadow does): the plane cells darker than the lit surface, cropped, with the
+    cell grid's axes in the viewer frame and its origin relative to the object's pivot. None if
+    nothing in it is darker."""
+    ratio = shadow["ratio"].numpy()
+    rows, cols = np.nonzero(ratio < 0.995)
+    if not len(rows):
+        return None
+    i0, j0 = max(rows.min() - 1, 0), max(cols.min() - 1, 0)
+    i1, j1 = min(rows.max() + 2, len(ratio)), min(cols.max() + 2, len(ratio))
+    crop = np.round(ratio[i0:i1, j0:j1].clip(0, 1) * 255).astype(np.uint8)
+    axes, H = shadow["axes"].numpy(), float(shadow["height"])
+    r = lambda v: np.round(v, 6).tolist()
+    return {"origin": r(M @ (shadow["pivot"].numpy() - g["pivot"])), "u": r(M @ axes[:, 0]),
+            "v": r(M @ axes[:, 1]), "n": r(M @ shadow["n"].numpy()), "cell": float(shadow["cell"]),
+            "reach": float(shadow["reach"]), "start": [int(i0), int(j0)], "rows": int(i1 - i0),
+            "cols": int(j1 - j0), "band": [round(-0.5 * H, 6), round(0.05 * H, 6)],
+            "ratio": base64.b64encode(crop.tobytes()).decode()}
+
+
 def main():
     args = parse_args()
     scene_dir = REPO / "outputs" / args.scene
@@ -347,6 +388,8 @@ def main():
               f"{size / 1e6:.1f} MB")
         scene["background"] = {"file": "background.spz", **pose(M, -M @ origin)}
 
+        shadows = inpaint_shadows(saved, scene_dir)
+        scene["inpainted"] = bool(patch.any())
         for name, mask in masks.items():
             g = geometry[name]
             keep = keep_obj[name]
@@ -360,6 +403,24 @@ def main():
                 "pivot": np.round(to_view(g["pivot"]), 6).tolist(),
                 "height": round(g["height"], 6), "radius": round(g["radius"], 6),
                 "footprint_radius": round(g["footprint_radius"], 6), "plane_found": g["plane_found"]})
+            if name in shadows:
+                scene["objects"][-1]["shadow"] = shadow_for_viewer(shadows[name], g, M)
+
+        if not args.no_collision:
+            obstacles, blocks, per_object = collision_data(
+                xyz, params["quats"].numpy().astype(np.float64), params["scales"].numpy().astype(np.float64),
+                opacity, keep_bg, [(name, keep_obj[name], geometry[name]) for name in masks], M, origin, args.solid)
+            # float32 (N, 9), then uint8 (N,). Not .bin: some web filters answer a .bin download with an
+            # empty 204 instead of the file.
+            (out / "collision.dat").write_bytes(obstacles.tobytes() + blocks.tobytes())
+            scene["collision"] = {"file": "collision.dat", "obstacles": len(obstacles),
+                                  "sigma_scale": SIGMA_SCALE, "contact_tol": CONTACT_TOL,
+                                  "body_margin": BODY_MARGIN, "bisection_steps": BISECTION_STEPS}
+            for o, c in zip(scene["objects"], per_object):
+                o["body"], o["support"] = c["body"], c["support"]
+                print(f"{o['name']}: {len(c['body'])} body ellipsoids; {c['obstacles']:,} obstacles "
+                      f"({c['obstacles_ignored']:,} that touch it or lie inside its outline where it stands are ignored)")
+            print(f"collision.dat: {len(obstacles):,} obstacles, {(out / 'collision.dat').stat().st_size / 1e6:.1f} MB")
 
     # Photo cameras for preset views: the start photo, then others spread over the walk that see the
     # first object. COLMAP cameras look down +z with y down; three.js cameras look down -z with y up.

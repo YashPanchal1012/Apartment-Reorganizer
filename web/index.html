@@ -31,14 +31,16 @@
       <button id="rot-right" title="Turn right (E)">&#10227; 15&deg;</button>
       <button id="reset" title="Put everything back (R)">Reset</button>
       <button id="home" title="Camera back to the start (H)">Camera home</button>
+      <label class="check"><input type="checkbox" id="collide" checked> Collisions</label>
     </div>
     <p id="status" class="status"></p>
   </header>
 
   <footer class="panel" id="help">
     <b>Drag an object</b> to slide it &middot; <b>drag elsewhere</b> to orbit &middot; <b>right-drag</b> to pan
-    &middot; <b>scroll</b> to zoom &middot; <b>Q/E</b> turn &middot; <b>R</b> reset &middot; <b>[ ]</b> views
-    <div class="note">The dark patch where an object stood was never photographed, so the scan has nothing there yet.</div>
+    &middot; <b>scroll</b> to zoom &middot; <b>Q/E</b> turn &middot; <b>R</b> reset &middot; <b>C</b> collisions
+    &middot; <b>[ ]</b> views
+    <div class="note" id="note"></div>
   </footer>
 
   <div id="loading">
