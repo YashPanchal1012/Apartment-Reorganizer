@@ -32,6 +32,8 @@ In words: COLMAP recovers the camera for every photo. A Gaussian splat is traine
 | --- | --- |
 | `CSCI_5561_Final_Project.ipynb` | The original end-to-end notebook: COLMAP, gsplat training, evaluation, click-based segmentation, collision check, and an in-notebook drag widget. Runs on Colab or locally. |
 | `CSCI_5561_Final_Project_Gaussian_Grouping.ipynb` | Gaussian Grouping as an alternative way to segment every object at once. Run on Colab. |
+| `tools/extract_frames.py` | Picks the sharpest frame from each stretch of a video and writes a smaller copy of the frames for Brush. |
+| `tools/run_colmap.py` | Runs the notebook's COLMAP step from the command line. |
 | `tools/train_brush.py` | Trains a splat with Brush on a scene's COLMAP model. |
 | `tools/segment_brush.py` | Converts a Brush splat to the notebook's format and runs the notebook's segmentation on it. |
 | `tools/inpaint_scene.py` | Fills the hole the object leaves, and removes its baked-in shadow. |
@@ -57,23 +59,30 @@ Every scene was captured by us with an iPhone. Nothing comes from a public datas
 | `Images/Ethan_Table_New_fullres` | Frames from one 156 second video, 1920 x 1080 | 180 | 105 | The same table filmed as a video instead of photos. See below. |
 | `Images/Yash_LivingRoom_fullres` | Photos, HEIC, 4284 x 5712 | 60 | 41 | Living room with a small table as the movable object. Converted to JPEG before COLMAP. |
 | `Images/Yash_LivingRoom` | Compressed JPEG copies of the same 60 photos | 60 | not used for the final scene | |
+| `Images/Yash_LivingRoom_New_fullres` | Frames from one 180 second 4K video, 2160 x 3840 portrait | 180 | 119 | The same living room filmed as a video, with the same coffee table as the movable object. See below. |
+| `Images/Yash_LivingRoom_New_downsampled` | Same frames at 900 x 1600 | 180 | 119 | Brush trains on this copy while COLMAP uses the full-resolution frames. |
 
-The video scene was made by picking 180 frames out of the 4,681 in the video, favoring sharp ones so motion blur does not reach COLMAP. `Images/Ethan_Table_New_fullres_frames.json` records which video frame each image came from, its timestamp and its sharpness score.
+Each video scene was made by picking 180 frames out of the whole video, favoring sharp ones so motion blur does not reach COLMAP. The video is split into 180 equal stretches and the sharpest frame of each is kept. That is 180 of 4,681 frames for Ethan's table and 180 of 4,325 for the living room, which went through `tools/extract_frames.py`. `Images/<folder>_frames.json` records which video frame each image came from, its timestamp and its sharpness score.
 
 Conditions that vary across the data, and that we expected to be hard:
 
-- **Photos versus video.** The two Ethan's table scenes show the same objects. Photos are sharper and higher resolution. Video gives more, denser viewpoints but with motion blur and lower resolution.
+- **Photos versus video.** The two Ethan's table scenes show the same objects, and the two living room scenes show the same room. Photos are sharper and higher resolution. Video gives more, denser viewpoints but with motion blur and lower resolution.
 - **Lighting and shadow.** The globe's gold pedestal sits in deep shadow in the video, which made it hard to segment. Every object casts a shadow on its surface that stays behind when the object moves unless it is removed.
-- **Large, cluttered room.** The living room covers a whole room with fewer photos per surface. COLMAP struggled here: different settings and random seeds split the photos into separate models or dropped different photos. The final model keeps 41 of the 60. The settings we tried are logged in `outputs/yash_livingroom_fullres_merged/colmap_remap/results.json`.
+- **Large, cluttered room.** The living room covers a whole room with fewer photos per surface. COLMAP struggled here: different settings and random seeds split the photos into separate models or dropped different photos. The final model keeps 41 of the 60. The settings we tried are logged in `outputs/yash_livingroom_fullres_merged/colmap_remap/results.json`. The living room video had the same trouble. With the notebook's settings only 101 of its 180 frames registered, and whole stretches went missing: close-ups along the couch, low shots around the coffee table, the blinds, and the TV stand corner. See [Camera poses with COLMAP](#1-camera-poses-with-colmap) for how we got it to 119.
 - **Thin and see-through parts.** The globe's wire arc is thin enough that the segmentation misses parts of it. The Brush splat of the living room table comes out partly see-through, which matters for collisions.
+- **Glossy surfaces.** The coffee table's top is glossy. Brush explains a reflection by placing a mirrored copy of the reflected thing below the surface. In the living room video the remote's reflection stayed on the floor as a dark stub once the table was removed.
 
 ## Method, stage by stage
 
 ### 1. Camera poses with COLMAP
 
-The notebook runs COLMAP through `pycolmap` 3.13. All photos share one `SIMPLE_RADIAL` camera whose starting focal length comes from the phone's 26 mm equivalent focal length. Features are SIFT, extracted at up to 1000 px, matched exhaustively, and then incremental mapping builds the model with a fixed random seed of 5561. When COLMAP returns several models, the one with the most registered photos is kept.
+The notebook runs COLMAP through `pycolmap` 3.13. All photos share one `SIMPLE_RADIAL` camera whose starting focal length comes from the phone's 26 mm equivalent focal length. Features are SIFT, extracted at up to 1000 px in the notebook and at full resolution for every Brush scene, matched exhaustively, and then incremental mapping builds the model with a fixed random seed of 5561. When COLMAP returns several models, the one with the most registered photos is kept.
 
 The model is saved once in `outputs/<scene>/sparse/0` and reused from then on. This matters because every COLMAP run picks its own origin, scale and rotation, so a splat only lines up with the exact model it was trained on.
+
+`tools/run_colmap.py` runs the same steps from the command line, so a scene does not need the notebook. It saves the kept model to `outputs/<scene>/sparse/0` along with `colmap_settings.json`, which lists the settings and the registered frames.
+
+**Re-mapping the living room video.** The default settings registered 101 of the 180 frames and split the rest into six small models. Mapping again on the same features with looser registration thresholds raised that to 128. A pair of frames needed at least 10 matches instead of 15, a new model needed 50 inliers instead of 100 to start, and a frame needed 15 inliers at a 0.15 inlier ratio instead of 30 at 0.25 to join. Looser thresholds also let in wrong poses. In a video each camera should sit close to the cameras one second before and after it, so we flagged frames that jumped more than 4 times the median step and frames backed by fewer than 30 triangulated points. Removing those 9 frames and bundle adjusting again left 119. On the 98 frames it shares with the default model, its camera positions agree with the default model's to within 0.7% of the scene's radius on the median. The runs we tried are in `outputs/yash_livingroom_new_fullres/colmap_remap/results.json`, and the final model's `colmap_settings.json` lists what was removed.
 
 ### 2. Training the Gaussian splat
 
@@ -128,7 +137,7 @@ Output goes to `outputs/<scene>_inpainted/`, including `segmentation/inpaint/bef
 
 `tools/export_scene.py` turns a scene into a few files the browser can load:
 
-- **Culling.** Each background Gaussian gets a contribution score, its total blending weight over the training views, and a view count. Gaussians that are nearly transparent, fall in the lowest 50% by contribution, or appear in fewer than 3 views are dropped. These are mostly floaters in front of the cameras. On the gsplat scene `ethan_table` this removes more than half the Gaussians with no loss on the held-out photos, but on the Brush scenes it costs 0.7 to 1.4 dB. See [Render quality](#render-quality).
+- **Culling.** Each background Gaussian gets a contribution score, its total blending weight over the training views, and a view count. Gaussians that are nearly transparent, fall in the lowest 50% by contribution, or appear in fewer than 3 views are dropped. These are mostly floaters in front of the cameras. On the gsplat scene `ethan_table` this removes more than half the Gaussians with no loss on the held-out photos, but on the Brush scenes it costs 0.7 to 2.0 dB. See [Render quality](#render-quality).
 - **Cleanup at the seam.** The object loses wisps that float apart from its body, and the background loses leftover pieces of the object that would otherwise hang in mid-air after it moves.
 - **Files.** `background.spz` and one `<object>.spz`, compressed with Spark's encoder, plus `scene.json` with the support plane, object pivots, preset photo viewpoints and shadow data. The splats stay in COLMAP coordinates and `scene.json` holds the transforms, so view-dependent color never has to be rotated.
 - **Collision data.** `tools/collision.py` writes `collision.dat`, described below.
@@ -164,7 +173,7 @@ Spark's renderer is set to blur splats the way Brush trained them. Spark's defau
 
 ## Scenes in the viewer
 
-All six scenes are inpainted and exported from an `outputs/<scene>_inpainted` folder.
+All eight scenes are inpainted and exported from an `outputs/<scene>_inpainted` folder.
 
 | Viewer scene | Trained with | Object | Export flags |
 | --- | --- | --- | --- |
@@ -174,8 +183,12 @@ All six scenes are inpainted and exported from an `outputs/<scene>_inpainted` fo
 | `ethan_table_new_fullres_culled` | Same splat as above | globe | `--object globe --cull 0.3` |
 | `yash_livingroom_fullres_merged` | Brush, 15k steps on 1600 px photos | table | `--object table --solid 0.05 --object-margin 0.08` |
 | `ethan_table_new_fullres_multi` | Same splat as the video scenes | globe, tin, book | `--object globe --object tin --object book --cull 0 --min-views 0 --min-opacity 0 --object-margin 0.08`, from `outputs/ethan_table_new_fullres_multi_inpainted` |
+| `yash_livingroom_new_fullres` | Brush, 15k steps on 900 x 1600 video frames | table | `--object table --solid 0.05 --object-margin 0.08 --cull 0 --min-views 0 --min-opacity 0`, so no culling |
+| `yash_livingroom_new_fullres_culled` | Same splat as above | table | `--object table --solid 0.05 --object-margin 0.08 --cull 0.3` |
 
-The two video scenes are the same splat with and without culling, side by side in the viewer for a direct comparison. The living room table needs a lower `--solid` threshold because Brush made it partly see-through, so the default would have treated too little of it as solid.
+Each video capture is in the viewer twice, as the same splat with and without culling, for a direct comparison. The living room table needs a lower `--solid` threshold in both captures because Brush made it partly see-through, so the default would have treated too little of it as solid.
+
+**The living room video's table.** The selection starts from 5 clicks on frame_0036 with Segment Anything's second mask, which covers the table and the things on it. Its first mask also took the floor. Eleven views whose masks spilled onto the floor under the table are skipped with `--skip-view`. A sixth click on the table's far leg pulled part of the couch's arm into the grown selection, and inpainting tore the arm, so that click is left out. After inpainting, a dark stub stayed on the floor by the couch. It was the remote's reflection, which Brush had placed below the glossy tabletop. We found its 153 Gaussians by rendering the background, picking the stub's pixels in two views, and keeping the dark or red Gaussians there that sit near floor height next to the table. They are added to `selection.pt` by hand and saved in `segmentation/stub_added.npy`. Running `segment_brush.py` again overwrites `selection.pt` and drops them, while `selection_clicks_only.pt` keeps the selection without them.
 
 The three-object scene uses `--object-margin 0.08` because the default 0.03 is a share of each object's height, which for the book is under a centimetre. At that margin the export split the book's cover from its page block and dropped the pages as floaters, about a fifth of the book. At 0.08 it drops 40 of the book's 4,639 Gaussians.
 
@@ -203,15 +216,18 @@ All splats below are the 15,000-step splats, scored before segmentation and inpa
 | `ethan_table_new_fullres`, culled at 0.5 | Brush | 250,252 | 14 | 1280 x 720 | 19.88 | 0.805 | 0.361 |
 | `yash_livingroom_fullres_merged` | Brush | 2,528,168 | 6 | 1200 x 1600 | 17.92 | 0.675 | 0.404 |
 | `yash_livingroom_fullres_merged`, culled at 0.5 | Brush | 1,085,249 | 6 | 1200 x 1600 | 17.20 | 0.664 | 0.422 |
+| `yash_livingroom_new_fullres`, video | Brush | 2,139,209 | 15 | 900 x 1600 | 22.01 | 0.840 | 0.386 |
+| `yash_livingroom_new_fullres`, culled at 0.3 | Brush | 1,174,583 | 15 | 900 x 1600 | 20.76 | 0.826 | 0.400 |
+| `yash_livingroom_new_fullres`, culled at 0.5 | Brush | 839,671 | 15 | 900 x 1600 | 20.46 | 0.814 | 0.412 |
 
 The scores are checked two ways. Brush's own renders of the held-out photos for `ethan_table_fullres` and the living room give the same PSNR for every view, to two decimals, so the conversion from Brush to gsplat is exact. The notebook's saved renders for `ethan_table` match ours to 47 dB, which is only 8-bit rounding. The notebook printed 17.23 dB for that splat in an earlier run. Scoring its own saved renders against the current photos gives 16.88 dB, so the table uses that.
 
 What the numbers support:
 
 - **gsplat versus Brush.** Scored at the same 900 x 1600 size, Brush beats the notebook's gsplat splat by 1.6 dB and 0.09 LPIPS on the photo capture of Ethan's table. The two splats were trained on separate COLMAP runs of nearly the same 72 to 73 photos, so this compares the two full training setups, not the trainers alone.
-- **Video versus photos.** The video scene scores highest on all three metrics. Its frames are lower resolution and its held-out frames sit between closely spaced training frames, both of which make it an easier test than the photos. It does not mean the video scene looks sharper.
-- **Culling.** On the gsplat scene culling removes 57% of the Gaussians at no cost. On the Brush scenes it costs 0.7 to 1.4 dB, more the harder it culls. This is the trade-off behind the culled and unculled video scenes in the viewer: the culled one is 30% smaller but loses some background detail.
-- **PSNR understates how close the renders look.** In the photo and render pairs the renders are hard to tell from the photos, yet the photo scenes score only 15 to 20 dB per view. Most of the error sits where few photos looked: the room past the table, the floor at the edge of the frame, and low-angle views. On the video scene the three lowest views, frame_0080 at 16.8 dB, frame_0064 at 19.0 dB and frame_0088 at 19.6 dB, all look past the table into the room, which is smeared. LPIPS tracks this better than PSNR does.
+- **Video versus photos.** Both video scenes score highest on all three metrics, and the living room shows the same gap as Ethan's table: 22.01 dB for the video against 17.92 dB for the photos, scored at 900 x 1600 and 1200 x 1600. Held-out video frames sit between closely spaced training frames, which makes them an easier test than photos taken from scattered spots. Ethan's table video is also lower resolution than its photos. It does not mean the video scenes look sharper.
+- **Culling.** On the gsplat scene culling removes 57% of the Gaussians at no cost. On the Brush scenes it costs 0.7 to 2.0 dB, more the harder it culls. This is the trade-off behind the culled and unculled video scenes in the viewer: the culled Ethan's table scene is 30% smaller and the culled living room scene is half the size, but both lose some background detail.
+- **PSNR understates how close the renders look.** In the photo and render pairs the renders are hard to tell from the photos, yet the photo scenes score only 15 to 20 dB per view. Most of the error sits where few photos looked: the room past the table, the floor at the edge of the frame, and low-angle views. On the video scene the three lowest views, frame_0080 at 16.8 dB, frame_0064 at 19.0 dB and frame_0088 at 19.6 dB, all look past the table into the room, which is smeared. In the living room video the lowest view by far is frame_0143 at 16.2 dB, a close-up of the TV stand corner and one of the frames only the re-mapped COLMAP model registered, so few training frames see that corner. LPIPS tracks this better than PSNR does.
 
 Each scene's per-view scores are in `outputs/<scene>/eval/metrics.json`. The photo and render pairs, with each view's scores written on them, are in `outputs/<scene>/eval/<label>.jpg`. These make the side by side figure the rubric asks for next to the metrics.
 
@@ -222,9 +238,10 @@ python tools/eval_splats.py ethan_table --images Images/Ethan_Table --max-side 1
 python tools/eval_splats.py ethan_table_fullres --ply export_15000.ply --cull 0.5
 python tools/eval_splats.py ethan_table_new_fullres --ply export_15000.ply --cull 0.3 --cull 0.5
 python tools/eval_splats.py yash_livingroom_fullres_merged --ply export_15000.ply --cull 0.5
+python tools/eval_splats.py yash_livingroom_new_fullres --ply export_15000.ply --cull 0.3 --cull 0.5
 ```
 
-**Why there is no FID.** FID compares the statistics of two image sets in a 2,048-dimensional feature space, and needs thousands of images per set to be reliable. Each scene has only 6 to 14 held-out photos, so an FID would be dominated by the small sample, not by render quality. For the inpainted region there is also no reference to compare against, because we never captured the tables without their objects. Inpainting papers that report FID or LPIPS on the filled region use such a capture as ground truth, so inpainting is judged here by the before and after images and the viewer.
+**Why there is no FID.** FID compares the statistics of two image sets in a 2,048-dimensional feature space, and needs thousands of images per set to be reliable. Each scene has only 6 to 15 held-out photos, so an FID would be dominated by the small sample, not by render quality. For the inpainted region there is also no reference to compare against, because we never captured the tables without their objects. Inpainting papers that report FID or LPIPS on the filled region use such a capture as ground truth, so inpainting is judged here by the before and after images and the viewer.
 
 ## Reproducing a scene
 
@@ -233,7 +250,8 @@ Everything runs from the repository root with the project's Python 3.10 virtual 
 Using the video scene as the example:
 
 ```sh
-# 1. COLMAP: run CSCI_5561_Final_Project.ipynb up to "Run COLMAP" with SCENE set to the image folder.
+# 1. COLMAP: run CSCI_5561_Final_Project.ipynb up to "Run COLMAP" with SCENE set to the image folder,
+#    or run tools/run_colmap.py as in the living room example below.
 
 # 2. Train with Brush.
 python tools/train_brush.py ethan_table_new_fullres --images Images/Ethan_Table_New_fullres --steps 15000
@@ -272,6 +290,30 @@ python tools/export_scene.py ethan_table_new_fullres_multi_inpainted --object gl
     --cull 0 --min-views 0 --min-opacity 0 --object-margin 0.08
 ```
 
+The living room video starts from the video itself and runs COLMAP from the command line. Two steps were done by hand and are only described here: the re-mapping and pose check from [Camera poses with COLMAP](#1-camera-poses-with-colmap), and adding the stub's Gaussians to the selection from [Scenes in the viewer](#scenes-in-the-viewer).
+
+```sh
+python tools/extract_frames.py Images/Yash_LivingRoom_New/IMG_6764.MOV Images/Yash_LivingRoom_New_fullres \
+    --downsampled Images/Yash_LivingRoom_New_downsampled --size 1600
+python tools/run_colmap.py yash_livingroom_new_fullres --images Images/Yash_LivingRoom_New_fullres --max-image-size 3840
+# By hand: re-map with looser thresholds, remove the wrong poses, save the result as sparse/0.
+python tools/train_brush.py yash_livingroom_new_fullres --images Images/Yash_LivingRoom_New_downsampled \
+    --steps 15000 --size 1600
+python tools/segment_brush.py yash_livingroom_new_fullres \
+    --ply outputs/yash_livingroom_new_fullres/brush/splats/export_15000.ply \
+    --start-view frame_0036.jpg --click 600,700 --click 400,850 --click 415,480 --click 540,420 --click 480,1250 \
+    --mask-choice 1 --skip-view frame_0029.jpg --skip-view frame_0059.jpg --skip-view frame_0061.jpg \
+    --skip-view frame_0066.jpg --skip-view frame_0127.jpg --skip-view frame_0128.jpg --skip-view frame_0168.jpg \
+    --skip-view frame_0175.jpg --skip-view frame_0176.jpg --skip-view frame_0177.jpg --skip-view frame_0178.jpg
+# By hand: add segmentation/stub_added.npy to selection.pt.
+python tools/inpaint_scene.py yash_livingroom_new_fullres --object table
+python tools/export_scene.py yash_livingroom_new_fullres_inpainted --object table --name yash_livingroom_new_fullres \
+    --title "Yash's living room, video (Brush, 15k steps)" --solid 0.05 --object-margin 0.08 \
+    --cull 0 --min-views 0 --min-opacity 0
+python tools/export_scene.py yash_livingroom_new_fullres_inpainted --object table --name yash_livingroom_new_fullres_culled \
+    --title "Yash's living room, video, culled (Brush, 15k steps)" --solid 0.05 --object-margin 0.08 --cull 0.3
+```
+
 To open the viewer, serve the `web/` folder and visit it in a browser. Opening `index.html` directly from disk does not work because the page fetches its scene files.
 
 ```sh
@@ -283,6 +325,7 @@ python -m http.server 8000 --directory web
 
 **What we built versus what we used.** We used COLMAP, gsplat, Brush, Segment Anything, LaMa, Gaussian Grouping with DEVA, three.js and Spark as they are. Our own work is the glue between them and these pieces:
 
+- sharp-frame picking for video, and the pose check that made a looser COLMAP run safe to use,
 - the vote-summing segmentation walk, the IoU gate, and the base-votes fix,
 - the plane depth, single-texture fill, shadow removal, grown selection and leftover hiding added to Point'n Move's inpainting,
 - one selection per object, so several objects are segmented, inpainted and moved in the same scene,
@@ -296,10 +339,11 @@ python -m http.server 8000 --directory web
 | Comparison | How to get it |
 | --- | --- |
 | gsplat versus Brush on the same photos | [Render quality](#render-quality), plus `ethan_table` versus `ethan_table_fullres` in the viewer |
-| Culled versus unculled splat | [Render quality](#render-quality), the two video scenes in the viewer, or `outputs/ethan_table_new_fullres/brush/videos/side_by_side.mp4` |
+| Culled versus unculled splat | [Render quality](#render-quality), the two Ethan's table video scenes or the two living room video scenes in the viewer, or `outputs/ethan_table_new_fullres/brush/videos/side_by_side.mp4` |
 | Point'n Move's inpainting versus ours | Run `inpaint_scene.py` with `--depth lama --fill views --shadow-ratio 0 --grow 0` and compare `before_after.jpg` against the default run |
 | Click-based segmentation versus Gaussian Grouping | `check.jpg` against the Gaussian Grouping notebook's per-object renders |
 | Photos versus video capture of the same table | `ethan_table_fullres` versus `ethan_table_new_fullres` |
+| Photos versus video capture of the same room | `yash_livingroom_fullres_merged` versus `yash_livingroom_new_fullres` |
 | Collisions on versus off | The Collisions checkbox in the viewer |
 
 **Failures worth showing, and which stage caused each:**
@@ -316,6 +360,11 @@ python -m http.server 8000 --directory web
 | Tin stopped by the globe's filled spot | Collision: inpainted Gaussians lifted slightly off the table counted as obstacles | Inpainted Gaussians are surface only |
 | Living room: only 41 of 60 photos registered | COLMAP | Several configurations tried; still a limitation |
 | Living room table partly see-through | Brush training | Lower `--solid` so collisions still treat it as solid |
+| Living room video: only 101 of 180 frames registered | COLMAP: fast close-ups of plain walls and furniture | Looser re-mapping, which reached 119 after the pose check |
+| Looser re-mapping put some cameras in the wrong place | COLMAP: frames backed by too few points | Checked for jumps along the camera path and removed 9 frames |
+| Couch arm torn out of the background | Inpainting: a click on the table's far leg grew the selection into the couch next to it | Click left out |
+| Dark stub on the floor by the couch | Brush training: the remote's reflection in the glossy tabletop is stored as geometry below the surface | 153 Gaussians added to the selection by hand |
+| Rug stretched into the table's spot | Inpainting: LaMa continued the rug from the view it filled first | Not fixed on purpose. Later runs filled first from a different view and gave floor |
 
 **Figures to pull from `outputs/`:** `segmentation/check.jpg` and `segmentation/masks_all_views.jpg` for segmentation, `segmentation/inpaint/before_after.jpg` in the `_inpainted` folders for inpainting, and the `.mp4` files under `brush/videos/` for linked video clips.
 
