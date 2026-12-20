@@ -16,6 +16,10 @@ CSCI_5561_Final_Project.ipynb. This script makes the same two files from a Brush
 
 Clicks are [x, y] pixels in the photos Brush trained on (data/images), not the originals.
 
+A scene can mix image sizes, such as video frames plus photos. Every step here works on one size, so
+views of another size are center-cropped to the most common one. Their clicks are still given in
+the uncropped data/images photo.
+
 Usage (from the repo root, with the project's .venv):
   .venv/Scripts/python tools/segment_brush.py ethan_table_fullres \\
       --ply outputs/ethan_table_fullres/brush/splats/export_15000.ply \\
@@ -114,7 +118,12 @@ def brush_params(ply):
 
 
 def load_views(data):
-    """Photos, viewmats and intrinsics of the dataset Brush trained on, sorted by name."""
+    """Photos, viewmats and intrinsics of the dataset Brush trained on, sorted by name.
+
+    Everything after this works on one image size. When a scene mixes sizes, as video frames plus
+    photos do, the views of other sizes are center-cropped to the most common size and their
+    principal point is moved by the crop, so they still line up with the splat. Also returns each
+    view's crop offset (x, y), which is (0, 0) for an uncropped view."""
     rec = pycolmap.Reconstruction(str(data / "sparse" / "0"))
     images = sorted(rec.images.values(), key=lambda im: im.name)
     names, photos, viewmats, Ks = [], [], [], []
@@ -131,7 +140,23 @@ def load_views(data):
         photo = cv2.imread(str(data / "images" / im.name))
         photos.append(cv2.cvtColor(photo, cv2.COLOR_BGR2RGB))
         names.append(im.name)
-    return names, np.stack(photos), np.array(viewmats), np.array(Ks)
+    sizes = [p.shape[:2] for p in photos]
+    H, W = max(set(sizes), key=sizes.count)
+    offsets = [(0, 0)] * len(names)
+    for i, (h, w) in enumerate(sizes):
+        if (h, w) == (H, W):
+            continue
+        if h < H or w < W:
+            sys.exit(f"{names[i]} is {w}x{h}, smaller than the {W}x{H} of most views: can't crop it to match.")
+        y0, x0 = (h - H) // 2, (w - W) // 2
+        photos[i] = photos[i][y0:y0 + H, x0:x0 + W]
+        Ks[i][0][2] -= x0
+        Ks[i][1][2] -= y0
+        offsets[i] = (x0, y0)
+    cropped = sum(o != (0, 0) for o in offsets)
+    if cropped:
+        print(f"Center-cropped {cropped} views of other sizes to {W}x{H}")
+    return names, np.stack(photos), np.array(viewmats), np.array(Ks), offsets
 
 
 def main():
@@ -148,7 +173,7 @@ def main():
     device = torch.device("cuda")
 
     params_cpu = brush_params(ply)
-    view_names, photos, viewmats_np, Ks_np = load_views(data)
+    view_names, photos, viewmats_np, Ks_np, crop_offsets = load_views(data)
     step = re.search(r"(\d+)$", ply.stem)
     torch.save({"params": params_cpu, "viewmats": torch.tensor(viewmats_np, dtype=torch.float32),
                 "Ks": torch.tensor(Ks_np, dtype=torch.float32), "view_names": view_names,
@@ -259,10 +284,17 @@ def main():
         return box, np.concatenate([[[x, y]], points_xy]).astype(np.float32)
 
     # Pick the object.
-    clicks = [[int(v) for v in c.split(",")] for c in args.click]
+    given = [[int(v) for v in c.split(",")] for c in args.click]
     if args.start_view not in view_names:
         sys.exit(f"{args.start_view} is not one of the photos Brush trained on.")
     start = view_names.index(args.start_view)
+    # Clicks are in data/images pixels; a start view cropped by load_views() moves them by its crop.
+    x0, y0 = crop_offsets[start]
+    clicks = [[x - x0, y - y0] for x, y in given]
+    for (gx, gy), (x, y) in zip(given, clicks):
+        if not (0 <= x < img_w and 0 <= y < img_h):
+            sys.exit(f"Click {gx},{gy} is outside the {img_w}x{img_h} part of {args.start_view} that is used "
+                     f"(x {x0} to {x0 + img_w - 1}, y {y0} to {y0 + img_h - 1}).")
     predictor.set_image(photos[start])
     masks, scores, _ = predictor.predict(point_coords=np.array(clicks, dtype=np.float32),
                                          point_labels=np.ones(len(clicks)), multimask_output=True)
@@ -375,12 +407,12 @@ def main():
     cv2.imwrite(str(seg_dir / "check.jpg"), cv2.cvtColor(np.vstack(rows), cv2.COLOR_RGB2BGR))
 
     torch.save({"selected": selected.cpu(), "votes": votes.cpu(), "view_names": view_names, "name": args.name,
-                "start_view": args.start_view, "clicks": clicks, "view_log": view_log,
+                "start_view": args.start_view, "clicks": given, "view_log": view_log,
                 "select_fraction": args.select_fraction, "min_weight": args.min_weight, "base_votes": args.base_votes,
                 "source": str(ply.relative_to(REPO))}, seg_dir / "selection.pt")
     np.savez_compressed(seg_dir / "sam_masks.npz", **sam_masks)
     (seg_dir / "settings.json").write_text(json.dumps(
-        {"ply": str(ply.relative_to(REPO)), "name": args.name, "start_view": args.start_view, "clicks": clicks,
+        {"ply": str(ply.relative_to(REPO)), "name": args.name, "start_view": args.start_view, "clicks": given,
          "mask_choice": choice, "sam": args.sam, "skip_views": args.skip_view, "base_votes": args.base_votes,
          "views_used": len(used),
          "selected": int(selected.sum())},

@@ -31,6 +31,22 @@
     {
       "name": "yash_livingroom_new_fullres_culled",
       "title": "Yash's living room, video, culled (Brush, 15k steps)"
+    },
+    {
+      "name": "yash_livingroom_combined_fullres",
+      "title": "Yash's living room, video and photos (Brush, 15k steps)"
+    },
+    {
+      "name": "yash_livingroom_combined_fullres_culled",
+      "title": "Yash's living room, video and photos, culled (Brush, 15k steps)"
+    },
+    {
+      "name": "yash_livingroom_combined_fullres_couch",
+      "title": "Yash's living room, video and photos, couch (Brush, 15k steps)"
+    },
+    {
+      "name": "yash_livingroom_combined_fullres_both",
+      "title": "Yash's living room, video and photos, couch and table (Brush, 15k steps)"
     }
   ]
 }
