@@ -1,7 +1,8 @@
 """Segment one object in a splat trained by Brush (tools/train_brush.py), for tools/export_scene.py.
 
-export_scene.py reads a gsplat params.pt and the click-based segmentation's selection.pt, both made by
-CSCI_5561_Final_Project.ipynb. This script makes the same two files from a Brush export instead:
+export_scene.py reads a gsplat params.pt and the click-based segmentation's selection.pt, which
+notebooks/CSCI_5561_Final_Project.ipynb makes for its own gsplat splat. This script makes the same two
+files from a Brush export instead:
 
   1. Reads the .ply and the dataset Brush trained on (outputs/<scene>/brush/data: undistorted photos
      and a PINHOLE COLMAP model) and saves outputs/<scene>/params.pt. It renders every 8th photo

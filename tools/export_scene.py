@@ -1,7 +1,6 @@
 """Export a trained scene for the web viewer in web/.
 
-Reads outputs/<scene>/params.pt (trained by CSCI_5561_Final_Project.ipynb) and one or more object
-selections, and writes web/scenes/<scene>/:
+Reads outputs/<scene>/params.pt and one or more object selections, and writes web/scenes/<scene>/:
   background.spz      every Gaussian that is not a movable object
   <object>.spz        one file per movable object
   collision.dat       obstacles for the viewer's collision check (see tools/collision.py)
@@ -9,6 +8,9 @@ selections, and writes web/scenes/<scene>/:
                       object's collision body and the surface it can stand on, and, for a scene that
                       tools/inpaint_scene.py inpainted, the shadow each object casts
 It also adds the scene to web/scenes/index.json, the list the viewer's scene picker reads.
+
+params.pt comes from tools/segment_brush.py for a Brush splat, from tools/inpaint_scene.py for an
+inpainted scene, or from notebooks/CSCI_5561_Final_Project.ipynb for the notebook's gsplat splat.
 
 The background is also culled: Gaussians the training photos barely see, mostly floaters that smear
 across views away from the photos, are dropped. On ethan_table that halves the background with no
@@ -353,7 +355,9 @@ def main():
     scene_dir = REPO / "outputs" / args.scene
     params_path = scene_dir / "params.pt"
     if not params_path.exists():
-        sys.exit(f"{params_path} not found: train the scene in CSCI_5561_Final_Project.ipynb first.")
+        sys.exit(f"{params_path} not found: tools/segment_brush.py writes it for a Brush splat, "
+                 "tools/inpaint_scene.py for an inpainted scene, and notebooks/CSCI_5561_Final_Project.ipynb "
+                 "for its gsplat splat.")
     ensure_node_tools()
 
     saved = torch.load(params_path, map_location="cpu", weights_only=True)

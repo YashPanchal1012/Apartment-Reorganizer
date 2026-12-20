@@ -1,8 +1,8 @@
 """Train a scene's splat with Brush (https://github.com/ArthurBrussee/brush) instead of gsplat.
 
-Takes the COLMAP model a notebook saved in outputs/<scene>/sparse/0 and the frames it was built from
-(or a resized copy of them with the same aspect ratio: the intrinsics are scaled to match), and writes
-outputs/<scene>/brush/:
+Takes the COLMAP model that tools/run_colmap.py saved in outputs/<scene>/sparse/0 and the frames it
+was built from (or a resized copy of them with the same aspect ratio: the intrinsics are scaled to
+match), and writes outputs/<scene>/brush/:
   data/       a COLMAP dataset Brush reads: the frames undistorted to a pinhole camera (the notebooks
               do the same for gsplat) and shrunk to --size, with cameras, poses and sparse points
               as text files
@@ -20,8 +20,8 @@ The splats stay in the COLMAP model's coordinates, so they line up with everythi
 that model.
 
 Usage (from the repo root):
-  python tools/train_brush.py trashcan_img_1218 --images Images/Trashcan_IMG_1218
-  python tools/train_brush.py trashcan_img_1218 --images Images/Trashcan_IMG_1218 --steps 10000 --size 1280
+  python tools/train_brush.py ethan_table_new_fullres --images Images/Ethan_Table_New_fullres
+  python tools/train_brush.py ethan_table_new_fullres --images Images/Ethan_Table_New_fullres --steps 15000 --size 1280
   # COLMAP on full-res photos, Brush on a downsampled copy:
   python tools/train_brush.py ethan_table_fullres --images Images/Ethan_Table_downsampled --steps 10000 --size 1600
   # ...then train that splat on to 15000 steps:
@@ -47,7 +47,7 @@ BRUSH = REPO / "tools" / "bin" / "brush" / "brush_app.exe"
 
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("scene", help="folder under outputs/ that holds sparse/0, e.g. trashcan_img_1218")
+    p.add_argument("scene", help="folder under outputs/ that holds sparse/0, e.g. ethan_table_new_fullres")
     p.add_argument("--images", type=Path, required=True, help="folder with the frames COLMAP used, or resized copies of them")
     p.add_argument("--steps", type=int, default=30000, help="training steps (default 30000)")
     p.add_argument("--size", type=int, default=1280,
@@ -121,7 +121,7 @@ def main():
     out = REPO / "outputs" / args.scene / "brush"
     model = REPO / "outputs" / args.scene / "sparse" / "0"
     if not (model / "images.bin").exists() and not (model / "images.txt").exists():
-        sys.exit(f"No COLMAP model in {model}: run the scene's notebook up to 'Run COLMAP' first.")
+        sys.exit(f"No COLMAP model in {model}: run tools/run_colmap.py on the scene's frames first.")
     if not args.brush.exists():
         sys.exit(f"Brush not found at {args.brush}. Download brush-app-x86_64-pc-windows-msvc.zip from "
                  "https://github.com/ArthurBrussee/brush/releases and unzip it there.")

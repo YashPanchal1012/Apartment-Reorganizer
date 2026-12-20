@@ -1,0 +1,28 @@
+# Python packages for the scripts in tools/ and for notebooks/CSCI_5561_Final_Project.ipynb,
+# pinned to the versions we ran. Needs Python 3.10 and an NVIDIA GPU with CUDA 12.4 drivers,
+# because gsplat only publishes prebuilt wheels for Python 3.10 with PyTorch 2.4 and CUDA 12.4.
+#
+#   python -m pip install -r requirements.txt
+#
+# The Gaussian Grouping notebook runs on Colab and installs its own packages.
+
+--extra-index-url https://download.pytorch.org/whl/cu124
+--extra-index-url https://docs.gsplat.studio/whl/pt24cu124
+
+torch==2.4.1+cu124
+torchvision==0.19.1+cu124
+gsplat==1.5.3+pt24cu124
+pycolmap==3.13.0
+segment-anything @ git+https://github.com/facebookresearch/segment-anything.git@dca509fe793f601edb92606367a655c15ac00fdf
+lpips==0.1.4
+opencv-contrib-python-headless==4.13.0.92
+numpy==2.2.6
+scipy==1.15.3
+pillow==12.3.0
+pillow-heif==1.8.1
+imageio-ffmpeg==0.8.2
+
+# Only for notebooks/CSCI_5561_Final_Project.ipynb
+matplotlib==3.10.9
+anywidget==0.11.0
+ipykernel==7.3.0

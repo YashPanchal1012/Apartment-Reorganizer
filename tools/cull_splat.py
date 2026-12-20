@@ -10,9 +10,9 @@ Only the frames Brush trained on are scored: every --eval-split-every-th frame i
 held-out PSNR this prints stays a fair test.
 
 Usage (from the repo root):
-  python tools/cull_splat.py trashcan_img_1218
-  python tools/cull_splat.py trashcan_img_1218 --ply export_10000.ply --fraction 0.5 --min-views 3   # cull harder
-  python tools/cull_splat.py trashcan_img_1218 --sweep        # try several settings, write nothing
+  python tools/cull_splat.py ethan_table_new_fullres
+  python tools/cull_splat.py ethan_table_new_fullres --ply export_10000.ply --fraction 0.5 --min-views 3   # cull harder
+  python tools/cull_splat.py ethan_table_new_fullres --sweep        # try several settings, write nothing
 Writes outputs/<scene>/brush/splats/<name>_culled.ply.
 """
 import argparse
