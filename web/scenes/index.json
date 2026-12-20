@@ -23,6 +23,14 @@
     {
       "name": "ethan_table_new_fullres_multi",
       "title": "Ethan's table, video, three objects (Brush, 15k steps)"
+    },
+    {
+      "name": "yash_livingroom_new_fullres",
+      "title": "Yash's living room, video (Brush, 15k steps)"
+    },
+    {
+      "name": "yash_livingroom_new_fullres_culled",
+      "title": "Yash's living room, video, culled (Brush, 15k steps)"
     }
   ]
 }
