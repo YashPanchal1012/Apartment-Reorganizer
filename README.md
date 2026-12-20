@@ -243,6 +243,27 @@ python tools/eval_splats.py yash_livingroom_new_fullres --ply export_15000.ply -
 
 **Why there is no FID.** FID compares the statistics of two image sets in a 2,048-dimensional feature space, and needs thousands of images per set to be reliable. Each scene has only 6 to 15 held-out photos, so an FID would be dominated by the small sample, not by render quality. For the inpainted region there is also no reference to compare against, because we never captured the tables without their objects. Inpainting papers that report FID or LPIPS on the filled region use such a capture as ground truth, so inpainting is judged here by the before and after images and the viewer.
 
+## Run times
+
+These are the run times for the three scenes in the report, all on one laptop with an NVIDIA RTX 3070 Laptop GPU with 8 GB of memory. Most come from the logs each stage writes. The kitchen table's Brush and inpainting runs and every segmentation run were not logged, so those times are estimates from file timestamps and are marked "about".
+
+| Stage | Kitchen table video | Living room video | Living room video and photos |
+| --- | --- | --- | --- |
+| Images | 180 frames, 105 registered | 180 4K frames, 119 kept | 237 images, 173 registered |
+| COLMAP features | 0.7 min | 11.5 min | 20.3 min |
+| COLMAP matching | 33.4 min on the CPU | 26.6 min on the CPU | 6.8 min on the GPU |
+| COLMAP mapping | 1.4 min | 1.4 min, plus the relaxed re-runs | 8.1 min, plus 4.0 min of anchored mapping |
+| Brush training, 15k steps | about 6.7 min | 10.6 min | 13.6 min |
+| Segment Anything selection | about 1 min per object | about 1 min | about 1 min per object |
+| Inpainting fine-tune, 3k steps | about 4.5 min for the globe | 4.3 min | 4.5 min for the table, 4.7 min for the couch, 15.5 min for both |
+| Total | about 48 min | about 55 min | about 58 min for the table alone |
+
+Matching takes the most time in every scene. COLMAP matches every pair of images, so its cost grows with the square of the image count. Running it on the GPU with the CUDA build of COLMAP in `tools/bin/colmap` cut matching from 26.6 minutes for 180 frames to 6.8 minutes for 237 images.
+
+The totals leave a few things out. The living room video's total does not count the relaxed COLMAP re-runs and the pose cleanup, which were not timed, though each mapping pass takes about 1.4 minutes. The kitchen's total covers the globe alone, because the three-object inpainting run in the viewer was not timed. No total counts the export to the browser, debugging or reruns.
+
+The COLMAP times are the `minutes` entries in `outputs/<scene>/sparse/0/colmap_settings.json` or `outputs/<scene>/colmap_*/colmap_settings_default.json`. The combined scene's feature extraction and anchored mapping are in `colmap_extract.log`, `colmap_anchor_A.log` and `colmap_anchor_B.log` in its output folder. Brush times are the last line of `train_brush.out` or `brush.log`, and inpainting times are the "Fine-tuned in" line of each `inpaint*.out`.
+
 ## Reproducing a scene
 
 Everything runs from the repository root with the project's Python 3.10 virtual environment: PyTorch 2.4.1 with CUDA 12.4, gsplat 1.5.3, pycolmap 3.13, Segment Anything, lpips and imageio-ffmpeg. A CUDA GPU is required. Brush is a separate download into `tools/bin/brush/`, and `npm install` in `tools/` brings in the `.spz` encoder.
@@ -318,7 +339,7 @@ To open the viewer, serve the `web/` folder and visit it in a browser. Opening `
 
 ```sh
 python -m http.server 8000 --directory web
-# then open http://localhost:8000, or http://localhost:8000/?scene=ethan_table_new_fullres
+# then open http://localhost:8000, or http://localhost:8000/?scene=ethan_table_new_fullres_multi
 ```
 
 ## Notes for the report
