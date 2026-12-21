@@ -69,6 +69,63 @@ button:disabled { opacity: 0.45; cursor: default; }
 #help b { color: var(--text); font-weight: 600; }
 #help .note { margin-top: 3px; font-size: 12px; opacity: 0.85; }
 
+#controls .row + .row { margin-top: 6px; }
+button.on { background: rgba(52, 199, 89, 0.25); border-color: var(--accent); }
+
+.measure-panel { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+.measure-panel .real { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); }
+.measure-panel input {
+  width: 64px;
+  font: inherit;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 4px 6px;
+  appearance: textfield;
+}
+.measure-panel input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+.scale-info { color: var(--muted); font-size: 12.5px; }
+
+/* Origin axes and measurements, drawn over the canvas (measure.js). */
+#stage .overlay, #stage .tags { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+.overlay line { stroke-linecap: round; }
+.overlay .axis { stroke-width: 2.5; }
+.overlay .tick { stroke-width: 2; }
+.overlay .origin { r: 4; fill: #fff; stroke: #000; stroke-opacity: 0.5; }
+.overlay .measure { stroke: #fff; stroke-width: 2; stroke-dasharray: 6 4; filter: drop-shadow(0 0 1.5px #000); }
+.overlay .measure.latest { stroke: #ffd60a; }
+.overlay .end { r: 4.5; fill: #ffd60a; stroke: #000; stroke-width: 1.5; }
+.overlay .end.pending { fill: #fff; }
+
+.tags .tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  font-size: 11px;
+  line-height: 1.25;
+  text-shadow: 0 0 3px #000, 0 0 2px #000;
+}
+.tags .tick-label { color: rgba(255, 255, 255, 0.8); }
+.tags .axis-label { font-weight: 700; font-size: 13px; }
+.tags .axis-label span { font-weight: 400; font-size: 11px; opacity: 0.85; }
+.tags .origin-label { color: #fff; font-weight: 700; }
+.tags .measure-label {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgba(22, 24, 28, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  text-shadow: none;
+  font-size: 12.5px;
+  text-align: center;
+  z-index: 1;
+}
+.tags .measure-label.latest { z-index: 2; }
+.tags .measure-label.latest { border-color: #ffd60a; }
+.tags .measure-label b { color: #ffd60a; margin-right: 3px; }
+.tags .measure-label small { display: block; color: var(--muted); font-size: 11px; }
+
 #loading {
   position: fixed;
   inset: 0;

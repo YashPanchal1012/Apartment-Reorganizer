@@ -33,6 +33,25 @@
       <button id="home" title="Camera back to the start (H)">Camera home</button>
       <label class="check"><input type="checkbox" id="collide" checked> Collisions</label>
     </div>
+    <div class="row">
+      <button id="measure" title="Click two points to measure between them (M)">Measure</button>
+      <label class="check"><input type="checkbox" id="axes" checked> Origin axes</label>
+    </div>
+    <div id="measure-panel" class="measure-panel" hidden>
+      <div class="row">
+        <label class="real" title="Measure something you know the size of, then type its real length">
+          Last line is really <input id="real-len" type="number" min="0" step="any" inputmode="decimal" placeholder="?"> cm
+        </label>
+        <button id="set-scale">Set scale</button>
+      </div>
+      <div class="row">
+        <span id="scale-info" class="scale-info"></span>
+      </div>
+      <div class="row">
+        <button id="clear-measure" title="Remove every line (Esc while measuring)">Clear lines</button>
+        <button id="unset-scale">Unset scale</button>
+      </div>
+    </div>
     <p id="status" class="status"></p>
   </header>
 
@@ -41,6 +60,7 @@
     &middot; <b>drag elsewhere</b> to orbit &middot; <b>right-drag</b> to pan
     &middot; <b>scroll</b> to zoom &middot; <b>Q/E</b> turn &middot; <b>R</b> reset &middot; <b>C</b> collisions
     &middot; <b>G</b> arrows &middot; <b>[ ]</b> views
+    &middot; <b>M</b> measure (click two points, <b>shift-click</b> an object for its base) &middot; <b>A</b> axes
     <div class="note" id="note"></div>
   </footer>
 

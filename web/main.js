@@ -7,17 +7,23 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { TransformControls } from "three/addons/controls/TransformControls.js";
 import { SparkRenderer, SplatMesh, dyno } from "@sparkjsdev/spark";
 import { Collider } from "./collision.js";
+import { Measure, formatLength } from "./measure.js";
 
 const SCENES = "scenes/";
 const TURN_STEP = THREE.MathUtils.degToRad(15);
 const ORBIT_FOV = { wide: 50, tall: 70 }; // vertical field of view, landscape vs portrait windows
 const MAX_FOV = { wide: 60, tall: 80 };
+// Clicks for measuring hit splats this opaque or more. These scenes build solid surfaces out of many faint
+// splats, which Spark's default (0.2) looks straight through; a lone floater is ignored instead (pickPoint).
+const PICK_OPACITY = 0.03;
 const RING = { ok: 0x34c759, obstacle: 0xff453a, object: 0xff453a, edge: 0xff9f0a, nothing: 0xff9f0a };
 
 const $ = (id) => document.getElementById(id);
 const ui = {
   stage: $("stage"), scene: $("scene"), view: $("view"), status: $("status"), collide: $("collide"),
   note: $("note"), loading: $("loading"), loadingText: $("loading-text"), loadingBar: $("loading-bar"),
+  measure: $("measure"), axes: $("axes"), measurePanel: $("measure-panel"), realLen: $("real-len"),
+  scaleInfo: $("scale-info"),
 };
 
 // --- Renderer, camera, controls ------------------------------------------------------------------
@@ -56,8 +62,8 @@ const pointer = new THREE.Vector2();
 let drag = null;
 canvas.addEventListener("pointerdown", onPointerDown);
 canvas.addEventListener("pointermove", onPointerMove);
-canvas.addEventListener("pointerup", endDrag);
-canvas.addEventListener("pointercancel", endDrag);
+canvas.addEventListener("pointerup", onPointerUp);
+canvas.addEventListener("pointercancel", (e) => { click = null; endDrag(e); });
 
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
@@ -79,9 +85,15 @@ function resize() {
 new ResizeObserver(resize).observe(ui.stage);
 resize();
 
+// Origin axes and the tape measure, drawn over the canvas.
+const measure = new Measure(ui.stage, camera);
+let measuring = false; // measure mode: a click places a point instead of grabbing an object
+let click = null; // where a left press started in measure mode, to tell a click from an orbit
+
 renderer.setAnimationLoop(() => {
   controls.update();
   renderer.render(world, camera);
+  measure.update();
 });
 
 // A small red marker on whatever stopped the last move.
@@ -178,6 +190,7 @@ async function loadScene(name) {
     current = null;
     selected = null;
     syncHandle();
+    measure.clear();
   }
   const base = `${SCENES}${name}/`;
   const info = await fetchJson(`${base}scene.json`);
@@ -212,7 +225,7 @@ async function loadScene(name) {
   const casters = info.objects.map((o) => (o.shadow ? shadowCaster(o) : null));
   const live = casters.filter(Boolean);
   const background = new SplatMesh({
-    url: base + info.background.file, onProgress: onProgress("bg"),
+    url: base + info.background.file, onProgress: onProgress("bg"), minRaycastOpacity: PICK_OPACITY,
     ...(live.length ? { worldModifier: shadowModifier(live) } : {}),
   });
   setPose(background, info.background);
@@ -223,7 +236,7 @@ async function loadScene(name) {
     // holder: the object's frame in the scene (pivot on the support surface, y up). It is what moves.
     const holder = new THREE.Group();
     holder.position.fromArray(o.pivot);
-    const mesh = new SplatMesh({ url: base + o.file, onProgress: onProgress(o.name) });
+    const mesh = new SplatMesh({ url: base + o.file, onProgress: onProgress(o.name), minRaycastOpacity: PICK_OPACITY });
     setPose(mesh, o.local);
     holder.add(mesh);
     meshes.push(mesh);
@@ -243,7 +256,7 @@ async function loadScene(name) {
     holder.add(ring);
 
     root.add(holder);
-    return { info: o, holder, proxy, ring, home: holder.position.clone(), caster: casters[k] };
+    return { info: o, holder, mesh, proxy, ring, home: holder.position.clone(), caster: casters[k] };
   });
 
   const [buffer] = await Promise.all([collisionData, ...meshes.map((m) => m.initialized)]);
@@ -253,6 +266,10 @@ async function loadScene(name) {
   current = { info, root, background, objects, collider };
   selected = objects[0] ?? null;
   syncHandle();
+  // The origin frame is sized to the scene's objects (its units are COLMAP's, so the size varies).
+  measure.setScene(name, 1.2 * Math.max(1e-3, ...info.objects.map((o) => Math.max(o.height, 2 * o.footprint_radius))));
+  measure.showAxes(ui.axes.checked);
+  syncMeasurePanel();
 
   ui.collide.disabled = !collider;
   ui.collide.parentElement.title = collider
@@ -384,7 +401,7 @@ let gizmoShown = true;
 
 function syncHandle() {
   // The gizmo sits at the selected object's center.
-  const on = Boolean(selected) && gizmoShown;
+  const on = Boolean(selected) && gizmoShown && !measuring;
   gizmo.enabled = on;
   gizmo.getHelper().visible = on;
   if (selected) handle.position.copy(objectCenter(selected));
@@ -446,6 +463,11 @@ function endLift() {
 }
 
 function onPointerDown(e) {
+  if (measuring) {
+    // Let OrbitControls have it: a drag still orbits, and a click (no movement) places a point on release.
+    click = e.button === 0 ? { x: e.clientX, y: e.clientY, pointerId: e.pointerId } : null;
+    return;
+  }
   if (e.button !== 0 || gizmo.dragging || gizmo.axis) return;
   const obj = objectUnderPointer(e);
   const anchor = obj && dragPlanePoint(obj);
@@ -472,10 +494,25 @@ function onPointerMove(e) {
     return;
   }
   if (e.buttons) return; // orbiting or panning
+  if (measuring) {
+    canvas.style.cursor = "crosshair";
+    showRing(e.shiftKey ? objectUnderPointer(e) : null); // shift-click snaps to that object's base
+    return;
+  }
   if (gizmo.axis) { canvas.style.cursor = ""; showRing(null); return; } // over a gizmo handle
   const obj = objectUnderPointer(e);
   canvas.style.cursor = obj ? "grab" : "";
   showRing(obj);
+}
+
+function onPointerUp(e) {
+  if (click && e.pointerId === click.pointerId) {
+    const still = Math.hypot(e.clientX - click.x, e.clientY - click.y) < 5;
+    click = null;
+    if (measuring && still) placePoint(e);
+    return;
+  }
+  endDrag(e);
 }
 
 function endDrag(e) {
@@ -522,6 +559,74 @@ function setCollisions(on) {
          : "Collisions off: objects move freely.");
 }
 
+// --- Measuring ---------------------------------------------------------------------------------------
+/** The nearest surface along the ray: the first splat hit with at least two more within 3% of its depth
+ *  behind it. A floater in front of a surface is a single hit, a surface is many. */
+function surfaceHit(hits) {
+  return hits.find((h, i) => hits[i + 2] && hits[i + 2].distance <= h.distance * 1.03) ?? hits[0];
+}
+
+/** What a click points at: a spot on the splats (on an object it moves with the object), the base of an
+ *  object with shift held, or failing both the main support surface (y = 0). */
+function pickPoint(e) {
+  if (!current) return null;
+  if (e.shiftKey) {
+    const obj = objectUnderPointer(e);
+    if (obj) return { obj, local: new THREE.Vector3(), label: `the ${obj.info.name}'s base` };
+  }
+  setPointer(e);
+  const hit = surfaceHit(raycaster.intersectObjects([current.background, ...current.objects.map((o) => o.mesh)], false));
+  if (hit) {
+    const obj = current.objects.find((o) => o.mesh === hit.object) ?? null;
+    return { obj, local: obj ? obj.holder.worldToLocal(hit.point.clone()) : hit.point.clone(),
+             label: obj ? `the ${obj.info.name}` : "the scene" };
+  }
+  const p = raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), new THREE.Vector3());
+  return p && { obj: null, local: p, label: "the surface" };
+}
+
+function placePoint(e) {
+  const end = pickPoint(e);
+  if (!end) { say("Nothing there to measure to: click on the scan.", true); return; }
+  const m = measure.addPoint(end);
+  syncMeasurePanel();
+  if (!m) { say(`From ${end.label}: now click the second point.`); return; }
+  const { total } = measure.describe(m);
+  say(`Line ${measure.list.length}: ${total}.` + (measure.cmPerUnit ? "" : " Type its real length below to get centimeters."));
+}
+
+function syncMeasurePanel() {
+  ui.measure.classList.toggle("on", measuring);
+  ui.measurePanel.hidden = !measuring && !measure.list.length;
+  ui.scaleInfo.textContent = measure.cmPerUnit
+    ? `Scale set: 1 u = ${formatLength(1, measure.cmPerUnit)}, so lengths are real.`
+    : "No scale yet: lengths are in scene units (u), fine for comparing.";
+  $("unset-scale").disabled = !measure.cmPerUnit;
+  $("set-scale").disabled = !measure.list.length;
+  $("clear-measure").disabled = !measure.list.length && !measure.pending;
+}
+
+function setMeasuring(on) {
+  measuring = on;
+  click = null;
+  if (!on) measure.cancelPending();
+  canvas.style.cursor = on ? "crosshair" : "";
+  showRing(null);
+  syncHandle();
+  syncMeasurePanel();
+  say(on ? "Measuring: click two points. Shift-click an object to use the middle of its base. Esc stops."
+         : measure.list.length ? "Lines on objects follow them: drag one and watch the length change." : "");
+}
+
+function setScale() {
+  const cm = Number(ui.realLen.value);
+  if (!measure.setRealLength(cm)) { say("Type the real length in centimeters (more than 0).", true); return; }
+  ui.realLen.value = "";
+  ui.realLen.blur(); // so the keyboard shortcuts work again
+  syncMeasurePanel();
+  say(`Scale set from line ${measure.list.length} = ${cm} cm. Every length is now in centimeters.`);
+}
+
 // --- Buttons and keys ----------------------------------------------------------------------------
 $("rot-left").onclick = () => turn(1);
 $("rot-right").onclick = () => turn(-1);
@@ -530,16 +635,31 @@ $("home").onclick = () => goToView(current?.info.cameras.length ? 0 : -1);
 ui.view.onchange = () => goToView(Number(ui.view.value));
 ui.scene.onchange = () => loadScene(ui.scene.value).catch(showError);
 ui.collide.onchange = () => setCollisions(ui.collide.checked);
+ui.measure.onclick = () => setMeasuring(!measuring);
+ui.axes.onchange = () => measure.showAxes(ui.axes.checked);
+$("set-scale").onclick = setScale;
+ui.realLen.addEventListener("keydown", (e) => { if (e.key === "Enter") setScale(); });
+$("unset-scale").onclick = () => { measure.unsetScale(); syncMeasurePanel(); say("Scale unset: lengths are in scene units."); };
+$("clear-measure").onclick = () => { measure.clear(); syncMeasurePanel(); say(""); };
 
 window.addEventListener("keydown", (e) => {
-  if (e.target.tagName === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
+  const typing = e.target.tagName === "SELECT" || (e.target.tagName === "INPUT" && e.target.type !== "checkbox");
+  if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
   const actions = { q: () => turn(1), e: () => turn(-1), r: resetObjects, h: () => $("home").onclick(),
                     c: () => { if (!ui.collide.disabled) setCollisions(!ui.collide.checked); },
                     g: () => { gizmoShown = !gizmoShown; syncHandle(); },
-                    "[": () => stepView(-1), "]": () => stepView(1) };
+                    "[": () => stepView(-1), "]": () => stepView(1),
+                    m: () => setMeasuring(!measuring),
+                    a: () => { ui.axes.checked = !ui.axes.checked; measure.showAxes(ui.axes.checked); },
+                    escape: () => {
+                      if (measure.cancelPending()) { syncMeasurePanel(); say("Point dropped."); }
+                      else if (measuring) setMeasuring(false);
+                    } };
   const act = actions[e.key.toLowerCase()];
   if (act) { e.preventDefault(); act(); }
 });
+
+window.addEventListener("keyup", (e) => { if (e.key === "Shift" && measuring) showRing(null); });
 
 function showError(err) {
   console.error(err);
@@ -567,6 +687,9 @@ window.viewer = {
   get collider() { return current?.collider ?? null; },
   spark,
   get gizmoAxis() { return gizmo.axis; },
+  measure,
+  /** Turn measure mode on or off, as the M key does. */
+  setMeasuring,
   /** Move an object toward (x, z) as a drag would; returns what stopped it, if anything. */
   move(name, xw, zw) {
     const obj = current?.objects.find((o) => o.info.name === name);
